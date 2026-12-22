@@ -1,0 +1,61 @@
+# Зависимости
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Переменные окружения (шаблон .env.example коммитим)
+.env
+.env.*
+!.env.example
+
+# База данных SQLite
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Тесты и покрытие
+coverage/
+test-results/
+playwright-report/
+
+# IDE и редакторы
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Локальные конфиги агентов и сборщиков (GigaCode / GigaIDE / SberStack / Cline)
+.gigacode/
+.gigaide/
+.sberstack/
+.cline/
+
+# Система
+.DS_Store
+Thumbs.db
+
+# Прочее
+.vercel/
+*.pem
+
+# Выгрузки CSV
+exports/
+
+# Журнал изменений (локально)
+change.md

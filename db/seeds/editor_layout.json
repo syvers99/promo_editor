@@ -1,0 +1,142 @@
+{
+  "table": "editor_layout",
+  "rows": [
+    {
+      "scope": "promo-editor:name",
+      "owner": "shared",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "name",
+              "startedVersion"
+            ]
+          },
+          {
+            "id": "version",
+            "title": "Версия приложения",
+            "keys": []
+          },
+          {
+            "id": "other",
+            "title": "Лимиты",
+            "keys": [
+              "limits"
+            ]
+          },
+          {
+            "id": "custom-mwvtsomh-ld58",
+            "title": "Доступность в Веб",
+            "keys": [
+              "siWebEnabled"
+            ]
+          }
+        ],
+        "labels": {
+          "limits": "Личные лимиты",
+          "startedVersion": "Версия приложения",
+          "siWebEnabled": "Доступность в веб",
+          "limits.maxAmount": "Сумма лимита по сегментам",
+          "limits.subtitleSold": "Инфо о выплатах",
+          "limits.disclaimerDetail": "Ссылка на правила промоакции",
+          "limits.disclaimerDetail.key": "Ключ",
+          "limits.disclaimerDetail.link": "Путь к документу",
+          "limits.subtitleLimit": "Подзаголовок",
+          "progress.title": "Заголовок экрана"
+        },
+        "hints": {
+          "limits": "Максимальная сумма выплаты по промоакции на одного клиента",
+          "name": "Отображается в профиле и в портфеле",
+          "startedVersion": "Клиенты со более старой версией промоакцию не увидят",
+          "siWebEnabled": "Показывать промоакцию в веб-приложении СберБанк Онлайн"
+        }
+      },
+      "rev": 36,
+      "updated_at": "2026-11-26T22:09:21Z"
+    },
+    {
+      "scope": "promo-editor:overview",
+      "owner": "shared",
+      "payload": {
+        "v": 1,
+        "labels": {
+          "progress": "Прогресс",
+          "name": "Название и лимиты",
+          "pushNotifications": "Уведомления",
+          "checkReward": "Обмен бонуса",
+          "promotion": "Портфель"
+        }
+      },
+      "rev": 2,
+      "updated_at": "2026-11-25T18:46:08Z"
+    },
+    {
+      "scope": "promo-editor:params",
+      "owner": "shared",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "type",
+              "class",
+              "campaign",
+              "channel",
+              "auto_consent",
+              "active"
+            ]
+          },
+          {
+            "id": "periods",
+            "title": "Сроки проведения",
+            "keys": [
+              "duration",
+              "start_datetime",
+              "end_datetime",
+              "join_start_datetime",
+              "join_end_datetime"
+            ]
+          },
+          {
+            "id": "campaign",
+            "title": "Описание промоакции",
+            "keys": [
+              "name",
+              "technical_description",
+              "description",
+              "extended_description"
+            ]
+          },
+          {
+            "id": "identity",
+            "title": "Технические параметры",
+            "keys": [
+              "priority",
+              "version"
+            ]
+          }
+        ],
+        "labels": {
+          "class": "Класс промоации",
+          "auto_consent": "Автоприсоединение",
+          "join_start_datetime": "Начало присоединения к промакции",
+          "join_end_datetime": "Окончание присоединения кпромоакции"
+        },
+        "hints": {
+          "type": "Уникальный идентификатор промоакции",
+          "class": "Вид помоакции, например CONVERT, GIFT",
+          "campaign": "Кампания для добавления клиента в промоакцию",
+          "channel": "Канал, например SI, BACKEND",
+          "auto_consent": "Автоматическое добавление клиента в промоакцию"
+        }
+      },
+      "rev": 1,
+      "updated_at": "2026-11-15T17:27:41Z"
+    }
+  ]
+}

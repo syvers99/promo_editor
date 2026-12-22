@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Параметры промоакции — Прототип редизайна</title>
+  <style>
+    :root {
+      --pe-bg: #f6f7fb;
+      --pe-surface: #ffffff;
+      --pe-surface-2: #f8f9fc;
+      --pe-divider: #e7e9f2;
+      --pe-border: #dfe3ee;
+      --pe-line: #d6dbe9;
+      --pe-text: #151826;
+      --pe-text-muted: #5c637a;
+      --pe-text-faint: #7d859c;
+      --pe-brand: #5144f5;
+      --pe-brand-hover: #4235e0;
+      --pe-brand-text: #5144f5;
+      --pe-brand-text-strong: #3e32c9;
+      --pe-brand-soft: #ede9ff;
+      --pe-accent: #fea20f;
+      --pe-accent-hover: #e59007;
+      --pe-icon-well: radial-gradient(circle at 35% 28%, #ffffff 0%, #e3e0ff 38%, #c9c4ff 100%);
+      --pe-icon-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.18), 0 10px 22px rgba(81, 68, 245, 0.18);
+      --pe-error: #d92d20;
+      --pe-error-bg: #fef3f2;
+      --pe-error-border: #fecdca;
+      --pe-warning: #b54708;
+      --pe-warning-line: #f79009;
+      --pe-warn-bg: #fffaeb;
+      --pe-success: #067647;
+      --pe-success-bg: #ecfdf3;
+      --pe-success-border: #abefc6;
+      --pe-json-bg: #f8f9fc;
+      --pe-shadow-card: 0 14px 35px rgba(81, 68, 245, 0.08);
+      --pe-shadow-field: inset 0 -6px 16px rgba(81, 68, 245, 0.05), 0 8px 22px rgba(81, 68, 245, 0.06);
+      --pe-grad-group: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(123, 108, 255, 0.12), transparent 70%),
+        radial-gradient(ellipse 45% 50% at 0% 100%, rgba(51, 161, 228, 0.10), transparent 70%),
+        linear-gradient(180deg, #fbfaff 0%, #f3f2ff 100%);
+      --pe-grad-field: linear-gradient(135deg, #ffffff 0%, #faf9ff 55%, #f0efff 100%);
+      --pe-grad-field-focus: linear-gradient(135deg, #ffffff 0%, #f7f5ff 60%, #ece9ff 100%);
+      --pe-shadow-modal: 0 24px 60px rgba(16, 24, 40, 0.22);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --pe-bg: #0f1117;
+      --pe-surface: #171a23;
+      --pe-surface-2: #1d2230;
+      --pe-divider: #2a2f3e;
+      --pe-border: #2a2f3e;
+      --pe-line: #343a4d;
+      --pe-text: #e8eaf0;
+      --pe-text-muted: #9aa3b2;
+      --pe-text-faint: #7d8695;
+      --pe-brand: #7b6cff;
+      --pe-brand-hover: #8f82ff;
+      --pe-brand-text: #a9a2ff;
+      --pe-brand-text-strong: #c9c4ff;
+      --pe-brand-soft: #242a3d;
+      --pe-accent: #fea20f;
+      --pe-accent-hover: #ffb338;
+      --pe-icon-well: radial-gradient(circle at 35% 28%, #2c3148 0%, #22263a 55%, #191c2b 100%);
+      --pe-icon-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
+      --pe-error: #f97066;
+      --pe-error-bg: #2b1618;
+      --pe-error-border: #7a271a;
+      --pe-warning: #fdb022;
+      --pe-warning-line: #f79009;
+      --pe-warn-bg: #2a2012;
+      --pe-success: #47cd89;
+      --pe-success-bg: #12261e;
+      --pe-success-border: #1e4d37;
+      --pe-json-bg: #0b0d12;
+      --pe-shadow-card: 0 14px 35px rgba(0, 0, 0, 0.35);
+      --pe-shadow-field: inset 0 -6px 16px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.22);
+      --pe-grad-group: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(123, 108, 255, 0.14), transparent 70%),
+        radial-gradient(ellipse 45% 50% at 0% 100%, rgba(51, 161, 228, 0.08), transparent 70%),
+        linear-gradient(180deg, #1a1e2a 0%, #141722 100%);
+      --pe-grad-field: linear-gradient(135deg, #212636 0%, #1c202e 60%, #181c28 100%);
+      --pe-grad-field-focus: linear-gradient(135deg, #272d40 0%, #202536 60%, #1b2030 100%);
+      --pe-shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--pe-bg);
+      color: var(--pe-text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--pe-surface); border-bottom: 1px solid var(--pe-border);
+      padding: 10px 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-header-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+    .demo-pill {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--pe-brand-soft); color: var(--pe-brand-text-strong);
+    }
+    .demo-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    /* Project Layout + NavRail Sidebar */
+    .pe-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .pe-container { min-width: 0; flex: 1; }
+
+    .pe-rail-col {
+      position: sticky;
+      top: 74px;
+      width: 312px;
+      flex-shrink: 0;
+      max-height: calc(100dvh - 90px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 6px 14px;
+    }
+    .pe-rail-col::-webkit-scrollbar { width: 5px; }
+    .pe-rail-col::-webkit-scrollbar-thumb { background: var(--pe-border); border-radius: 999px; }
+
+    @media (min-width: 1440px) {
+      .pe-rail-col { margin-left: -24px; }
+    }
+
+    /* ObjectCard */
+    .pe-obj { position: relative; margin-bottom: 16px; }
+    .pe-obj-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      padding: 12px 36px 12px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    }
+    .pe-obj-card:hover {
+      border-color: var(--pe-brand);
+      box-shadow: 0 8px 20px rgba(81, 68, 245, 0.1);
+    }
+    .pe-obj-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--pe-text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pe-obj-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--pe-text-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pe-obj-caret {
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      width: 16px;
+      height: 16px;
+      color: var(--pe-text-faint);
+      transition: transform 0.2s ease;
+    }
+    .pe-obj-caret-on { transform: rotate(180deg); }
+
+    .pe-session-pop {
+      position: fixed;
+      z-index: 60;
+      width: 330px;
+      max-width: calc(100vw - 24px);
+      border-radius: 22px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      padding: 16px;
+      box-shadow: var(--pe-shadow-modal);
+      display: none;
+    }
+    .pe-session-pop.open { display: block; }
+    .pe-session-title {
+      margin: 0 0 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pe-text-faint);
+    }
+    .pe-session-facts { margin: 0; }
+    .pe-session-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--pe-divider);
+    }
+    .pe-session-row:last-child { border-bottom: none; }
+    .pe-session-row dt { width: 112px; flex-shrink: 0; font-size: 12px; color: var(--pe-text-muted); }
+    .pe-session-row dd {
+      margin: 0; min-width: 0; flex: 1; font-size: 13px; font-weight: 500;
+      color: var(--pe-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Floating first step */
+    .pe-rail-float {
+      position: relative;
+      margin-bottom: 20px;
+      border-radius: 26px;
+      padding: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f4ff 55%, #e6e3ff 100%);
+      box-shadow: 0 18px 36px rgba(81, 68, 245, 0.16), inset 0 -6px 16px rgba(81, 68, 245, 0.08);
+    }
+    html.dark .pe-rail-float {
+      background: linear-gradient(135deg, #1b1f2e 0%, #1f2238 55%, #262948 100%);
+      border: 1px solid var(--pe-border);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36), inset 0 -6px 16px rgba(123, 108, 255, 0.1);
+    }
+    .pe-rail-float .pe-rail-card,
+    .pe-rail-float .pe-railstep:hover .pe-rail-card,
+    .pe-rail-float .pe-railstep-on .pe-rail-card {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Main Rail */
+    .pe-rail {
+      border-radius: 26px;
+      background: var(--pe-surface);
+      padding: 14px;
+      box-shadow: var(--pe-shadow-card);
+      border: 1px solid var(--pe-divider);
+    }
+    .pe-rail-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pe-rail-connector {
+      pointer-events: none;
+      position: absolute;
+      top: 34px;
+      bottom: 34px;
+      left: 25px;
+      width: 0;
+      border-left: 2px dashed rgba(81, 68, 245, 0.28);
+    }
+    html.dark .pe-rail-connector {
+      border-left-color: rgba(123, 108, 255, 0.32);
+    }
+
+    .pe-railstep {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pe-rail-icon {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      color: var(--pe-brand);
+      background: var(--pe-icon-well);
+      box-shadow: var(--pe-icon-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .pe-rail-icon { color: #c4bcff; }
+    .pe-railstep:hover .pe-rail-icon,
+    .pe-railstep-on .pe-rail-icon {
+      transform: scale(1.06);
+      box-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.22), 0 14px 28px rgba(81, 68, 245, 0.32);
+    }
+    .pe-rail-dot {
+      position: absolute;
+      right: 1px;
+      top: 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pe-brand);
+      border: 2px solid var(--pe-surface);
+      display: none;
+    }
+    .pe-rail-card {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #f3f1ff 58%, #e6e3ff 100%);
+      box-shadow: inset 0 -8px 18px rgba(81, 68, 245, 0.06), 0 10px 24px rgba(18, 30, 64, 0.05);
+      transition: transform 0.26s ease, box-shadow 0.26s ease;
+    }
+    html.dark .pe-rail-card {
+      background: linear-gradient(135deg, #1b2030 0%, #20253a 58%, #262b44 100%);
+      box-shadow: inset 0 -8px 18px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .pe-rail-card::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 5px;
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(to bottom, #fea20f, #5144f5);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .pe-railstep:hover .pe-rail-card,
+    .pe-railstep-on .pe-rail-card {
+      transform: translateX(4px);
+      box-shadow: inset 0 -8px 18px rgba(81, 68, 245, 0.12), 0 16px 34px rgba(81, 68, 245, 0.18);
+    }
+    html.dark .pe-railstep:hover .pe-rail-card,
+    html.dark .pe-railstep-on .pe-rail-card {
+      box-shadow: inset 0 -8px 18px rgba(123, 108, 255, 0.15), 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    .pe-railstep:hover .pe-rail-card::before,
+    .pe-railstep-on .pe-rail-card::before { opacity: 1; }
+
+    .pe-rail-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: linear-gradient(90deg, #5144f5 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.dark .pe-rail-label {
+      background: linear-gradient(90deg, #a69bff 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .pe-rail-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--pe-text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Stub screen card when switching away from progress */
+    .pe-stub-card {
+      border-radius: 20px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      padding: 28px;
+      box-shadow: var(--pe-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .pe-stub-card h2 { margin: 0; font-size: 19px; }
+    .pe-stub-card p { margin: 0; font-size: 14px; color: var(--pe-text-muted); max-width: 56ch; }
+
+    @media (max-width: 1023px) {
+      .pe-layout {
+        flex-direction: column;
+        padding: 16px 16px 56px;
+        gap: 16px;
+      }
+      .pe-rail-col {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        padding: 0;
+      }
+      .pe-obj { display: none; }
+      .pe-rail-float {
+        margin: 0;
+        flex-shrink: 0;
+        padding: 6px;
+        border-radius: 22px;
+      }
+      .pe-rail {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 22px;
+      }
+      .pe-rail-steps {
+        flex-direction: row;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 2px;
+      }
+      .pe-rail-connector,
+      .pe-rail-card { display: none; }
+      .pe-rail-icon { width: 44px; height: 44px; }
+      .pe-railstep-on .pe-rail-dot { display: block; }
+    }
+
+    .pe-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px;
+      border-radius: 11px; font-size: 13px; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--pe-border);
+      background: linear-gradient(180deg, var(--pe-surface) 0%, var(--pe-surface-2) 100%);
+      color: var(--pe-text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 6px rgba(16, 24, 40, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    html.dark .pe-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 3px 10px rgba(0, 0, 0, 0.28); }
+    .pe-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--pe-line); }
+    .pe-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pe-btn-primary {
+      background: linear-gradient(180deg, #6558ff 0%, var(--pe-brand) 100%);
+      border-color: var(--pe-brand); color: #fff;
+      border-radius: 999px; padding: 0 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 8px rgba(0, 0, 0, 0.18), 0 8px 20px rgba(81, 68, 245, 0.28);
+    }
+    .pe-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #7367ff 0%, var(--pe-brand-hover) 100%); border-color: var(--pe-brand-hover); transform: translateY(-1px); }
+    .pe-btn-accent {
+      background: linear-gradient(180deg, #ffb83d 0%, var(--pe-accent) 100%);
+      border-color: var(--pe-accent); color: #12121a; font-weight: 600;
+      border-radius: 999px; padding: 0 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 8px rgba(180, 100, 0, 0.22), 0 8px 20px rgba(254, 162, 15, 0.30);
+    }
+    .pe-btn-accent:hover:not(:disabled) { background: linear-gradient(180deg, #ffc35a 0%, var(--pe-accent-hover) 100%); border-color: var(--pe-accent-hover); transform: translateY(-1px); }
+    .pe-btn-toggle[aria-pressed="true"] {
+      background: var(--pe-brand-soft); border-color: var(--pe-brand); color: var(--pe-brand-text-strong);
+    }
+    .pe-btn-sm { height: 28px; padding: 0 12px; font-size: 12px; border-radius: 999px; }
+    .pe-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--pe-text-muted); cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pe-icon-btn:hover:not(:disabled) { background: var(--pe-surface-2); color: var(--pe-text); }
+    .pe-icon-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .pe-icon-btn-danger { color: var(--pe-text-faint); }
+    .pe-icon-btn-danger:hover:not(:disabled) { background: var(--pe-error-bg); color: var(--pe-error); }
+    .pe-hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(123, 108, 255, 0.55), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 10% 90%, rgba(51, 161, 228, 0.45), transparent 70%),
+        linear-gradient(135deg, #1a1550 0%, #261e8a 45%, #5144f5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 26px 28px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(26, 21, 80, 0.22);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    html.dark .pe-hero {
+      background: var(--pe-surface);
+      color: var(--pe-text);
+      border: 1px solid var(--pe-border);
+      border-radius: 14px;
+      padding: 18px 20px 14px;
+      box-shadow: var(--pe-shadow-card);
+    }
+    .pe-section::before {
+      content: ""; position: absolute; inset: 0 14px auto 14px; height: 2px; border-radius: 999px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(81, 68, 245, 0.38) 16%,
+        rgba(138, 107, 255, 0.68) 50%,
+        rgba(51, 161, 228, 0.44) 84%,
+        transparent 100%);
+      pointer-events: none; z-index: 2;
+    }
+    .pe-section::after {
+      content: ""; position: absolute; inset: 0 24px auto 24px; height: 18px;
+      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(138, 107, 255, 0.14), transparent 75%);
+      pointer-events: none; z-index: 0;
+    }
+    html.dark .pe-section::before {
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(123, 108, 255, 0.30) 18%,
+        rgba(162, 152, 255, 0.55) 50%,
+        rgba(51, 161, 228, 0.34) 82%,
+        transparent 100%);
+    }
+    html.dark .pe-section::after {
+      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(123, 108, 255, 0.16), transparent 75%);
+    }
+    .pe-hero-top {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .pe-hero-icon {
+      position: relative; overflow: hidden;
+      width: 54px; height: 54px; border-radius: 18px;
+      background: radial-gradient(circle at 30% 22%, #ffffff 0%, #eef2ff 54%, #d3d9ff 100%);
+      box-shadow:
+        0 14px 28px rgba(14, 10, 58, 0.42),
+        0 4px 10px rgba(81, 68, 245, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.96),
+        inset 0 -5px 10px rgba(81, 68, 245, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: #5144f5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pe-hero-icon::before {
+      content: ""; position: absolute; top: 3px; left: 7px; right: 7px; height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .pe-hero-icon svg {
+      position: relative; z-index: 1;
+      filter: drop-shadow(0 2px 3px rgba(81, 68, 245, 0.28));
+    }
+    html.dark .pe-hero-icon {
+      background: radial-gradient(circle at 30% 22%, #3f466e 0%, #242942 58%, #16192a 100%);
+      border-color: rgba(162, 152, 255, 0.26);
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.55),
+        0 2px 8px rgba(81, 68, 245, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.24),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.55);
+      color: var(--pe-brand-text);
+    }
+    html.dark .pe-hero-icon::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    .pe-hero-heading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pe-hero-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pe-hero-desc-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pe-hero-desc-row.is-hidden { display: none; }
+    .layout-edit-on .pe-hero-desc-row.is-hidden { display: flex; }
+    .pe-hero-desc.is-empty { color: rgba(255, 255, 255, 0.58); font-style: italic; }
+    html.dark .pe-hero-desc.is-empty { color: var(--pe-text-faint); }
+    .pe-hero-desc-btn {
+      display: none; align-items: center; gap: 4px; padding: 2px 8px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .pe-hero-desc-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .layout-edit-on .pe-hero-desc-btn { display: inline-flex; }
+    html.dark .pe-hero-desc-btn {
+      border-color: var(--pe-border); background: var(--pe-surface-2); color: var(--pe-text-muted);
+    }
+    .pe-hero h1 {
+      margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 600;
+      line-height: 1.1; letter-spacing: -0.02em; color: var(--pe-accent);
+    }
+    html.dark .pe-hero h1 { color: var(--pe-text); font-size: 1.25rem; line-height: 1.3; }
+    .pe-hero-primary-actions {
+      margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pe-hero-desc {
+      margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.85);
+    }
+    html.dark .pe-hero-desc { color: var(--pe-text-muted); font-size: 13px; }
+    .pe-hero-desc code {
+      background: rgba(255, 255, 255, 0.14); padding: 1px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #fff;
+    }
+    html.dark .pe-hero-desc code { background: var(--pe-surface-2); color: var(--pe-text); }
+    .pe-hero-keyline {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; color: rgba(255, 255, 255, 0.65);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    html.dark .pe-hero-keyline { color: var(--pe-text-faint); }
+    .pe-dot { width: 7px; height: 7px; border-radius: 999px; background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.5); }
+    .pe-dot.dirty { background: var(--pe-accent); box-shadow: 0 0 8px rgba(254, 162, 15, 0.6); }
+
+    .pe-hero-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    html.dark .pe-hero-bar { border-top-color: var(--pe-divider); }
+    .pe-hero-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.92);
+      font-size: 12px; font-weight: 500; cursor: pointer; backdrop-filter: blur(6px);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pe-hero-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); transform: translateY(-1px); }
+    .pe-hero-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.24); border-color: #fff; color: #fff; font-weight: 600;
+    }
+    .pe-hero-btn-ghost {
+      border-color: transparent; background: transparent; color: rgba(255, 255, 255, 0.72); padding: 0 9px;
+    }
+    .pe-hero-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12); border-color: transparent; color: #fff; transform: none;
+    }
+    html.dark .pe-hero-btn {
+      background: var(--pe-surface-2); border-color: var(--pe-border); color: var(--pe-text); backdrop-filter: none;
+    }
+    html.dark .pe-hero-btn:hover { border-color: var(--pe-brand); background: var(--pe-surface); }
+    html.dark .pe-hero-btn[aria-pressed="true"] {
+      background: var(--pe-brand-soft); border-color: var(--pe-brand); color: var(--pe-brand-text-strong);
+    }
+    html.dark .pe-hero-btn-ghost { background: transparent; border-color: transparent; color: var(--pe-text-muted); }
+    html.dark .pe-hero-btn-ghost:hover { background: var(--pe-surface-2); color: var(--pe-text); }
+    .pe-hero-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 2px; }
+    html.dark .pe-hero-sep { background: var(--pe-divider); }
+
+    .pe-status-metrics { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pe-stat-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10); color: rgba(255, 255, 255, 0.92);
+    }
+    .pe-stat-ok { border-color: rgba(74, 222, 128, 0.35); background: rgba(34, 197, 94, 0.16); color: #dcfce7; }
+    .pe-stat-warn { border-color: rgba(254, 162, 15, 0.55); background: rgba(254, 162, 15, 0.22); color: #fef3c7; }
+    .pe-stat-err { border-color: rgba(248, 113, 113, 0.55); background: rgba(239, 68, 68, 0.24); color: #fee2e2; }
+    html.dark .pe-stat-ok { background: var(--pe-success-bg); color: var(--pe-success); border-color: var(--pe-success-border); }
+    html.dark .pe-stat-warn { background: var(--pe-warn-bg); color: var(--pe-warning); border-color: var(--pe-warning-line); }
+    html.dark .pe-stat-err { background: var(--pe-error-bg); color: var(--pe-error); border-color: var(--pe-error-border); }
+    .pe-error-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pe-error-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.24); color: #fee2e2; cursor: pointer;
+    }
+    html.dark .pe-error-chip {
+      border-color: var(--pe-error-border); background: var(--pe-error-bg); color: var(--pe-error);
+    }
+    .pe-error-chip:hover { text-decoration: underline; }
+    .pe-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pe-actions-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pe-banner {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+      border-radius: 12px; font-size: 13px; margin-bottom: 14px;
+    }
+    .pe-banner-info { background: var(--pe-brand-soft); color: var(--pe-brand-text-strong); border: 1px solid var(--pe-border); }
+    .pe-banner-warn { background: var(--pe-warn-bg); color: var(--pe-warning); border: 1px solid var(--pe-warning-line); }
+
+    /* Mode Switcher */
+    .mode-toggle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.11) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(15, 16, 40, 0.22),
+        0 4px 12px rgba(15, 16, 40, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .mode-toggle-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(15, 16, 40, 0.22),
+        0 6px 16px rgba(15, 16, 40, 0.28);
+    }
+    .mode-toggle-btn:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 0 2px 5px rgba(15, 16, 40, 0.35),
+        0 1px 3px rgba(15, 16, 40, 0.2);
+    }
+    html.dark .mode-toggle-btn {
+      border-color: var(--pe-border);
+      background: linear-gradient(180deg, #2b314a 0%, #1d2236 100%);
+      color: var(--pe-text);
+      backdrop-filter: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    html.dark .mode-toggle-btn:hover {
+      border-color: var(--pe-brand);
+      background: linear-gradient(180deg, #333a57 0%, #232840 100%);
+    }
+    .mode-toggle-btn.is-constructor,
+    html.dark .mode-toggle-btn.is-constructor {
+      background: linear-gradient(180deg, #7467ff 0%, #5144f5 52%, #3d30d4 100%);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -2px 5px rgba(20, 12, 100, 0.48),
+        0 6px 16px rgba(81, 68, 245, 0.45);
+    }
+    .mode-toggle-btn.is-constructor:hover,
+    html.dark .mode-toggle-btn.is-constructor:hover {
+      background: linear-gradient(180deg, #8175ff 0%, #5c4ff8 52%, #4437df 100%);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        inset 0 -2px 5px rgba(20, 12, 100, 0.48),
+        0 8px 20px rgba(81, 68, 245, 0.55);
+    }
+    .mode-toggle-btn.is-constructor:active,
+    html.dark .mode-toggle-btn.is-constructor:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 0 2px 6px rgba(18, 10, 90, 0.55),
+        0 2px 6px rgba(81, 68, 245, 0.35);
+    }
+
+    /* Constructor Bar */
+    .constructor-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: var(--pe-brand-soft);
+      border: 1px solid var(--pe-border);
+    }
+    .layout-edit-on .constructor-bar { display: flex; }
+    .constructor-bar-info {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 12.5px; color: var(--pe-brand-text-strong); font-weight: 500;
+    }
+    .constructor-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pe-section {
+      position: relative;
+      background: var(--pe-grad-group); border: 1px solid rgba(81, 68, 245, 0.09); border-radius: 28px;
+      margin-bottom: 18px; box-shadow: var(--pe-shadow-card); overflow: hidden;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    html.dark .pe-section { border-color: var(--pe-border); }
+    .pe-section:hover { border-color: rgba(81, 68, 245, 0.22); }
+    html.dark .pe-section:hover { border-color: var(--pe-line); }
+    .pe-section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 18px 20px 14px; cursor: pointer; user-select: none; background: transparent;
+      transition: background 0.18s ease;
+    }
+    .pe-section-head:hover { background: rgba(81, 68, 245, 0.035); }
+    html.dark .pe-section-head:hover { background: rgba(255, 255, 255, 0.025); }
+    .pe-section-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pe-section-chevron {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--pe-icon-well); box-shadow: var(--pe-icon-shadow);
+      color: var(--pe-brand-text); font-size: 12px; transition: transform 0.25s ease;
+    }
+    .pe-section-chevron.open { transform: rotate(180deg); }
+    .pe-section-title { margin: 0; font-size: 15px; font-weight: 600; }
+    .pe-section-meta { display: flex; align-items: center; gap: 8px; }
+    .pe-req-counter { font-size: 12px; color: var(--pe-text-muted); }
+    .pe-badge-warn {
+      display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px;
+      padding: 0 7px; border-radius: 999px; background: var(--pe-error); color: #fff; font-size: 11px; font-weight: 700;
+      box-shadow: 0 3px 8px rgba(217, 45, 32, 0.28);
+    }
+    /* Идея с localhost:3000 (Faq.tsx): свёрнутый раздел показывает компактные чипы параметров внутри */
+    .pe-collapsed-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 16px;
+    }
+    .pe-collapsed-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid rgba(81, 68, 245, 0.12);
+      background: var(--pe-grad-field); box-shadow: var(--pe-shadow-field);
+      color: var(--pe-text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    html.dark .pe-collapsed-chip { border-color: var(--pe-border); }
+    .pe-collapsed-chip:hover {
+      transform: translateY(-1px); border-color: var(--pe-brand);
+      background: var(--pe-brand-soft); color: var(--pe-brand-text-strong);
+    }
+    .pe-collapsed-chip.is-err { border-color: var(--pe-error-border); background: var(--pe-error-bg); color: var(--pe-error); }
+    .pe-chip-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--pe-line); }
+    .pe-chip-dot.filled { background: var(--pe-success); }
+    .pe-chip-dot.err { background: var(--pe-error); }
+
+    .pe-section-body {
+      padding: 4px 20px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Идея с localhost:3000 (.process-card::before) + существующий .pe-f градиент и объём из globals.css */
+    .pe-field {
+      position: relative; overflow: hidden;
+      background: var(--pe-grad-field);
+      border: 1px solid rgba(81, 68, 245, 0.08);
+      border-radius: 16px;
+      box-shadow: var(--pe-shadow-field);
+      padding: 13px 15px 13px 19px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    html.dark .pe-field { border-color: var(--pe-border); }
+    .pe-field::before {
+      content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 999px;
+      background: linear-gradient(to bottom, transparent 0%, var(--pe-accent) 20%, var(--pe-brand) 80%, transparent 100%);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .pe-field:hover::before, .pe-field:focus-within::before { opacity: 1; }
+    .pe-field:focus-within {
+      border-color: var(--pe-brand); background: var(--pe-grad-field-focus);
+      box-shadow: 0 0 0 3px var(--pe-brand-soft), var(--pe-shadow-field);
+    }
+    .pe-field.has-error { border-color: var(--pe-error); background: var(--pe-error-bg); }
+    .pe-field.has-error::before { background: var(--pe-error); opacity: 1; }
+    .pe-empty-section {
+      grid-column: 1 / -1;
+      padding: 18px 16px; border-radius: var(--pe-radius-lg);
+      border: 1px dashed var(--pe-border); background: var(--pe-surface-2);
+      color: var(--pe-text-muted); font-size: 13px; text-align: center;
+    }
+    .pe-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .pe-field-labels { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pe-field-title { font-size: 13px; font-weight: 600; }
+    .pe-req-star { color: var(--pe-error); font-weight: 700; }
+    .pe-req-tag {
+      font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+      padding: 1px 6px; border-radius: 6px; background: var(--pe-brand-soft); color: var(--pe-brand-text-strong);
+    }
+    .pe-field-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--pe-text-faint); }
+    .pe-field-right { display: flex; align-items: center; gap: 6px; }
+    .pe-char-count { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--pe-text-faint); }
+    .pe-char-count.over { color: var(--pe-error); font-weight: 700; }
+    .pe-input {
+      width: 100%; height: 36px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--pe-border); background: var(--pe-surface); color: var(--pe-text);
+      font-size: 13px; font-family: inherit; outline: none;
+      box-shadow: inset 0 2px 4px rgba(16, 24, 40, 0.045);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    html.dark .pe-input { box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35); }
+    .pe-input:focus {
+      border-color: var(--pe-brand);
+      box-shadow: inset 0 1px 2px rgba(81, 68, 245, 0.06), 0 0 0 3px var(--pe-brand-soft);
+    }
+    .pe-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pe-switch {
+      position: relative; width: 40px; height: 22px; border-radius: 999px; border: none;
+      background: var(--pe-line); cursor: pointer; transition: background 0.15s; flex-shrink: 0;
+    }
+    .pe-switch[aria-checked="true"] { background: var(--pe-brand); }
+    .pe-switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+      border-radius: 999px; background: #fff; transition: transform 0.15s;
+    }
+    .pe-switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+    /* Идея с localhost:3000 (ApplicationForm.tsx): подсказки скрыты в покое и раскрываются при фокусе на поле (или в режиме «Настройка вида») */
+    .pe-hint {
+      margin-top: 0; max-height: 0; opacity: 0; overflow: hidden;
+      font-size: 12px; color: var(--pe-text-muted); display: flex; align-items: center; gap: 6px;
+      transition: max-height 0.2s ease, opacity 0.2s ease, margin-top 0.2s ease;
+    }
+    .pe-field:focus-within .pe-hint, .layout-edit-on .pe-hint {
+      margin-top: 6px; max-height: 40px; opacity: 1;
+    }
+    /* Идея с localhost:3000 (ApplicationForm.tsx .form-chip): пилюльные переключатели для булевых полей */
+    .pe-chip-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .pe-form-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
+      border-radius: 999px; border: 1px solid var(--pe-border);
+      background: linear-gradient(180deg, var(--pe-surface) 0%, var(--pe-surface-2) 100%);
+      color: var(--pe-text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 5px rgba(16, 24, 40, 0.05);
+      transition: all 0.15s ease;
+    }
+    html.dark .pe-form-chip { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.25); }
+    .pe-form-chip:hover { border-color: var(--pe-brand); color: var(--pe-text); transform: translateY(-1px); }
+    .pe-form-chip[aria-pressed="true"] {
+      background: linear-gradient(180deg, #6558ff 0%, var(--pe-brand) 100%);
+      border-color: var(--pe-brand); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.18), 0 5px 14px rgba(81, 68, 245, 0.28);
+    }
+    .pe-issue { margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--pe-error); }
+    .pe-layout-tool { display: none; }
+    .layout-edit-on .pe-layout-tool { display: inline-flex; }
+    .pe-grip { color: var(--pe-text-faint); cursor: grab; font-size: 13px; user-select: none; align-items: center; justify-content: center; }
+
+    .pe-modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(26, 21, 80, 0.7);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .pe-modal-backdrop.open { display: flex; }
+    .pe-modal {
+      width: 100%; max-width: 620px; max-height: 88vh; background: var(--pe-surface);
+      border: 1px solid var(--pe-border); border-radius: 18px; box-shadow: var(--pe-shadow-modal);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .pe-modal.sm { max-width: 440px; }
+    /* Стиль модального окна «Получить разбор проекта» (.reg-modal) без декоративных шаров */
+    .pe-modal.pe-reg-modal {
+      position: relative;
+      max-width: 720px;
+      border: none;
+      border-radius: 36px;
+      background:
+        radial-gradient(ellipse 60% 45% at 78% 62%, rgba(169, 162, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 55% 30% at 25% 88%, rgba(190, 228, 255, 0.55), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #f5f4ff 55%, #ffffff 100%);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35), 0 30px 80px rgba(38, 30, 138, 0.4);
+    }
+    html.dark .pe-modal.pe-reg-modal {
+      background:
+        radial-gradient(ellipse 60% 45% at 78% 62%, rgba(81, 68, 245, 0.18), transparent 70%),
+        radial-gradient(ellipse 55% 30% at 25% 88%, rgba(51, 161, 228, 0.14), transparent 70%),
+        linear-gradient(180deg, #1b1e2e 0%, #161926 55%, #1b1e2e 100%);
+      box-shadow: 0 0 0 6px rgba(123, 108, 255, 0.14), 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+    .pe-reg-close {
+      position: absolute; top: 16px; right: 16px; z-index: 20;
+      width: 32px; height: 32px; border-radius: 9999px; border: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(180deg, #5144f5 0%, #33a1e4 100%);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .pe-reg-close:hover { opacity: 0.85; transform: scale(1.04); }
+    .pe-reg-inner {
+      padding: 36px 40px 32px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (max-width: 640px) { .pe-reg-inner { padding: 28px 20px 24px; } }
+    .pe-reg-title {
+      margin: 0 0 4px; text-align: center;
+      font-size: 26px; font-weight: 500; line-height: 1.25; color: #000000;
+    }
+    html.dark .pe-reg-title { color: var(--pe-text); }
+    .pe-reg-input {
+      height: 46px; border-radius: 24px; padding: 0 20px;
+      border: 1px solid #dbe7f1; background: #ffffff; color: #000000;
+      font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+    html.dark .pe-reg-input {
+      background: var(--pe-surface-2); border-color: var(--pe-border); color: var(--pe-text);
+    }
+    .pe-reg-input:hover:not(:focus) {
+      border-color: #a9a2ff; background-color: #faf9ff; transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(81, 68, 245, 0.12);
+    }
+    html.dark .pe-reg-input:hover:not(:focus) {
+      background-color: var(--pe-surface); border-color: var(--pe-brand);
+    }
+    .pe-reg-input:focus {
+      border-color: #5144f5;
+      box-shadow: 0 0 0 4px rgba(81, 68, 245, 0.16), 0 8px 20px rgba(81, 68, 245, 0.16);
+    }
+    .pe-reg-modal .pe-code-area {
+      border-radius: 24px; padding: 16px 20px; background: #ffffff;
+      border-color: #dbe7f1;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .pe-reg-modal .pe-code-area {
+      background: var(--pe-json-bg); border-color: var(--pe-border);
+    }
+    .pe-reg-modal .pe-code-area:focus {
+      border-color: #5144f5;
+      box-shadow: 0 0 0 4px rgba(81, 68, 245, 0.16);
+    }
+    .pe-reg-modal .pe-tpl-item {
+      border-radius: 22px; padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.85); border-color: #dbe7f1;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    html.dark .pe-reg-modal .pe-tpl-item {
+      background: var(--pe-surface-2); border-color: var(--pe-border);
+    }
+    .pe-reg-modal .pe-tpl-item:hover {
+      border-color: #a9a2ff; transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(81, 68, 245, 0.12);
+    }
+    .pe-reg-foot {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding-top: 6px; flex-wrap: wrap;
+    }
+    .pe-btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; padding: 0 32px; border-radius: 32px; border: none;
+      background: linear-gradient(90deg, #5144f5, #7b6cff); color: #ffffff;
+      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 12px 26px rgba(81, 68, 245, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .pe-btn-pill:hover:not(:disabled) {
+      background: linear-gradient(90deg, #4034df, #6a5bf5); transform: translateY(-2px);
+    }
+    .pe-btn-pill:disabled { opacity: 0.55; cursor: not-allowed; }
+    .pe-btn-pill-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 48px; padding: 0 24px; border-radius: 32px;
+      border: 1px solid #dbe7f1; background: rgba(255, 255, 255, 0.85); color: var(--pe-text);
+      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    html.dark .pe-btn-pill-soft {
+      background: var(--pe-surface-2); border-color: var(--pe-border);
+    }
+    .pe-btn-pill-soft:hover { border-color: #a9a2ff; transform: translateY(-1px); }
+    .pe-modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--pe-divider);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pe-modal-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .pe-modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .pe-modal-foot {
+      padding: 12px 20px; border-top: 1px solid var(--pe-divider);
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    }
+    .pe-tpl-list { display: flex; flex-direction: column; gap: 8px; }
+    .pe-tpl-item {
+      border: 1px solid var(--pe-border); background: var(--pe-surface-2); border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pe-tpl-meta { font-size: 12px; color: var(--pe-text-muted); margin-top: 3px; }
+    .pe-code-area {
+      width: 100%; min-height: 190px; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--pe-border); background: var(--pe-json-bg); color: var(--pe-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5;
+      resize: vertical; outline: none;
+    }
+    .pe-code-area:focus { border-color: var(--pe-brand); }
+    .pe-toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      background: var(--pe-text); color: var(--pe-surface); padding: 10px 16px;
+      border-radius: 12px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: none; align-items: center; gap: 10px;
+    }
+    .pe-toast.show { display: flex; }
+    .pe-footer-note { font-size: 12px; color: var(--pe-text-faint); text-align: center; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-header-left">
+      <span>JSONtor /promo-editor</span>
+      <span class="demo-pill">Прототип редизайна</span>
+    </div>
+    <div class="demo-header-actions">
+      <button type="button" class="pe-btn pe-btn-sm" id="btnUndo" disabled onclick="handleUndo()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Отменить (<span id="undoCount">0</span>)</button>
+      <button type="button" class="pe-btn pe-btn-sm" id="btnTheme" onclick="toggleTheme()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Тёмная тема</button>
+      <button type="button" class="pe-btn pe-btn-sm pe-btn-accent" onclick="simulateSave()">Сохранить</button>
+    </div>
+  </header>
+
+  <div class="pe-layout">
+    <nav class="pe-rail-col" aria-label="Разделы редактора">
+      <div class="pe-obj">
+        <button type="button" class="pe-obj-card" id="objCardBtn" aria-expanded="false" aria-haspopup="menu">
+          <div class="pe-obj-name" title="За пополнение от 1 000 рублей">За пополнение от 1 000 рублей</div>
+          <span class="pe-obj-sub" id="objCardSub">id=12 · Черновик · __params</span>
+          <svg class="pe-obj-caret" id="objCaret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pe-session-pop" id="sessionPop" role="menu">
+          <div class="pe-session-title">Сеанс редактора</div>
+          <dl class="pe-session-facts">
+            <div class="pe-session-row"><dt>Промоакция</dt><dd>id=12</dd></div>
+            <div class="pe-session-row"><dt>Текущий экран</dt><dd id="popScreenName">Параметры промоакции</dd></div>
+            <div class="pe-session-row"><dt>Макет</dt><dd>promo-params-redesign</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pe-rail-float" id="railFloat"></div>
+
+      <div class="pe-rail">
+        <div class="pe-rail-steps" id="railSteps"></div>
+      </div>
+    </nav>
+
+    <div class="pe-container" id="screenContainer">
+      <main id="appRoot">
+    <section class="pe-hero" aria-label="Заголовок и управление параметрами">
+      <div class="pe-hero-top">
+        <div class="pe-hero-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        </div>
+        <div class="pe-hero-heading">
+          <div class="pe-hero-title-row">
+            <h1 id="heroTitle">Параметры промоакции</h1>
+            <button type="button" class="pe-hero-desc-btn" onclick="editHeroTitle()" title="Редактировать название экрана"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          </div>
+        </div>
+        <div class="pe-hero-primary-actions">
+          <button class="mode-toggle-btn" id="btnLayoutEdit" type="button" aria-pressed="false" title="Переключить режим (Обычный / Конструктор)" onclick="toggleLayoutEdit()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Обычный</span>
+          </button>
+          <button type="button" class="pe-btn pe-btn-accent" onclick="simulateSave()">Сохранить</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="pe-hero-desc-row" id="heroDescRow">
+          <p class="pe-hero-desc" id="heroDesc">Колонки таблицы promotions. То, что настроите на остальных экранах, уйдёт в <code>settings</code> целиком.</p>
+          <button type="button" class="pe-hero-desc-btn" onclick="editHeroDesc()" title="Редактировать подзаголовок"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        </div>
+        <div class="pe-hero-keyline">
+          <span class="pe-dot" id="dirtyDot"></span>
+          <span id="dirtyLabel">Редактируется запись id=42 · без несохранённых правок</span>
+        </div>
+      </div>
+
+      <div class="pe-hero-bar">
+        <div class="pe-status-metrics">
+          <span class="pe-stat-badge pe-stat-ok" id="reqBadge">Обязательные: 5 из 5</span>
+          <span class="pe-stat-badge pe-stat-ok" id="errBadge">Ошибок нет</span>
+          <div class="pe-error-chips" id="errorChips"></div>
+        </div>
+        <div class="pe-actions-group">
+          <button type="button" class="pe-hero-btn pe-hero-btn-ghost" id="btnToggleAll" onclick="toggleAllSections()">Свернуть всё</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="constructor-bar" id="layoutEditBanner">
+      <div class="constructor-bar-info">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span id="constructorBarText">Режим конструктора: переименовывайте и переставляйте разделы и поля или используйте панель действий</span>
+      </div>
+      <div class="constructor-bar-actions">
+        <button type="button" class="pe-btn pe-btn-sm pe-btn-primary" onclick="addEmptySection()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Добавить раздел</button>
+        <button type="button" class="pe-btn pe-btn-sm" onclick="openTemplateModal()">Из шаблона</button>
+        <button type="button" class="pe-btn pe-btn-sm" onclick="openJsonModal()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Из JSON</button>
+        <button type="button" class="pe-btn pe-btn-sm" onclick="toggleLayoutEdit()">Готово</button>
+      </div>
+    </div>
+
+    <div id="sectionsContainer"></div>
+
+    <p class="pe-footer-note">Поля <code>id</code>, <code>update_datetime</code> и документ <code>settings</code> на этой странице не изменяются.</p>
+  </main>
+      <div id="stubScreenRoot" style="display:none;"></div>
+    </div>
+  </div>
+  <!-- Modal 1: Load from Template -->
+  <div class="pe-modal-backdrop" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="tplTitle">
+    <div class="pe-modal pe-reg-modal">
+      <button type="button" class="pe-reg-close" onclick="closeModal('templateModal')" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="pe-reg-inner">
+        <h2 class="pe-reg-title" id="tplTitle">Загрузить параметры из шаблона</h2>
+        <div class="pe-banner pe-banner-info" style="margin-bottom:0; border-radius:20px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Скопируются только 18 параметров промоакции «как есть». Документ <code>settings</code> останется без изменений. После загрузки проверьте <code>name</code>, <code>active</code> и даты.</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select class="pe-reg-input" id="tplTypeFilter" style="width:170px;" onchange="renderTemplates()">
+            <option value="">Все типы</option>
+            <option value="BONUS">BONUS</option>
+            <option value="CASHBACK">CASHBACK</option>
+            <option value="DISCOUNT">DISCOUNT</option>
+          </select>
+          <input class="pe-reg-input" id="tplSearch" placeholder="Поиск по названию или class..." style="flex:1; min-width:180px;" oninput="renderTemplates()" />
+        </div>
+        <div class="pe-tpl-list" id="tplList"></div>
+        <div class="pe-reg-foot">
+          <button type="button" class="pe-btn-pill-soft" onclick="closeModal('templateModal')">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Load from JSON -->
+  <div class="pe-modal-backdrop" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonTitle">
+    <div class="pe-modal pe-reg-modal">
+      <button type="button" class="pe-reg-close" onclick="closeModal('jsonModal')" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="pe-reg-inner">
+        <h2 class="pe-reg-title" id="jsonTitle">Загрузить параметры из JSON</h2>
+        <div class="pe-banner pe-banner-warn" style="margin-bottom:0; border-radius:20px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Отсутствующие в JSON поля будут очищены (строки и даты — в пустое значение, флаги — в <code>false</code>). Неизвестные ключи игнорируются. Документ <code>settings</code> не изменится.</span>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="pe-btn pe-btn-sm" style="border-radius:999px;" onclick="fillJsonSample('valid')">Пример валидного JSON</button>
+            <button type="button" class="pe-btn pe-btn-sm" style="border-radius:999px;" onclick="fillJsonSample('invalid')">Пример с ошибками</button>
+          </div>
+          <span class="pe-stat-badge pe-stat-ok" id="jsonPreviewBadge">Ожидание JSON</span>
+        </div>
+        <textarea class="pe-code-area" id="jsonInput" placeholder='{"type": "BONUS", "name": "Новая акция", "description": "Описание", "class": "BonusPromo", "channel": "APP"}' oninput="validateJsonInput()"></textarea>
+        <div class="pe-issue" id="jsonErrors" style="margin-top:0;"></div>
+        <div class="pe-reg-foot">
+          <button type="button" class="pe-btn-pill-soft" onclick="closeModal('jsonModal')">Отмена</button>
+          <button type="button" class="pe-btn-pill" id="btnApplyJson" disabled onclick="requestApplyJson()">Применить параметры</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Confirm Overwrite -->
+  <div class="pe-modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="pe-modal sm">
+      <div class="pe-modal-head">
+        <h2 id="confirmTitle">Перезаписать параметры?</h2>
+        <button type="button" class="pe-icon-btn" onclick="closeModal('confirmModal')" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="pe-modal-body">
+        <p style="margin:0; font-size:13px;" id="confirmText">В текущей форме есть несохранённые изменения параметров. Они будут заменены загруженными значениями.</p>
+        <p style="margin:0; font-size:12px; color:var(--pe-text-muted);">Документ <code>settings</code> не изменится. Вы сможете откатить загрузку кнопкой «Отменить» в шапке.</p>
+      </div>
+      <div class="pe-modal-foot">
+        <button type="button" class="pe-btn" onclick="closeModal('confirmModal')">Отмена</button>
+        <button type="button" class="pe-btn pe-btn-primary" id="btnConfirmOk">Перезаписать параметры</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pe-toast" id="toast"><span id="toastText"></span></div>
+  <script>
+    const PE_ICONS = {
+      grip: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>',
+      plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+      up: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+      down: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+      download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      moon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      sun: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+    };
+
+    const GROUPS = [
+      { id: 'main', title: 'Основное', open: true },
+      { id: 'identity', title: 'Идентификатор и статус', open: false },
+      { id: 'campaign', title: 'Кампания и служебные', open: false },
+      { id: 'periods', title: 'Периоды', open: false },
+    ];
+
+    const PARAMS = [
+      { key: 'name', group: 'main', title: 'Название', type: 'text', max: 255, required: true, hint: 'Показывается в списке и в карточке' },
+      { key: 'type', group: 'main', title: 'Тип промоакции', type: 'text', max: 50, required: true, hint: 'Например, BONUS' },
+      { key: 'description', group: 'main', title: 'Описание', type: 'text', max: 255, required: true, hint: 'Короткое пояснение для команды' },
+      { key: 'extended_description', group: 'main', title: 'Расширенное описание', type: 'text', max: 255, required: false, hint: 'Расширенное описание акции' },
+      { key: 'image_url', group: 'main', title: 'Изображение', type: 'text', max: 255, required: false, hint: 'URL картинки-обложки' },
+
+      { key: 'external_id', group: 'identity', title: 'Внешний идентификатор', type: 'text', max: 32, required: false, hint: 'Id во внешней системе, если используется' },
+      { key: 'active', group: 'identity', title: 'Активна', type: 'bool', required: false, hint: 'Включает и выключает акцию без удаления' },
+      { key: 'is_default', group: 'identity', title: 'По умолчанию', type: 'bool', required: false, hint: 'Используется как акция по умолчанию' },
+
+      { key: 'class', group: 'campaign', title: 'Класс обработчика', type: 'text', max: 255, required: true, hint: 'Имя класса на бэкенде' },
+      { key: 'channel', group: 'campaign', title: 'Канал', type: 'text', max: 255, required: true, hint: 'Канал проведения' },
+      { key: 'campaign_code', group: 'campaign', title: 'Код кампании', type: 'text', max: 255, required: false, hint: 'Связь с маркетинговой кампанией' },
+      { key: 'group_code', group: 'campaign', title: 'Код группы', type: 'text', max: 255, required: false, hint: 'Группировка нескольких промоакций' },
+      { key: 'promo_type_code', group: 'campaign', title: 'Код типа промо', type: 'text', max: 255, required: false, hint: 'Классификатор типа промоакции' },
+      { key: 'duration', group: 'campaign', title: 'Длительность (дни)', type: 'int', required: false, hint: 'Целое положительное число дней' },
+
+      { key: 'start_datetime', group: 'periods', title: 'Начало промоакции', type: 'dt', required: false, hint: 'Локальное время, без секунд' },
+      { key: 'end_datetime', group: 'periods', title: 'Окончание промоакции', type: 'dt', required: false, hint: 'Не раньше даты начала' },
+      { key: 'join_start_datetime', group: 'periods', title: 'Начало присоединения', type: 'dt', required: false, hint: 'Старт окна подключения участников' },
+      { key: 'join_end_datetime', group: 'periods', title: 'Окончание присоединения', type: 'dt', required: false, hint: 'Конец окна подключения участников' },
+    ];
+
+    const TEMPLATES = [
+      { id: 42, updated: '10.05.2026', values: { name: '7 акций Сбера', type: 'BONUS', description: 'Приветственные акции за первую сделку', extended_description: 'Механика начисления бонусных акций', image_url: 'https://cdn.example.com/sber7.png', external_id: 'EXT-42', active: true, is_default: false, class: 'Stock7Promo', channel: 'MOBILE_APP', campaign_code: 'CMP_2026_Q2', group_code: 'WELCOME', promo_type_code: 'GIFT_STOCK', duration: '30', start_datetime: '2026-06-01T10:00', end_datetime: '2026-06-30T23:59', join_start_datetime: '2026-06-01T10:00', join_end_datetime: '2026-06-20T23:59' } },
+      { id: 19, updated: '02.04.2026', values: { name: 'Кешбэк на всё 5%', type: 'CASHBACK', description: 'Возврат 5% на покупки в приложении', extended_description: '', image_url: '', external_id: 'CB-19', active: false, is_default: false, class: 'CashbackPromo', channel: 'WEB', campaign_code: 'CMP_SPRING', group_code: 'RETAIL', promo_type_code: 'CB_PERCENT', duration: '14', start_datetime: '2026-04-01T00:00', end_datetime: '2026-04-15T23:59', join_start_datetime: '', join_end_datetime: '' } },
+      { id: 8, updated: '15.03.2026', values: { name: 'Скидка на комиссию', type: 'DISCOUNT', description: 'Нулевая комиссия на 7 дней', extended_description: 'Для новых клиентов', image_url: '', external_id: '', active: true, is_default: true, class: 'FeeDiscountPromo', channel: 'ALL', campaign_code: '', group_code: '', promo_type_code: 'FEE_ZERO', duration: '7', start_datetime: '', end_datetime: '', join_start_datetime: '', join_end_datetime: '' } },
+    ];
+
+    let state = { ...TEMPLATES[0].values };
+    let savedSnapshot = JSON.stringify(state);
+    let undoStack = [];
+    let layoutEdit = false;
+    let pendingOverwrite = null;
+    let parsedJsonReady = null;
+
+    function isDirty() {
+      return JSON.stringify(state) !== savedSnapshot;
+    }
+
+    function validateField(p, val) {
+      if (p.type === 'bool') return null;
+      const s = String(val ?? '');
+      if (p.required && !s.trim()) return 'Обязательное поле';
+      if (p.max && s.length > p.max) return `Превышена длина (${s.length}/${p.max})`;
+      if (p.key === 'duration' && s.trim()) {
+        if (!/^\d+$/.test(s.trim()) || Number(s.trim()) < 1) return 'Укажите целое число ≥ 1';
+      }
+      if (p.key === 'end_datetime' && s && state.start_datetime && s < state.start_datetime) {
+        return 'Дата окончания не может быть раньше даты начала';
+      }
+      if (p.key === 'join_end_datetime' && s && state.join_start_datetime && s < state.join_start_datetime) {
+        return 'Дата окончания присоединения не может быть раньше даты начала';
+      }
+      return null;
+    }
+
+    function getAllErrors() {
+      const errs = {};
+      PARAMS.forEach(p => {
+        const msg = validateField(p, state[p.key]);
+        if (msg) errs[p.key] = msg;
+      });
+      return errs;
+    }
+    function updateHeaderAndStatus(errs) {
+      const reqFields = PARAMS.filter(p => p.required);
+      const reqFilled = reqFields.filter(p => String(state[p.key] ?? '').trim().length > 0).length;
+      const reqBadge = document.getElementById('reqBadge');
+      reqBadge.textContent = `Обязательные: ${reqFilled} из ${reqFields.length}`;
+      reqBadge.className = 'pe-stat-badge ' + (reqFilled === reqFields.length ? 'pe-stat-ok' : 'pe-stat-warn');
+
+      const errKeys = Object.keys(errs);
+      const errBadge = document.getElementById('errBadge');
+      const chips = document.getElementById('errorChips');
+      if (errKeys.length === 0) {
+        errBadge.textContent = 'Ошибок нет';
+        errBadge.className = 'pe-stat-badge pe-stat-ok';
+        chips.innerHTML = '';
+      } else {
+        errBadge.textContent = `Ошибок: ${errKeys.length}`;
+        errBadge.className = 'pe-stat-badge pe-stat-err';
+        chips.innerHTML = errKeys.map(k =>
+          `<button type="button" class="pe-error-chip" onclick="jumpToField('${k}')" title="${errs[k]}">${k}</button>`
+        ).join('');
+      }
+
+      const dirty = isDirty();
+      document.getElementById('dirtyDot').className = 'pe-dot' + (dirty ? ' dirty' : '');
+      document.getElementById('dirtyLabel').textContent = dirty
+        ? 'Редактируется запись id=42 · есть несохранённые правки'
+        : 'Редактируется запись id=42 · без несохранённых правок';
+
+      document.getElementById('undoCount').textContent = undoStack.length;
+      document.getElementById('btnUndo').disabled = undoStack.length === 0;
+    }
+
+    function render() {
+      const errs = getAllErrors();
+      updateHeaderAndStatus(errs);
+      const toggleBtn = document.getElementById('btnToggleAll');
+      if (toggleBtn) {
+        const anyOpen = GROUPS.some(g => g.open);
+        toggleBtn.textContent = anyOpen ? 'Свернуть всё' : 'Развернуть всё';
+      }
+
+      const container = document.getElementById('sectionsContainer');
+      container.innerHTML = GROUPS.map(g => {
+        const fields = PARAMS.filter(p => p.group === g.id);
+        const groupErrCount = fields.filter(p => errs[p.key]).length;
+        const reqInGroup = fields.filter(p => p.required);
+        const reqFilled = reqInGroup.filter(p => String(state[p.key] ?? '').trim().length > 0).length;
+
+        const collapsedChips = (!g.open && fields.length > 0) ? `
+          <div class="pe-collapsed-chips">
+            ${fields.map(p => {
+              const hasErr = Boolean(errs[p.key]);
+              const filled = p.type === 'bool' ? Boolean(state[p.key]) : String(state[p.key] ?? '').trim().length > 0;
+              const dotCls = hasErr ? 'err' : (filled ? 'filled' : '');
+              return `<button type="button" class="pe-collapsed-chip ${hasErr ? 'is-err' : ''}" onclick="jumpToField('${p.key}')" title="Перейти к параметру ${p.key}"><span class="pe-chip-dot ${dotCls}"></span>${p.title}</button>`;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const bodyContent = fields.length > 0
+          ? fields.map(p => renderField(p, errs[p.key])).join('')
+          : `<div class="pe-empty-section">Пустой блок. Переименуйте заголовок или перетащите сюда параметры в режиме настройки вида.</div>`;
+
+        return `
+          <section class="pe-section" id="section-${g.id}">
+            <div class="pe-section-head" onclick="toggleSection('${g.id}')">
+              <div class="pe-section-title-wrap">
+                <span class="pe-layout-tool pe-grip" title="Переместить раздел" onclick="event.stopPropagation()">${PE_ICONS.grip}</span>
+                <span class="pe-section-chevron ${g.open ? 'open' : ''}">${PE_ICONS.down}</span>
+                <h2 class="pe-section-title">${escapeHtml(g.title)}</h2>
+                <button type="button" class="pe-icon-btn pe-layout-tool" title="Переименовать раздел" onclick="event.stopPropagation(); renameItem('раздел', '${g.title}', '${g.id}')">${PE_ICONS.edit}</button>
+              </div>
+              <div class="pe-section-meta">
+                ${reqInGroup.length ? `<span class="pe-req-counter">Обязательные: ${reqFilled}/${reqInGroup.length}</span>` : ''}
+                ${groupErrCount > 0 ? `<span class="pe-badge-warn" title="Ошибок в разделе: ${groupErrCount}">${groupErrCount}</span>` : ''}
+                ${g.custom && fields.length === 0 ? `<button type="button" class="pe-icon-btn pe-icon-btn-danger" title="Удалить пустой блок" onclick="event.stopPropagation(); removeCustomSection('${g.id}')">${PE_ICONS.trash}</button>` : ''}
+              </div>
+            </div>
+            ${collapsedChips}
+            ${g.open ? `<div class="pe-section-body">${bodyContent}</div>` : ''}
+          </section>
+        `;
+      }).join('');
+    }
+
+    function renderField(p, err) {
+      const val = state[p.key];
+      const len = p.type === 'bool' ? 0 : String(val ?? '').length;
+      const overMax = p.max && len > p.max;
+      const reqMarkup = p.required
+        ? `<span class="pe-req-star" title="Обязательное поле">*</span><span class="pe-req-tag">обязат.</span>`
+        : '';
+
+      let controlHtml = '';
+      if (p.type === 'bool') {
+        const isTrue = Boolean(val);
+        controlHtml = `
+          <div class="pe-switch-row">
+            <div class="pe-chip-group" role="group" aria-label="${p.title}">
+              <button type="button" class="pe-form-chip" aria-pressed="${isTrue}" onclick="setBool('${p.key}', true)">Включено (true)</button>
+              <button type="button" class="pe-form-chip" aria-pressed="${!isTrue}" onclick="setBool('${p.key}', false)">Выключено (false)</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const inputType = p.type === 'dt' ? 'datetime-local' : (p.type === 'int' ? 'number' : 'text');
+        controlHtml = `<input id="input-${p.key}" class="pe-input" type="${inputType}" value="${escapeHtml(String(val ?? ''))}" oninput="onFieldInput('${p.key}', this.value)" />`;
+      }
+
+      return `
+        <div class="pe-field ${err ? 'has-error' : ''}" id="field-${p.key}">
+          <div class="pe-field-head">
+            <div class="pe-field-labels">
+              <span class="pe-layout-tool pe-grip" title="Переместить поле">${PE_ICONS.grip}</span>
+              <label class="pe-field-title" for="input-${p.key}">${p.title}</label>
+              ${reqMarkup}
+              <span class="pe-field-key">${p.key}</span>
+              <button type="button" class="pe-icon-btn pe-layout-tool" title="Переименовать поле" onclick="renameItem('поле', '${p.title}')">${PE_ICONS.edit}</button>
+            </div>
+            <div class="pe-field-right">
+              ${p.max ? `<span class="pe-char-count ${overMax ? 'over' : ''}">${len}/${p.max}</span>` : ''}
+            </div>
+          </div>
+          ${controlHtml}
+          ${err
+            ? `<div class="pe-issue">! ${err}</div>`
+            : `<div class="pe-hint"><span>${p.hint}</span><button type="button" class="pe-icon-btn pe-layout-tool" title="Изменить подсказку" onclick="renameItem('пояснение', '${p.hint}')">${PE_ICONS.edit}</button></div>`
+          }
+        </div>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function onFieldInput(key, value) {
+      undoStack.push({ ...state });
+      state[key] = value;
+      const errs = getAllErrors();
+      updateHeaderAndStatus(errs);
+      const p = PARAMS.find(x => x.key === key);
+      const card = document.getElementById('field-' + key);
+      const err = errs[key];
+      card.classList.toggle('has-error', Boolean(err));
+      const cnt = card.querySelector('.pe-char-count');
+      if (cnt && p.max) {
+        cnt.textContent = `${value.length}/${p.max}`;
+        cnt.classList.toggle('over', value.length > p.max);
+      }
+      const msgEl = card.querySelector('.pe-issue, .pe-hint');
+      if (msgEl) {
+        if (err) {
+          msgEl.className = 'pe-issue';
+          msgEl.textContent = '! ' + err;
+        } else {
+          msgEl.className = 'pe-hint';
+          msgEl.innerHTML = `<span>${p.hint}</span><button type="button" class="pe-icon-btn pe-layout-tool" title="Изменить подсказку" onclick="renameItem('пояснение', '${p.hint}')">${PE_ICONS.edit}</button>`;
+        }
+      }
+      if (key === 'start_datetime' || key === 'join_start_datetime') render();
+    }
+
+    function setBool(key, nextVal) {
+      if (Boolean(state[key]) === nextVal) return;
+      undoStack.push({ ...state });
+      state[key] = nextVal;
+      render();
+    }
+
+    function toggleSection(id) {
+      const g = GROUPS.find(x => x.id === id);
+      if (g) { g.open = !g.open; render(); }
+    }
+
+    function toggleAllSections() {
+      const anyOpen = GROUPS.some(g => g.open);
+      GROUPS.forEach(g => g.open = !anyOpen);
+      render();
+    }
+
+    function jumpToField(key) {
+      const p = PARAMS.find(x => x.key === key);
+      if (!p) return;
+      const g = GROUPS.find(x => x.id === p.group);
+      if (g && !g.open) { g.open = true; render(); }
+      const el = document.getElementById('input-' + key) || document.getElementById('field-' + key);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus?.();
+      }
+    }
+
+    let heroTitleText = 'Параметры промоакции';
+    let heroDescText = 'Колонки таблицы promotions. То, что настроите на остальных экранах, уйдёт в settings целиком.';
+
+    function renderHeroTitle() {
+      const el = document.getElementById('heroTitle');
+      el.textContent = heroTitleText;
+    }
+
+    function editHeroTitle() {
+      const next = prompt('Название экрана:', heroTitleText);
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed) {
+        showToast('Название экрана не может быть пустым');
+        return;
+      }
+      heroTitleText = trimmed;
+      renderHeroTitle();
+      showToast('Название экрана обновлено');
+    }
+
+    function renderHeroDesc() {
+      const row = document.getElementById('heroDescRow');
+      const el = document.getElementById('heroDesc');
+      const text = heroDescText.trim();
+      row.classList.toggle('is-hidden', !text);
+      el.classList.toggle('is-empty', !text);
+      if (!text) {
+        el.textContent = 'Подзаголовок не задан (нажмите кнопку редактирования, чтобы добавить)';
+      } else {
+        el.innerHTML = esc(text).replace(/\bsettings\b/g, '<code>settings</code>');
+      }
+    }
+
+    function editHeroDesc() {
+      const next = prompt('Подзаголовок в заглавной шапке (оставьте пустым, чтобы скрыть):', heroDescText);
+      if (next === null) return;
+      heroDescText = next.trim();
+      renderHeroDesc();
+      showToast(heroDescText ? 'Подзаголовок обновлён' : 'Подзаголовок скрыт');
+    }
+
+    function setLayoutEdit(next) {
+      if (layoutEdit === Boolean(next)) return;
+      layoutEdit = Boolean(next);
+      document.getElementById('appRoot').classList.toggle('layout-edit-on', layoutEdit);
+      const btn = document.getElementById('btnLayoutEdit');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(layoutEdit));
+        btn.classList.toggle('is-constructor', layoutEdit);
+        btn.innerHTML = layoutEdit
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Конструктор</span>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Обычный</span>';
+      }
+      const banner = document.getElementById('layoutEditBanner');
+      if (banner) banner.style.display = layoutEdit ? 'flex' : 'none';
+      renderHeroDesc();
+    }
+
+    function toggleLayoutEdit() {
+      setLayoutEdit(!layoutEdit);
+    }
+
+    let customSectionSeq = 0;
+
+    function addEmptySection() {
+      const id = 'custom_' + (++customSectionSeq);
+      GROUPS.push({ id, title: 'Новый', open: true, custom: true });
+      render();
+      const el = document.getElementById('section-' + id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Добавлен пустой раздел «Новый»');
+    }
+
+    function removeCustomSection(id) {
+      const idx = GROUPS.findIndex(x => x.id === id && x.custom);
+      if (idx === -1) return;
+      GROUPS.splice(idx, 1);
+      render();
+      showToast('Пустой блок удалён');
+    }
+
+    function renameItem(kind, current, groupId) {
+      if (kind === 'раздел' && groupId) {
+        const g = GROUPS.find(x => x.id === groupId);
+        if (!g) return;
+        const next = prompt('Название раздела:', g.title);
+        if (next !== null && next.trim()) {
+          g.title = next.trim();
+          render();
+          showToast(`Раздел переименован в «${g.title}»`);
+        }
+        return;
+      }
+      showToast(`Демо: переименование (${kind} «${current}»)`);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openTemplateModal() {
+      renderTemplates();
+      openModal('templateModal');
+    }
+
+    function renderTemplates() {
+      const typeF = document.getElementById('tplTypeFilter').value;
+      const q = document.getElementById('tplSearch').value.trim().toLowerCase();
+      const filtered = TEMPLATES.filter(t => {
+        if (typeF && t.values.type !== typeF) return false;
+        if (q && !t.values.name.toLowerCase().includes(q) && !t.values.class.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const list = document.getElementById('tplList');
+      if (!filtered.length) {
+        list.innerHTML = `<div style="text-align:center; padding:24px; color:var(--pe-text-muted); font-size:13px;">Ничего не найдено</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(t => `
+        <div class="pe-tpl-item">
+          <div>
+            <div style="font-weight:600; font-size:14px;">${t.values.name}</div>
+            <div class="pe-tpl-meta"><code>type=${t.values.type}</code> · <code>class=${t.values.class}</code> · id=${t.id} · ${t.values.active ? 'активна' : 'выкл.'} · обновлена ${t.updated}</div>
+          </div>
+          <button type="button" class="pe-btn pe-btn-sm pe-btn-primary" onclick="selectTemplate(${t.id})">Выбрать</button>
+        </div>
+      `).join('');
+    }
+
+    function selectTemplate(id) {
+      const tpl = TEMPLATES.find(t => t.id === id);
+      if (!tpl) return;
+      const apply = () => {
+        undoStack.push({ ...state });
+        state = { ...tpl.values };
+        closeModal('templateModal');
+        render();
+        showToast(`Параметры загружены из «${tpl.values.name}». Можно отменить кнопкой «Отменить».`);
+      };
+      if (isDirty()) {
+        pendingOverwrite = apply;
+        openModal('confirmModal');
+      } else {
+        apply();
+      }
+    }
+
+    function openJsonModal() {
+      validateJsonInput();
+      openModal('jsonModal');
+    }
+
+    function fillJsonSample(mode) {
+      const el = document.getElementById('jsonInput');
+      if (mode === 'valid') {
+        el.value = JSON.stringify({
+          name: "Новогодний бонус 2027",
+          type: "BONUS",
+          description: "Начисление бонусов за пополнение",
+          class: "NewYearBonusPromo",
+          channel: "MOBILE_APP",
+          active: true,
+          duration: 14,
+          start_datetime: "2026-12-25T00:00",
+          end_datetime: "2027-01-08T23:59",
+          unknown_extra_key: "будет проигнорировано"
+        }, null, 2);
+      } else {
+        el.value = JSON.stringify({
+          type: "BONUS",
+          duration: -5,
+          active: "yes",
+          start_datetime: "2026-06-10T10:00",
+          end_datetime: "2026-06-05T10:00"
+        }, null, 2);
+      }
+      validateJsonInput();
+    }
+    function validateJsonInput() {
+      const raw = document.getElementById('jsonInput').value.trim();
+      const badge = document.getElementById('jsonPreviewBadge');
+      const errBox = document.getElementById('jsonErrors');
+      const btn = document.getElementById('btnApplyJson');
+      parsedJsonReady = null;
+
+      if (!raw) {
+        badge.textContent = 'Ожидание JSON';
+        badge.className = 'pe-stat-badge pe-stat-warn';
+        errBox.textContent = '';
+        btn.disabled = true;
+        return;
+      }
+
+      let obj;
+      try {
+        obj = JSON.parse(raw);
+      } catch (e) {
+        badge.textContent = 'Ошибка синтаксиса';
+        badge.className = 'pe-stat-badge pe-stat-err';
+        errBox.textContent = 'Некорректный JSON: ' + e.message;
+        btn.disabled = true;
+        return;
+      }
+
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+        badge.textContent = 'Ошибка формата';
+        badge.className = 'pe-stat-badge pe-stat-err';
+        errBox.textContent = 'Корневой элемент должен быть JSON-объектом { ... }';
+        btn.disabled = true;
+        return;
+      }
+
+      const knownKeys = new Set(PARAMS.map(p => p.key));
+      const inputKeys = Object.keys(obj);
+      const found = inputKeys.filter(k => knownKeys.has(k));
+      const ignored = inputKeys.filter(k => !knownKeys.has(k));
+      const cleared = PARAMS.filter(p => !inputKeys.includes(p.key));
+
+      const errors = [];
+      const nextState = {};
+      PARAMS.forEach(p => {
+        const v = obj[p.key];
+        if (v === undefined || v === null) {
+          nextState[p.key] = p.type === 'bool' ? false : '';
+        } else if (p.type === 'bool') {
+          if (typeof v !== 'boolean') errors.push(`${p.key}: ожидается boolean (true/false)`);
+          nextState[p.key] = Boolean(v);
+        } else if (p.key === 'duration') {
+          const n = Number(v);
+          if (!Number.isInteger(n) || n < 1) errors.push('duration: ожидается целое число ≥ 1');
+          nextState[p.key] = String(v);
+        } else {
+          if (typeof v === 'object') errors.push(`${p.key}: ожидается строка`);
+          const str = String(v);
+          if (p.max && str.length > p.max) errors.push(`${p.key}: длина ${str.length} > ${p.max}`);
+          nextState[p.key] = str;
+        }
+      });
+
+      if (nextState.start_datetime && nextState.end_datetime && nextState.end_datetime < nextState.start_datetime) {
+        errors.push('end_datetime: дата окончания раньше даты начала');
+      }
+      if (nextState.join_start_datetime && nextState.join_end_datetime && nextState.join_end_datetime < nextState.join_start_datetime) {
+        errors.push('join_end_datetime: дата окончания присоединения раньше начала');
+      }
+
+      if (errors.length) {
+        badge.textContent = `Ошибок: ${errors.length}`;
+        badge.className = 'pe-stat-badge pe-stat-err';
+        errBox.innerHTML = errors.map(e => `<div>! ${e}</div>`).join('');
+        btn.disabled = true;
+      } else {
+        badge.textContent = `Найдено: ${found.length} · Очистится: ${cleared.length} · Игнор.: ${ignored.length}`;
+        badge.className = 'pe-stat-badge pe-stat-ok';
+        errBox.textContent = '';
+        parsedJsonReady = nextState;
+        btn.disabled = false;
+      }
+    }
+
+    function requestApplyJson() {
+      if (!parsedJsonReady) return;
+      const apply = () => {
+        undoStack.push({ ...state });
+        state = { ...parsedJsonReady };
+        closeModal('jsonModal');
+        render();
+        showToast('Параметры из JSON применены. Можно отменить кнопкой «Отменить».');
+      };
+      if (isDirty()) {
+        pendingOverwrite = apply;
+        openModal('confirmModal');
+      } else {
+        apply();
+      }
+    }
+
+    document.getElementById('btnConfirmOk').onclick = () => {
+      closeModal('confirmModal');
+      if (pendingOverwrite) {
+        const fn = pendingOverwrite;
+        pendingOverwrite = null;
+        fn();
+      }
+    };
+
+    function handleUndo() {
+      if (!undoStack.length) return;
+      state = undoStack.pop();
+      render();
+      showToast('Последнее изменение параметров отменено');
+    }
+
+    function simulateSave() {
+      savedSnapshot = JSON.stringify(state);
+      render();
+      showToast('Сохранено (демо-режим)');
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('btnTheme').innerHTML = dark ? `${PE_ICONS.sun} Светлая тема` : `${PE_ICONS.moon} Тёмная тема`;
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    const RAIL_ITEMS = [
+      {
+        id: "__params",
+        label: "Параметры промоакции",
+        sub: "Поля записи в базе данных",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/></svg>'
+      },
+      {
+        id: "__overview",
+        label: "Обзор документа",
+        sub: "Структура и сводка по правкам",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+      },
+      {
+        id: "progress",
+        label: "Прогресс",
+        sub: "Экран прогресса, условия и кнопки",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+      }
+    ];
+    let activeRailId = "__params";
+
+    function buildRailStepHtml(item, isActive) {
+      return `
+        <button
+          type="button"
+          class="pe-railstep ${isActive ? "pe-railstep-on" : ""}"
+          data-rail-id="${item.id}"
+          aria-current="${isActive ? "page" : "false"}"
+          title="${item.label}"
+        >
+          <span class="pe-rail-icon">
+            ${item.icon}
+          </span>
+          <span class="pe-rail-card">
+            <span class="pe-rail-label">${item.label}</span>
+            <span class="pe-rail-sub">${item.sub}</span>
+          </span>
+        </button>
+      `;
+    }
+
+    function renderRail() {
+      const head = RAIL_ITEMS[0];
+      const steps = RAIL_ITEMS.slice(1);
+      document.getElementById("railFloat").innerHTML = buildRailStepHtml(head, activeRailId === head.id);
+      document.getElementById("railSteps").innerHTML = steps.map((item) => buildRailStepHtml(item, activeRailId === item.id)).join("");
+
+      const activeItem = RAIL_ITEMS.find((x) => x.id === activeRailId) || RAIL_ITEMS[0];
+      document.getElementById("objCardSub").textContent = "id=12 · Черновик · " + activeItem.id;
+      document.getElementById("popScreenName").textContent = activeItem.label;
+
+      const appRoot = document.getElementById("appRoot");
+      const stubRoot = document.getElementById("stubScreenRoot");
+      if (activeRailId === "__params") {
+        appRoot.style.display = "";
+        stubRoot.style.display = "none";
+      } else {
+        appRoot.style.display = "none";
+        stubRoot.style.display = "block";
+        stubRoot.innerHTML = `
+          <div class="pe-stub-card">
+            <span class="demo-pill">Экран «${activeItem.label}» (${activeItem.id})</span>
+            <h2>${activeItem.label}</h2>
+            <p>${activeItem.sub}. В этом прототипе основной экран редактирования расположен на вкладке «Параметры промоакции».</p>
+            <button type="button" class="pe-btn pe-btn-primary" onclick="selectRailScreen('__params')">Вернуться к «Параметры промоакции»</button>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll(".pe-rail-col [data-rail-id]").forEach((btn) => {
+        btn.onclick = () => selectRailScreen(btn.dataset.railId);
+      });
+    }
+
+    function selectRailScreen(id) {
+      if (id === "progress") {
+        window.location.href = "./promo-progress-redesign-sidebar-preview.html";
+        return;
+      }
+      activeRailId = id;
+      renderRail();
+    }
+
+    // ObjectCard popover
+    const objBtn = document.getElementById("objCardBtn");
+    const sessionPop = document.getElementById("sessionPop");
+    const objCaret = document.getElementById("objCaret");
+    objBtn.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = !sessionPop.classList.contains("open");
+      if (willOpen) {
+        const rect = objBtn.getBoundingClientRect();
+        sessionPop.style.left = rect.left + "px";
+        sessionPop.style.top = (rect.bottom + 8) + "px";
+      }
+      sessionPop.classList.toggle("open", willOpen);
+      objCaret.classList.toggle("pe-obj-caret-on", willOpen);
+      objBtn.setAttribute("aria-expanded", String(willOpen));
+    };
+    document.addEventListener("click", (e) => {
+      if (!sessionPop.contains(e.target) && e.target !== objBtn) {
+        sessionPop.classList.remove("open");
+        objCaret.classList.remove("pe-obj-caret-on");
+        objBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    renderRail();
+    renderHeroTitle();
+    renderHeroDesc();
+    render();
+  </script>
+</body>
+</html>

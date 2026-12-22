@@ -1,0 +1,583 @@
+{
+  "table": "promotion_layouts",
+  "rows": [
+    {
+      "promotion_id": 4,
+      "scope": "name",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "name",
+              "startedVersion",
+              "siWebEnabled"
+            ]
+          },
+          {
+            "id": "version",
+            "title": "Версия приложения",
+            "keys": []
+          },
+          {
+            "id": "other",
+            "title": "Лимиты",
+            "keys": [
+              "limits"
+            ]
+          },
+          {
+            "id": "custom-mwvtsomh-ld58",
+            "title": "Новый раздел",
+            "keys": []
+          }
+        ],
+        "labels": {
+          "limits": "Личные лимиты",
+          "startedVersion": "Версия приложения",
+          "siWebEnabled": "Доступность в веб",
+          "limits.maxAmount": "Сумма лимита по сегментам",
+          "limits.subtitleSold": "Инфо о выплатах",
+          "limits.disclaimerDetail": "Ссылка на правила промоакции",
+          "limits.disclaimerDetail.key": "Ключ",
+          "limits.disclaimerDetail.link": "Путь к документу",
+          "limits.subtitleLimit": "Подзаголовок"
+        },
+        "hints": {
+          "limits": "Максимальная сумма выплаты по промоакции на одного клиента",
+          "name": "Отображается в профиле и в портфеле",
+          "startedVersion": "Клиенты со более старой версией промоакцию не увидят",
+          "siWebEnabled": "Показывать промоакцию в веб-приложении СберБанк Онлайн"
+        }
+      },
+      "updated_at": "2026-11-25T18:34:13Z"
+    },
+    {
+      "promotion_id": 4,
+      "scope": "overview",
+      "payload": {
+        "v": 1,
+        "labels": {
+          "progress": "Прогресс",
+          "name": "Название и лимиты",
+          "pushNotifications": "Уведомления",
+          "checkReward": "Обмен бонуса",
+          "promotion": "Портфель"
+        }
+      },
+      "updated_at": "2026-11-25T18:34:13Z"
+    },
+    {
+      "promotion_id": 4,
+      "scope": "params",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "type",
+              "class",
+              "campaign",
+              "channel",
+              "auto_consent",
+              "active"
+            ]
+          },
+          {
+            "id": "periods",
+            "title": "Сроки проведения",
+            "keys": [
+              "duration",
+              "start_datetime",
+              "end_datetime",
+              "join_start_datetime",
+              "join_end_datetime"
+            ]
+          },
+          {
+            "id": "campaign",
+            "title": "Описание промоакции",
+            "keys": [
+              "name",
+              "technical_description",
+              "description",
+              "extended_description"
+            ]
+          },
+          {
+            "id": "identity",
+            "title": "Технические параметры",
+            "keys": [
+              "priority",
+              "version"
+            ]
+          }
+        ],
+        "labels": {
+          "class": "Класс промоации",
+          "auto_consent": "Автоприсоединение",
+          "join_start_datetime": "Начало присоединения к промакции",
+          "join_end_datetime": "Окончание присоединения кпромоакции"
+        },
+        "hints": {
+          "type": "Уникальный идентификатор промоакции",
+          "class": "Вид помоакции, например CONVERT, GIFT",
+          "campaign": "Кампания для добавления клиента в промоакцию",
+          "channel": "Канал, например SI, BACKEND",
+          "auto_consent": "Автоматическое добавление клиента в промоакцию"
+        }
+      },
+      "updated_at": "2026-11-25T18:34:13Z"
+    },
+    {
+      "promotion_id": 11,
+      "scope": "name",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "name",
+              "startedVersion",
+              "siWebEnabled"
+            ]
+          },
+          {
+            "id": "version",
+            "title": "Версия приложения",
+            "keys": []
+          },
+          {
+            "id": "other",
+            "title": "Лимиты",
+            "keys": [
+              "limits",
+              "checkReward copy"
+            ]
+          },
+          {
+            "id": "custom-mwvtsomh-ld58",
+            "title": "Надежда",
+            "keys": [
+              "good"
+            ]
+          }
+        ],
+        "labels": {
+          "limits": "Личные лимиты",
+          "startedVersion": "Версия приложения",
+          "siWebEnabled": "Доступность в веб",
+          "limits.maxAmount": "Сумма лимита по сегментам",
+          "limits.subtitleSold": "Инфо о выплатах",
+          "limits.disclaimerDetail": "Ссылка на правила промоакции",
+          "limits.disclaimerDetail.key": "Ключ",
+          "limits.disclaimerDetail.link": "Путь к документу",
+          "limits.subtitleLimit": "Подзаголовок"
+        },
+        "hints": {
+          "limits": "Максимальная сумма выплаты по промоакции на одного клиента",
+          "name": "Отображается в профиле и в портфеле",
+          "startedVersion": "Клиенты со более старой версией промоакцию не увидят",
+          "siWebEnabled": "Показывать промоакцию в веб-приложении СберБанк Онлайн"
+        }
+      },
+      "updated_at": "2026-12-05T20:58:12Z"
+    },
+    {
+      "promotion_id": 11,
+      "scope": "overview",
+      "payload": {
+        "v": 1,
+        "labels": {
+          "progress": "Прогресс",
+          "name": "Название и лимиты",
+          "pushNotifications": "Уведомления",
+          "checkReward": "Обмен бонуса",
+          "promotion": "Портфель"
+        }
+      },
+      "updated_at": "2026-12-05T20:58:12Z"
+    },
+    {
+      "promotion_id": 11,
+      "scope": "params",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "type",
+              "class",
+              "campaign",
+              "channel",
+              "auto_consent",
+              "active"
+            ]
+          },
+          {
+            "id": "periods",
+            "title": "Сроки проведения",
+            "keys": [
+              "duration",
+              "start_datetime",
+              "end_datetime",
+              "join_start_datetime",
+              "join_end_datetime"
+            ]
+          },
+          {
+            "id": "campaign",
+            "title": "Описание промоакции",
+            "keys": [
+              "name",
+              "technical_description",
+              "description",
+              "extended_description"
+            ]
+          },
+          {
+            "id": "identity",
+            "title": "Технические параметры",
+            "keys": [
+              "priority",
+              "version"
+            ]
+          }
+        ],
+        "labels": {
+          "class": "Класс промоации",
+          "auto_consent": "Автоприсоединение",
+          "join_start_datetime": "Начало присоединения к промакции",
+          "join_end_datetime": "Окончание присоединения кпромоакции"
+        },
+        "hints": {
+          "type": "Уникальный идентификатор промоакции",
+          "class": "Вид помоакции, например CONVERT, GIFT",
+          "campaign": "Кампания для добавления клиента в промоакцию",
+          "channel": "Канал, например SI, BACKEND",
+          "auto_consent": "Автоматическое добавление клиента в промоакцию"
+        }
+      },
+      "updated_at": "2026-12-05T20:58:12Z"
+    },
+    {
+      "promotion_id": 11,
+      "scope": "screens",
+      "payload": {
+        "v": 2,
+        "screens": {
+          "defaultSettings": {
+            "labels": {
+              "gifts": "Бонусы по сегментам",
+              "gifts.mas": "MAS -сегмент",
+              "gifts.mvs": "MVS -сегмент",
+              "gifts.vip": "VIP - сегмент",
+              "seg": "Недоступные сегменты"
+            },
+            "hints": {
+              "segment": "Сегмент назначаемый клиенту при добавлении в промоакцию по умолчанию",
+              "gifts": "Какой бонус получает клиент в каждом сегменте в качестве вознаграждения",
+              "@": "Базовые параметры бонуса: тикер и количество"
+            }
+          },
+          "progress": {
+            "labels": {
+              "title": "Общий заголовок экрана",
+              "subtitle": "Общий подзаголовок"
+            },
+            "hints": {
+              "title": "Основной заголовок экрана прогресса",
+              "subtitle": "Основной подзаголовок экрана"
+            }
+          },
+          "checkReward": {
+            "labels": {
+              "isTaxAccounting": "Компенсация налога",
+              "completed.button": "Кнопка обмена",
+              "completed.disclaimerDetail.title": "Дисклеймер",
+              "notCompleted": "Запрещающий экран",
+              "completed.title": "Заголовок экрана"
+            },
+            "hints": {
+              "isTaxAccounting": "Добавляет к сумме выплаты стоимость налога",
+              "completed.description": "Информационная панель, появляется только на экране Продажи",
+              "completed.dealRules.title": "Отображается на экране Обмена с значком аккордеона",
+              "completed.dealRules.subtitle": "Отображается при раскрытии аккордеона. Может содержать ссылки",
+              "completed.dealRules": "Текст с условиями сделки на экране обмена",
+              "completed.disclaimerDetail.title": "Текст над кнопкой обмена, отсылающий к условиям сделки",
+              "completed.disclaimerDetail": "Юридический текст над кнопкой, отсылающий к условиям сделки",
+              "completed": "Экрана обмена. Нажимая кнопку Подать заявку клиет выполняет обмена виртуального бонуса на реальный актив"
+            }
+          }
+        }
+      },
+      "updated_at": "2026-12-05T20:58:12Z"
+    },
+    {
+      "promotion_id": 12,
+      "scope": "name",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "name",
+              "startedVersion",
+              "siWebEnabled"
+            ]
+          },
+          {
+            "id": "version",
+            "title": "Версия приложения",
+            "keys": []
+          },
+          {
+            "id": "other",
+            "title": "Лимиты",
+            "keys": [
+              "limits"
+            ]
+          }
+        ],
+        "labels": {
+          "limits": "Личные лимиты",
+          "startedVersion": "Версия приложения",
+          "siWebEnabled": "Доступность в веб",
+          "limits.maxAmount": "Сумма лимита по сегментам",
+          "limits.subtitleSold": "Инфо о выплатах",
+          "limits.disclaimerDetail": "Ссылка на правила промоакции",
+          "limits.disclaimerDetail.key": "Ключ",
+          "limits.disclaimerDetail.link": "Путь к документу",
+          "limits.subtitleLimit": "Подзаголовок"
+        },
+        "hints": {
+          "limits": "Максимальная сумма выплаты по промоакции на одного клиента",
+          "name": "Отображается в профиле и в портфеле",
+          "startedVersion": "Клиенты со более старой версией промоакцию не увидят",
+          "siWebEnabled": "Показывать промоакцию в веб-приложении СберБанк Онлайн"
+        }
+      },
+      "updated_at": "2026-11-25T06:57:27Z"
+    },
+    {
+      "promotion_id": 12,
+      "scope": "overview",
+      "payload": {
+        "v": 1,
+        "labels": {
+          "progress": "Прогресс",
+          "name": "Название и лимиты"
+        }
+      },
+      "updated_at": "2026-11-25T06:57:27Z"
+    },
+    {
+      "promotion_id": 12,
+      "scope": "params",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "type",
+              "class",
+              "campaign",
+              "channel",
+              "auto_consent",
+              "active"
+            ]
+          },
+          {
+            "id": "periods",
+            "title": "Сроки проведения",
+            "keys": [
+              "duration",
+              "start_datetime",
+              "end_datetime",
+              "join_start_datetime",
+              "join_end_datetime"
+            ]
+          },
+          {
+            "id": "campaign",
+            "title": "Описание промоакции",
+            "keys": [
+              "name",
+              "technical_description",
+              "description",
+              "extended_description"
+            ]
+          },
+          {
+            "id": "identity",
+            "title": "Технические параметры",
+            "keys": [
+              "priority",
+              "version"
+            ]
+          }
+        ],
+        "labels": {
+          "class": "Класс промоации",
+          "auto_consent": "Автоприсоединение",
+          "join_start_datetime": "Начало присоединения к промакции",
+          "join_end_datetime": "Окончание присоединения кпромоакции"
+        },
+        "hints": {
+          "type": "Уникальный идентификатор промоакции",
+          "class": "Вид помоакции, например CONVERT, GIFT",
+          "campaign": "Кампания для добавления клиента в промоакцию",
+          "channel": "Канал, например SI, BACKEND",
+          "auto_consent": "Автоматическое добавление клиента в промоакцию"
+        }
+      },
+      "updated_at": "2026-11-25T06:57:27Z"
+    },
+    {
+      "promotion_id": 13,
+      "scope": "name",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "name",
+              "startedVersion"
+            ]
+          },
+          {
+            "id": "version",
+            "title": "Версия приложения",
+            "keys": []
+          },
+          {
+            "id": "other",
+            "title": "Лимиты",
+            "keys": [
+              "limits"
+            ]
+          },
+          {
+            "id": "custom-mwvtsomh-ld58",
+            "title": "Доступность в Веб",
+            "keys": [
+              "siWebEnabled"
+            ]
+          }
+        ],
+        "labels": {
+          "limits": "Личные лимиты",
+          "startedVersion": "Версия приложения",
+          "siWebEnabled": "Доступность в веб",
+          "limits.maxAmount": "Сумма лимита по сегментам",
+          "limits.subtitleSold": "Инфо о выплатах",
+          "limits.disclaimerDetail": "Ссылка на правила промоакции",
+          "limits.disclaimerDetail.key": "Ключ",
+          "limits.disclaimerDetail.link": "Путь к документу",
+          "limits.subtitleLimit": "Подзаголовок",
+          "progress.title": "Заголовок экрана"
+        },
+        "hints": {
+          "limits": "Максимальная сумма выплаты по промоакции на одного клиента",
+          "name": "Отображается в профиле и в портфеле",
+          "startedVersion": "Клиенты со более старой версией промоакцию не увидят",
+          "siWebEnabled": "Показывать промоакцию в веб-приложении СберБанк Онлайн"
+        }
+      },
+      "updated_at": "2026-11-26T23:11:04Z"
+    },
+    {
+      "promotion_id": 13,
+      "scope": "overview",
+      "payload": {
+        "v": 1,
+        "labels": {
+          "progress": "Прогресс",
+          "name": "Название и лимиты",
+          "pushNotifications": "Уведомления",
+          "checkReward": "Обмен бонуса",
+          "promotion": "Портфель"
+        }
+      },
+      "updated_at": "2026-11-26T23:11:04Z"
+    },
+    {
+      "promotion_id": 13,
+      "scope": "params",
+      "payload": {
+        "v": 1,
+        "sections": [
+          {
+            "id": "main",
+            "title": "Основное",
+            "keys": [
+              "type",
+              "class",
+              "campaign",
+              "channel",
+              "auto_consent",
+              "active"
+            ]
+          },
+          {
+            "id": "periods",
+            "title": "Сроки проведения",
+            "keys": [
+              "duration",
+              "start_datetime",
+              "end_datetime",
+              "join_start_datetime",
+              "join_end_datetime"
+            ]
+          },
+          {
+            "id": "campaign",
+            "title": "Описание промоакции",
+            "keys": [
+              "name",
+              "technical_description",
+              "description",
+              "extended_description"
+            ]
+          },
+          {
+            "id": "identity",
+            "title": "Технические параметры",
+            "keys": [
+              "priority",
+              "version"
+            ]
+          }
+        ],
+        "labels": {
+          "class": "Класс промоации",
+          "auto_consent": "Автоприсоединение",
+          "join_start_datetime": "Начало присоединения к промакции",
+          "join_end_datetime": "Окончание присоединения кпромоакции"
+        },
+        "hints": {
+          "type": "Уникальный идентификатор промоакции",
+          "class": "Вид помоакции, например CONVERT, GIFT",
+          "campaign": "Кампания для добавления клиента в промоакцию",
+          "channel": "Канал, например SI, BACKEND",
+          "auto_consent": "Автоматическое добавление клиента в промоакцию"
+        }
+      },
+      "updated_at": "2026-11-26T23:11:04Z"
+    }
+  ]
+}

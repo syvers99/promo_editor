@@ -1,0 +1,2864 @@
+{
+  "table": "promotions",
+  "rows": [
+    {
+      "id": 1,
+      "type": "cashback",
+      "name": "Кэшбэк 10% на первый месяц",
+      "description": "Тестовая промоакция: кэшбэк 10% за оплату тарифа",
+      "active": true,
+      "duration": 30,
+      "start_datetime": "2026-12-01T00:00:00Z",
+      "end_datetime": "2026-12-31T23:59:59Z",
+      "channel": "app",
+      "settings": {
+        "screens": [
+          "main",
+          "payment"
+        ],
+        "banner": "promo_10.png"
+      },
+      "priority": 10,
+      "campaign": "winter-2026",
+      "class": "CashbackPromo",
+      "technical_description": null,
+      "join_start_datetime": "2026-11-25T00:00:00Z",
+      "join_end_datetime": "2026-12-25T23:59:59Z",
+      "extended_description": "Кэшбэк поступит на счёт в течение 3 рабочих дней",
+      "auto_consent": false,
+      "update_datetime": "2026-11-13T22:35:52Z",
+      "version": 2
+    },
+    {
+      "id": 3,
+      "type": "SBER002_11",
+      "name": "8 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "operator": "0512351",
+        "registerId": 371,
+        "docNumber": "ЦБ-100/99бб",
+        "docDate": "2026-02-01T00:00:00+03:00",
+        "startDate": "2026-04-02T00:00:00+03:00",
+        "endDate": "2026-05-04T00:00:00+03:00",
+        "maxBudget": 100000000
+      },
+      "priority": 1,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-14T19:47:03Z",
+      "version": 2
+    },
+    {
+      "id": 4,
+      "type": "SBER002_191",
+      "name": "9 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "siWebEnabled": true,
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        },
+        "progress": {
+          "title": "Как воспользоваться бонусом",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png"
+        },
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Участвовать», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ]
+      },
+      "priority": 14,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-25T18:34:11Z",
+      "version": 2
+    },
+    {
+      "id": 5,
+      "type": "SBER002_198",
+      "name": "9 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "siWebEnabled": true,
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Участвовать», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "title": "Как воспользоваться бонусом",
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        },
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        }
+      },
+      "priority": 14,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-15T00:00:41Z",
+      "version": 2
+    },
+    {
+      "id": 6,
+      "type": "SBER002_1987",
+      "name": "10 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": 78,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "siWebEnabled": true,
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Получить», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "title": "Как воспользоваться бонусом",
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        },
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        }
+      },
+      "priority": 14,
+      "campaign": "SBER002_11",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": true,
+      "update_datetime": "2026-11-15T02:04:41Z",
+      "version": 2
+    },
+    {
+      "id": 7,
+      "type": "SBER002_191",
+      "name": "9 акций Сбера",
+      "description": "SBER002_10",
+      "active": false,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "siWebEnabled": true,
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Участвовать», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "title": "Как воспользоваться бонусом",
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        },
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        }
+      },
+      "priority": 14,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-15T02:05:21Z",
+      "version": 2
+    },
+    {
+      "id": 8,
+      "type": "SBER005_1987",
+      "name": "10 акций Сбера",
+      "description": "SBER002_10",
+      "active": false,
+      "duration": 78,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "siWebEnabled": true,
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Получить», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "title": "Как воспользоваться бонусом",
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        },
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        }
+      },
+      "priority": 14,
+      "campaign": "SBER002_11",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": true,
+      "update_datetime": "2026-11-15T02:10:50Z",
+      "version": 2
+    },
+    {
+      "id": 9,
+      "type": "SBER002_198",
+      "name": "9 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "siWebEnabled": true,
+        "limits": {
+          "maxAmount": {
+            "mvs": 150000000,
+            "mas": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Участвовать», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "title": "Как воспользоваться бонусом",
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        }
+      },
+      "priority": 14,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-17T15:00:35Z",
+      "version": 2
+    },
+    {
+      "id": 10,
+      "type": "bonus",
+      "name": "bonus",
+      "description": "bonus",
+      "active": true,
+      "duration": null,
+      "start_datetime": null,
+      "end_datetime": null,
+      "channel": "bonus",
+      "settings": {
+        "metadata": {
+          "good": "13449",
+          "block": {
+            "well": "123"
+          }
+        },
+        "payload": {},
+        "settings": {},
+        "audit": {},
+        "custom": {}
+      },
+      "priority": 0,
+      "campaign": "bonus",
+      "class": "bonus",
+      "technical_description": null,
+      "join_start_datetime": null,
+      "join_end_datetime": null,
+      "extended_description": null,
+      "auto_consent": false,
+      "update_datetime": "2026-11-24T15:37:47Z",
+      "version": 2
+    },
+    {
+      "id": 11,
+      "type": "PODAROK99",
+      "name": "За инвестиции от 1 000 рублей",
+      "description": "10 акций Сбербанка за первые инвестиции для СберПервого",
+      "active": true,
+      "duration": 90,
+      "start_datetime": "2026-11-26T19:55:00Z",
+      "end_datetime": "2026-11-29T20:57:00Z",
+      "channel": "SI",
+      "settings": {
+        "name": "За инвестиции от 1 000 рублей",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "limits": {
+          "maxAmount": {
+            "vip": 30000,
+            "mvs": 30000,
+            "mas": 30000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_frk",
+            "link": "/documents/Pravila_SBER2025_V3.pdf"
+          }
+        },
+        "good": {},
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip",
+            "grip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ]
+          },
+          "seg": []
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "isTaxAccounting": true,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Информация для экрана Продажи",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "checkReward copy": {
+          "isTaxAccounting": true,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Информация для экрана Продажи",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png",
+          "hintWithdrawal": "Заявка на обмен обрабатывается"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/sberTeam2.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Бонус по программе\n«Я — акционер Сбера»\nмодуль 2",
+            "subtitle": "Три бонусных акции СберБанка\nза прохождение второго\nмодуля обучения",
+            "disclaimer": "Нажимая «Получить», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Получить», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_frk",
+              "link": "/documents/Pravila_SBER2025_V3.pdf"
+            },
+            "button": {
+              "title": "Получить",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Подарок уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "title": "Как воспользоваться\nбонусом",
+          "subtitle": "Откройте Молодёжную СберКарту с 1 октября до 30 ноября для участия в розыгрыше 5 000 акций Сбера. Если карта открыта, то вы уже участвуете в розыгрыше",
+          "conditions": {
+            "DEPOSIT": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "vip": "1000",
+                "mvs": "1000",
+                "mas": "1000"
+              }
+            },
+            "BUY": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Совершите покупки ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "vip": "1000",
+                "mvs": "1000",
+                "mas": "1000"
+              },
+              "link": {
+                "title": "На рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 3,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 30 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "29",
+                "vip": "29",
+                "mvs": "29"
+              },
+              "dependsOn": "DEPOSIT"
+            },
+            "SELL": {
+              "order": 4,
+              "titles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Обменяйте бонусную акцию на реальную акцию СберБанка\nдо date включительно, иначе она исчезнет",
+                "COMPLETED": "Обменяйте бонусную акцию на реальную акцию СберБанка\nдо date включительно, иначе она исчезнет"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_frk",
+            "link": "/documents/Pravila_SBER2025_V3.pdf"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "imgUrl": "/images/promo/gift/SBER2025V3Progress.png",
+          "segment": [
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "priority": 30,
+      "campaign": "PODAROK99",
+      "class": "CONVERT",
+      "technical_description": "О проведении акции «10 акций Сбербанка за первые инвестиции для СберПервого»",
+      "join_start_datetime": "2026-11-28T19:56:00Z",
+      "join_end_datetime": "2026-11-29T19:56:00Z",
+      "extended_description": "10 акций Сбербанка за первые инвестиции для СберПервого",
+      "auto_consent": true,
+      "update_datetime": "2026-12-05T20:58:12Z",
+      "version": 6
+    },
+    {
+      "id": 12,
+      "type": "bonus2",
+      "name": "За инвестиции от 10 000 рублей",
+      "description": "За инвестиции от 1 000 рублей",
+      "active": true,
+      "duration": 87,
+      "start_datetime": "2026-11-25T22:06:00Z",
+      "end_datetime": "2026-11-26T22:06:00Z",
+      "channel": "SI",
+      "settings": {
+        "name": "За инвестиции от 1 000 рублей",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7",
+          "good": {}
+        },
+        "limits": {
+          "maxAmount": {
+            "vip": 30000,
+            "mvs": 30000,
+            "mas": 30000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_frk",
+            "link": "/documents/Pravila_SBER2025_V3.pdf"
+          }
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ],
+        "checkReward": {
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы ...",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "hintWithdrawal": "Заявка на обмен обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/sberTeam2.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Бонус по программе\n«Я — акционер Сбера»\nмодуль 2",
+            "subtitle": "Три бонусных акции СберБанка\nза прохождение второго\nмодуля обучения",
+            "disclaimer": "Нажимая «Получить», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Получить», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_frk",
+              "link": "/documents/Pravila_SBER2025_V3.pdf"
+            },
+            "button": {
+              "title": "Получить",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Подарок уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "progress": {
+          "title": "Как воспользоваться\nбонусом",
+          "subtitle": "Откройте Молодёжную СберКарту с 1 октября до 30 ноября для участия в розыгрыше 5 000 акций Сбера. Если карта открыта, то вы уже участвуете в розыгрыше",
+          "imgUrl": "/images/promo/gift/SBER2025V3Progress.png",
+          "conditions": {
+            "DEPOSIT": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "vip": "1000",
+                "mvs": "1000",
+                "mas": "1000"
+              }
+            },
+            "BUY": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Совершите покупки ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "vip": "1000",
+                "mvs": "1000",
+                "mas": "1000"
+              },
+              "link": {
+                "title": "На рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 3,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 30 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "29",
+                "vip": "29",
+                "mvs": "29"
+              },
+              "dependsOn": "DEPOSIT"
+            },
+            "SELL": {
+              "order": 4,
+              "titles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Обменяйте бонусную акцию на реальную акцию СберБанка\nдо date включительно, иначе она исчезнет",
+                "COMPLETED": "Обменяйте бонусную акцию на реальную акцию СберБанка\nдо date включительно, иначе она исчезнет"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_frk",
+            "link": "/documents/Pravila_SBER2025_V3.pdf"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          }
+        }
+      },
+      "priority": 39,
+      "campaign": "bonus2",
+      "class": "bonus2",
+      "technical_description": "За инвестиции от 1 000 рублей",
+      "join_start_datetime": "2026-11-26T22:06:00Z",
+      "join_end_datetime": "2026-11-28T22:06:00Z",
+      "extended_description": "За инвестиции от 1 000 рублей",
+      "auto_consent": false,
+      "update_datetime": "2026-11-25T06:57:27Z",
+      "version": 7
+    },
+    {
+      "id": 13,
+      "type": "SBER002_191",
+      "name": "9 акций Сбера",
+      "description": "SBER002_10",
+      "active": true,
+      "duration": null,
+      "start_datetime": "2026-11-15T17:54:00Z",
+      "end_datetime": "2026-11-14T17:53:00Z",
+      "channel": "SI",
+      "settings": {
+        "name": "7 акций Сбера",
+        "startedVersion": {
+          "android": "2.16",
+          "ios": "3.7"
+        },
+        "limits": {
+          "maxAmount": {
+            "mas": 150000000,
+            "mvs": 150000000,
+            "vip": 150000000
+          },
+          "title": "Выплата будет ограничена  — amount ₽",
+          "subtitleLimit": "По условиям акции общая сумма выплат не может превышать amount ₽. ",
+          "subtitleSold": "Уже выплачено amount ₽",
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          }
+        },
+        "siWebEnabled": true,
+        "progress": {
+          "title": "Как воспользоваться бонусом",
+          "conditions": {
+            "OPENBA": {
+              "order": 1,
+              "titles": {
+                "NO_PROGRESS": "Откройте брокерский счет",
+                "IN_PROGRESS": "Откройте брокерский счет",
+                "COMPLETED": "Откройте брокерский счет",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": "Необходимо открыть брокерский счет для получения вознаграждения",
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "link": {
+                "title": "Открыть",
+                "key": "openba"
+              },
+              "required": true,
+              "trackingToPC": true
+            },
+            "DEPOSIT": {
+              "order": 2,
+              "titles": {
+                "NO_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "IN_PROGRESS": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETED": "Пополните брокерский счёт на сумму от amount ₽ до date",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Пополните ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "vip": "50000",
+                "mvs": "50000"
+              }
+            },
+            "BUY": {
+              "order": 3,
+              "titles": {
+                "NO_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "IN_PROGRESS": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETED": "Купите акции, облигации или фонды на общую сумму от amount ₽",
+                "COMPLETION_FAILED": "Условие не выполнено"
+              },
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": "Купите ещё на amount ₽",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "value": {
+                "mas": "50000",
+                "mvs": "50000",
+                "vip": "50000"
+              },
+              "link": {
+                "title": "На Рынок",
+                "key": "market"
+              }
+            },
+            "NO_MONEY_OUT": {
+              "order": 4,
+              "title": "После пополнения не выводите деньги ни с одного из своих брокерских счетов 50 дней, иначе бонус исчезнет",
+              "subtitles": {
+                "NO_PROGRESS": "Отсчёт начнётся после выполнения условия по пополнению",
+                "DEPENDS_ON_IS_NOT_COMPLETED": "Отсчёт начнётся после выполнения условия по пополнению",
+                "IN_PROGRESS": "Не выводите деньги до date включительно",
+                "COMPLETED": null
+              },
+              "required": true,
+              "trackingToPC": true,
+              "dependsOn": "DEPOSIT",
+              "value": {
+                "mas": "49",
+                "mvs": "49",
+                "vip": "49"
+              }
+            },
+            "SELL": {
+              "order": 5,
+              "title": "Обменяйте 7 бонусных акций на реальные акции СберБанка до date включительно, иначе они исчезнут",
+              "subtitles": {
+                "NO_PROGRESS": null,
+                "IN_PROGRESS": null,
+                "COMPLETED": null
+              },
+              "required": false,
+              "trackingToPC": false
+            }
+          },
+          "disclaimerDetail": {
+            "asLink": "Правила акции",
+            "key": "promotion_alrs",
+            "link": "/documents/Pravila_05SBPR_07.pdf"
+          },
+          "convertButton": {
+            "title": "Обменять бонус",
+            "action": "CHECKREWARD"
+          },
+          "button": {
+            "title": "Понятно",
+            "action": "CLOSE"
+          },
+          "openBaButton": {
+            "title": "Открыть брокерский счёт",
+            "action": "OPENBA"
+          },
+          "imgUrl": "/images/promo/gift/07SBPR_Progress.png",
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png"
+        },
+        "checkReward": {
+          "secondDescription": "Обмен бонуса",
+          "isTaxAccounting": false,
+          "completed": {
+            "title": "Обмен бонуса",
+            "description": "Для обмена бонусы мы (описание не отображается для операций по конвертации)",
+            "dealRules": {
+              "title": "Условия сделки",
+              "subtitle": "Для обмена бонуса мы зачислим на ваш брокерский счёт сумму, эквивалентную текущей стоимости реальных акций, а затем купим их.\n\nВы совершаете сделку на условиях, предложенных нашей дочерней компанией АО «Сбербанк КИБ». Это сделка на внебиржевом рынке."
+            },
+            "button": {
+              "title": "Подать заявку",
+              "action": "WITHDRAWAL"
+            },
+            "disclaimerDetail": {
+              "title": "Нажимая \"Подать заявку\", вы соглашаетесь с условиями сделки"
+            }
+          },
+          "notCompleted": {
+            "title": "Пока вы не можете обменять бонус",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          },
+          "nonTrading": {
+            "title": "Пока вы не можете обменять бонус",
+            "subtitle": "Обмен доступен с 10:00 до 23:00 по торговым (рабочим) дням ПАО Московская биржа",
+            "imgUrl": "/images/promo/gift/warning.png",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "promotion": {
+          "imgUrlWeb": "/images/promo/gift/07SBPR_Progress.png",
+          "buttonTitlesByClientPromotionState": {
+            "CREATED": "Активировать",
+            "IN_PROGRESS": "Подробнее",
+            "CONDITIONS_COMPLETED": "Подробнее"
+          },
+          "hintWithdrawal": "Заявка на продажу обрабатывается",
+          "single": {
+            "disappearToday": "Исчезнет сегодня",
+            "disappearInDays": "Исчезнет через days"
+          },
+          "plural": {
+            "disappearToday": "Исчезнут сегодня",
+            "disappearInDays": "Исчезнут через days"
+          },
+          "daysLeft": 14,
+          "imgUrl": "/images/promo/gift/gift.png"
+        },
+        "connection": {
+          "imgUrl": "/images/promo/gift/05SBPR_02.png",
+          "visibility": {
+            "INPUT": true,
+            "BANNER": true,
+            "PROFILE": true
+          },
+          "requiredAttributes": [
+            "ticker",
+            "count"
+          ],
+          "created": {
+            "title": "Вам акции СберБанка",
+            "subtitle": "Бонус за открытие вклада",
+            "disclaimer": "Нажимая «Участвовать», вы соглашаетесь",
+            "disclaimerDetail": {
+              "title": "Нажимая «Участвовать», вы соглашаетесь ",
+              "asLink": "с правилами акции",
+              "key": "promotion_alrs",
+              "link": "/documents/Pravila_07SBPR.pdf"
+            },
+            "button": {
+              "title": "Участвовать",
+              "action": "CONSENT"
+            }
+          },
+          "accepted": {
+            "title": "Бонус уже у вас!",
+            "subtitle": "Вы увидите его в Портфеле",
+            "button": {
+              "title": "Понятно",
+              "action": "CLOSE"
+            }
+          }
+        },
+        "defaultSettings": {
+          "segment": "mas",
+          "availableSegments": [
+            "mas",
+            "mvs",
+            "vip"
+          ],
+          "gifts": {
+            "mas": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "mvs": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ],
+            "vip": [
+              {
+                "@type": "Convert",
+                "ticker": "SBER",
+                "secCode": "RU0009029540",
+                "isin": "RU0009029540",
+                "counterparty": "АО Сбербанк КИБ",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "pushNotifications": [
+          {
+            "eventType": "SELLING"
+          },
+          {
+            "eventType": "BURNING",
+            "daysBeforePromoEnd": [
+              14,
+              7,
+              3
+            ]
+          },
+          {
+            "eventType": "REGISTERED"
+          }
+        ]
+      },
+      "priority": 14,
+      "campaign": "SBER002_10",
+      "class": "CONVERT",
+      "technical_description": "SBER002_10",
+      "join_start_datetime": "2026-11-08T17:54:00Z",
+      "join_end_datetime": "2026-11-15T17:53:00Z",
+      "extended_description": "SBER002_10",
+      "auto_consent": false,
+      "update_datetime": "2026-11-26T23:11:04Z",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редактор промоакции #11 — Унификация экранов документа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pe-bg: #f4f6fb;
+      --pe-bg-elevated: #ffffff;
+      --pe-surface: #ffffff;
+      --pe-surface-2: #f8f9fd;
+      --pe-surface-3: #f1f3f9;
+      --pe-divider: #e8ebf3;
+      --pe-border: #e2e6f0;
+      --pe-border-strong: #cfd6e6;
+      --pe-text: #121521;
+      --pe-text-muted: #586077;
+      --pe-text-faint: #8790a8;
+      --pe-brand: #5144f5;
+      --pe-brand-hover: #4235e0;
+      --pe-brand-soft: rgba(81, 68, 245, 0.08);
+      --pe-brand-soft-2: rgba(81, 68, 245, 0.14);
+      --pe-brand-text: #4639e6;
+      --pe-accent: #f59e0b;
+      --pe-success: #059669;
+      --pe-success-bg: rgba(5, 150, 105, 0.1);
+      --pe-danger: #dc2626;
+      --pe-danger-bg: rgba(220, 38, 38, 0.09);
+      --pe-warn: #d97706;
+      --pe-warn-bg: rgba(217, 119, 6, 0.1);
+      --pe-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --pe-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --pe-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --pe-shadow-modal: 0 24px 64px rgba(10, 15, 30, 0.24);
+      --pe-radius-sm: 8px;
+      --pe-radius-md: 12px;
+      --pe-radius-lg: 16px;
+      --pe-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --pe-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --pe-bg: #0c0e14;
+      --pe-bg-elevated: #131620;
+      --pe-surface: #161a26;
+      --pe-surface-2: #1c2130;
+      --pe-surface-3: #23293b;
+      --pe-divider: #252b3d;
+      --pe-border: #282f42;
+      --pe-border-strong: #374059;
+      --pe-text: #eef1f8;
+      --pe-text-muted: #98a2b8;
+      --pe-text-faint: #6c768e;
+      --pe-brand: #7b6cff;
+      --pe-brand-hover: #8e81ff;
+      --pe-brand-soft: rgba(123, 108, 255, 0.14);
+      --pe-brand-soft-2: rgba(123, 108, 255, 0.22);
+      --pe-brand-text: #aba1ff;
+      --pe-success: #34d399;
+      --pe-success-bg: rgba(52, 211, 153, 0.12);
+      --pe-danger: #f87171;
+      --pe-danger-bg: rgba(248, 113, 113, 0.12);
+      --pe-warn: #fbbf24;
+      --pe-warn-bg: rgba(251, 191, 36, 0.12);
+      --pe-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --pe-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --pe-shadow-md: 0 16px 36px rgba(0, 0, 0, 0.42);
+      --pe-shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--pe-bg);
+      color: var(--pe-text);
+      font-family: var(--pe-font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      grid-template-rows: 60px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Topbar */
+    .topbar {
+      grid-column: 1 / -1;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: color-mix(in srgb, var(--pe-bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pe-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 14px; letter-spacing: -0.02em; color: var(--pe-text);
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, #251d82 0%, #5144f5 60%, #7b6cff 100%);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 4px 12px rgba(81, 68, 245, 0.3);
+    }
+    .topbar-sep { width: 1px; height: 20px; background: var(--pe-divider); }
+    .promo-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--pe-text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .promo-breadcrumb strong { color: var(--pe-text); font-weight: 600; }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--pe-success);
+      box-shadow: 0 0 0 3px var(--pe-success-bg);
+    }
+    .status-dot.dirty { background: var(--pe-warn); box-shadow: 0 0 0 3px var(--pe-warn-bg); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    /* Mode Segmented Control */
+    .mode-switch {
+      display: inline-flex; align-items: center;
+      background: var(--pe-surface-3);
+      border: 1px solid var(--pe-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 7px; border: none;
+      background: transparent; color: var(--pe-text-muted);
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { color: var(--pe-text); }
+    .mode-btn.active {
+      background: var(--pe-surface);
+      color: var(--pe-text);
+      box-shadow: var(--pe-shadow-xs);
+    }
+    .mode-btn.active[data-mode="constructor"] {
+      background: var(--pe-brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(81, 68, 245, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 9px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      color: var(--pe-text);
+      font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--pe-surface-2); border-color: var(--pe-border-strong); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-icon { width: 34px; padding: 0; }
+    .btn-sm { height: 28px; padding: 0 9px; font-size: 12px; border-radius: 7px; }
+    .btn-sm.btn-icon { width: 28px; padding: 0; }
+    .btn-primary {
+      background: var(--pe-brand); border-color: var(--pe-brand); color: #fff;
+      box-shadow: 0 2px 8px rgba(81, 68, 245, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--pe-brand-hover); border-color: var(--pe-brand-hover); }
+    .btn-ghost {
+      border-color: transparent; background: transparent; color: var(--pe-text-muted);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--pe-surface-3); color: var(--pe-text); border-color: transparent; }
+    .btn-danger-ghost { border-color: transparent; background: transparent; color: var(--pe-text-faint); }
+    .btn-danger-ghost:hover:not(:disabled) { background: var(--pe-danger-bg); color: var(--pe-danger); }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--pe-bg-elevated);
+      border-right: 1px solid var(--pe-divider);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .sidebar-label {
+      padding: 0 10px 8px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--pe-text-faint);
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--pe-text-muted); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: all 0.14s ease;
+    }
+    .nav-item:hover { background: var(--pe-surface-2); color: var(--pe-text); }
+    .nav-item.active {
+      background: var(--pe-brand-soft);
+      color: var(--pe-brand-text);
+      font-weight: 600;
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-badge {
+      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+      background: var(--pe-surface-3); color: var(--pe-text-faint);
+    }
+    .nav-item.active .nav-badge {
+      background: var(--pe-brand-soft-2); color: var(--pe-brand-text);
+    }
+
+    .sidebar-card {
+      padding: 13px; border-radius: 12px;
+      background: var(--pe-surface-2);
+      border: 1px solid var(--pe-border);
+      font-size: 12px; color: var(--pe-text-muted);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sidebar-card-title { font-weight: 600; color: var(--pe-text); display: flex; align-items: center; gap: 6px; }
+
+    /* Main Workspace */
+    .workspace {
+      padding: 28px 36px 80px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      background:
+        radial-gradient(ellipse 60% 70% at 92% 10%, rgba(123, 108, 255, 0.45), transparent 65%),
+        radial-gradient(ellipse 45% 60% at 8% 95%, rgba(56, 189, 248, 0.3), transparent 65%),
+        linear-gradient(135deg, #171248 0%, #271f8c 50%, #4e42ee 100%);
+      color: #fff;
+      box-shadow: 0 16px 38px rgba(32, 24, 110, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    html.dark .hero {
+      background:
+        radial-gradient(ellipse 60% 70% at 92% 10%, rgba(123, 108, 255, 0.2), transparent 65%),
+        linear-gradient(135deg, #171a26 0%, #1d2136 100%);
+      border: 1px solid var(--pe-border);
+      box-shadow: var(--pe-shadow-md);
+    }
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .hero-identity { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    .hero-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .hero-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .hero-subtitle { margin: 3px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+    html.dark .hero-subtitle { color: var(--pe-text-muted); }
+
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 13px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.36); }
+    .hero-btn-accent {
+      background: #fff; color: #1d1666; border-color: #fff; font-weight: 600;
+    }
+    .hero-btn-accent:hover { background: #f2f1ff; border-color: #f2f1ff; }
+    html.dark .hero-btn {
+      background: var(--pe-surface-2); border-color: var(--pe-border-strong); color: var(--pe-text);
+    }
+    html.dark .hero-btn:hover { background: var(--pe-surface-3); }
+    html.dark .hero-btn-accent { background: var(--pe-brand); border-color: var(--pe-brand); color: #fff; }
+
+    .hero-meta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+    }
+    html.dark .hero-meta-bar { border-top-color: var(--pe-divider); }
+    .hero-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11.5px; font-weight: 500;
+    }
+    html.dark .hero-chip { background: var(--pe-surface-3); color: var(--pe-text-muted); }
+
+    /* Constructor Bar */
+    .constructor-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--pe-brand-soft);
+      border: 1px solid var(--pe-brand-soft-2);
+    }
+    .constructor-on .constructor-bar { display: flex; }
+    .constructor-bar-info {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 12.5px; color: var(--pe-brand-text); font-weight: 500;
+    }
+    .constructor-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Blocks / Sections */
+    .blocks-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .block-card {
+      background: var(--pe-surface);
+      border: 1px solid var(--pe-border);
+      border-radius: var(--pe-radius-lg);
+      box-shadow: var(--pe-shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .constructor-on .block-card:hover { border-color: var(--pe-border-strong); }
+    .block-card.is-drag-over {
+      border-color: var(--pe-brand);
+      box-shadow: 0 0 0 3px var(--pe-brand-soft-2);
+    }
+    .block-card.is-empty-hint { border-style: dashed; }
+
+    .block-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--pe-surface);
+      transition: background 0.12s ease;
+    }
+    .block-header:hover { background: var(--pe-surface-2); }
+    .block-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .block-chevron {
+      width: 24px; height: 24px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--pe-text-faint); background: var(--pe-surface-3);
+      transition: transform 0.2s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .block-card.is-open .block-chevron { transform: rotate(90deg); color: var(--pe-brand-text); background: var(--pe-brand-soft); }
+
+    .drag-handle {
+      display: none;
+      align-items: center; justify-content: center;
+      color: var(--pe-text-faint); cursor: grab; padding: 2px;
+    }
+    .constructor-on .drag-handle.can-drag { display: inline-flex; }
+    .drag-handle:active { cursor: grabbing; }
+
+    .block-title { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--pe-text); }
+    .block-count {
+      font-size: 11.5px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--pe-surface-3); color: var(--pe-text-muted);
+    }
+    .block-indivisible-tag {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+      background: var(--pe-brand-soft); color: var(--pe-brand-text);
+    }
+
+    .block-controls {
+      display: none; align-items: center; gap: 4px;
+    }
+    .constructor-on .block-controls { display: inline-flex; }
+
+    .block-body {
+      display: none;
+      padding: 6px 18px 18px;
+      border-top: 1px solid var(--pe-divider);
+      background: var(--pe-surface);
+    }
+    .block-card.is-open .block-body { display: block; }
+
+    .block-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--pe-text-faint);
+      font-size: 13px;
+      border: 1px dashed var(--pe-border);
+      border-radius: 12px;
+      margin-top: 12px;
+      background: var(--pe-surface-2);
+    }
+
+    /* Fields Grid */
+    .fields-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+
+    .field-card {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: var(--pe-radius-md);
+      background: var(--pe-surface-2);
+      border: 1px solid var(--pe-border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-card:focus-within {
+      border-color: var(--pe-brand);
+      box-shadow: 0 0 0 3px var(--pe-brand-soft);
+      background: var(--pe-surface);
+    }
+    .field-card.is-drag-over {
+      border-color: var(--pe-brand);
+      box-shadow: 0 0 0 3px var(--pe-brand-soft-2);
+    }
+
+    .field-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .field-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .field-label-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .field-label { font-size: 13.5px; font-weight: 600; color: var(--pe-text); }
+    .field-req { color: var(--pe-danger); font-weight: 700; }
+    .field-key-pill {
+      display: none;
+      font-family: var(--pe-mono); font-size: 11px;
+      padding: 1px 6px; border-radius: 5px;
+      background: var(--pe-surface-3); color: var(--pe-text-muted);
+      border: 1px solid var(--pe-border);
+    }
+    .constructor-on .field-key-pill { display: inline-block; }
+    .field-desc { font-size: 12px; color: var(--pe-text-muted); }
+
+    .field-tools {
+      display: none; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .constructor-on .field-tools { display: inline-flex; }
+
+    .move-select {
+      height: 28px; padding: 0 8px; border-radius: 7px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface); color: var(--pe-text);
+      font-size: 12px; cursor: pointer;
+    }
+
+    /* Inputs */
+    .input, .textarea, .select-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      color: var(--pe-text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .textarea:focus, .select-input:focus {
+      border-color: var(--pe-brand);
+      box-shadow: 0 0 0 3px var(--pe-brand-soft);
+    }
+    .textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+
+    /* iOS Toggle Switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 6px 10px; border-radius: 9px;
+      background: var(--pe-surface); border: 1px solid var(--pe-border);
+    }
+    .toggle-state { font-size: 13px; color: var(--pe-text-muted); font-weight: 500; }
+    .switch {
+      position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: var(--pe-border-strong); cursor: pointer; transition: 0.2s ease;
+    }
+    .slider::before {
+      content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
+    }
+    .switch input:checked + .slider { background: var(--pe-brand); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    /* Nested Object */
+    .nested-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--pe-surface);
+      border: 1px solid var(--pe-divider);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nested-item { display: flex; flex-direction: column; gap: 5px; }
+    .nested-label {
+      font-size: 11.5px; font-weight: 600; color: var(--pe-text-muted);
+      font-family: var(--pe-mono);
+    }
+
+    /* Array Items */
+    .array-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .array-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--pe-surface-2);
+      border: 1px solid var(--pe-border);
+    }
+    .array-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--pe-divider);
+    }
+    .array-index { font-size: 12.5px; font-weight: 600; color: var(--pe-text); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 14, 26, 0.56);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.14s ease; }
+    .modal {
+      width: 100%; max-width: 580px;
+      background: var(--pe-surface);
+      border: 1px solid var(--pe-border);
+      border-radius: 16px;
+      box-shadow: var(--pe-shadow-modal);
+      overflow: hidden;
+    }
+    .modal.modal-lg { max-width: 780px; }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--pe-divider);
+    }
+    .modal-title { margin: 0; font-size: 15.5px; font-weight: 600; }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; }
+    .modal-foot {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      padding: 14px 20px; border-top: 1px solid var(--pe-divider);
+      background: var(--pe-surface-2);
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 12.5px; font-weight: 600; color: var(--pe-text-muted); }
+    .code-view {
+      width: 100%; min-height: 190px; padding: 12px;
+      border-radius: 10px; border: 1px solid var(--pe-border);
+      background: var(--pe-bg); color: var(--pe-text);
+      font-family: var(--pe-mono); font-size: 12px; line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 120;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 15px; border-radius: 11px;
+      background: #141824; color: #fff;
+      font-size: 13px; font-weight: 500;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; grid-template-rows: 60px auto 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--pe-divider); padding: 12px 16px; }
+      .nav-list { flex-direction: row; overflow-x: auto; }
+      .nav-item { width: auto; flex-shrink: 0; }
+      .sidebar-card { display: none; }
+      .workspace { padding: 18px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand-mark" href="javascript:void(0)">
+          <span class="brand-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+          </span>
+          <span>JSONtor Studio</span>
+        </a>
+        <span class="topbar-sep"></span>
+        <div class="promo-breadcrumb">
+          <span>Промоакция #11</span>
+          <span>/</span>
+          <strong id="topSectionName">Прогресс</strong>
+          <span class="status-dot" id="dirtyDot" title="Состояние сохранения"></span>
+          <span id="dirtyLabel" style="font-size:12px;">Сохранено</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="mode-switch" role="group" aria-label="Режим работы">
+          <button class="mode-btn active" id="modeNormalBtn" data-mode="normal" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Обычный
+          </button>
+          <button class="mode-btn" id="modeConstructorBtn" data-mode="constructor" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Конструктор
+          </button>
+        </div>
+
+        <button class="btn btn-icon" id="btnUndo" title="Отменить (Ctrl+Z)" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button class="btn btn-icon" id="btnRedo" title="Повторить (Ctrl+Shift+Z)" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+        <button class="btn" id="btnInspector" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          JSON / Макет
+        </button>
+        <button class="btn btn-icon" id="btnTheme" title="Переключить тему" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-label">Экраны документа</div>
+        <nav class="nav-list" id="sidebarNav"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Архитектура экранов
+        </div>
+        <div style="line-height:1.45;">
+          Раскладка блоков хранится отдельно в <code>SCREENS_LAYOUT_SCOPE</code>. Формат <code>settings</code> остаётся неизменным.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="workspace">
+      <section class="hero" id="heroContainer"></section>
+
+      <div class="constructor-bar" id="constructorBar">
+        <div class="constructor-bar-info">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span id="constructorBarText">Режим конструктора: перетаскивайте блоки и поля, управляйте структурой</span>
+        </div>
+        <div class="constructor-bar-actions" id="constructorBarActions"></div>
+      </div>
+
+      <div class="blocks-stack" id="blocksContainer"></div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalDialog" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button class="btn btn-ghost btn-sm btn-icon" id="modalClose" type="button" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ICONS = {
+      chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+      grip: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>',
+      plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+      up: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+      down: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+      settings: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      save: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+      fold: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>',
+      navTag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+      navBriefcase: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      navActivity: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      navBell: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+      navCode: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+    };
+
+    const INITIAL_STATE = {
+      activeSectionId: "progress",
+      settings: {
+        name: {
+          title: "Весенний кэшбэк до 10%",
+          subtitle: "Оплачивайте покупки картой и получайте повышенное вознаграждение",
+          badgeText: "Акция",
+          showOnMain: true
+        },
+        portfolio: {
+          cardTitle: "Ваш бонус по акции",
+          cardIconUrl: "https://cdn.example.com/promo/spring-icon.svg",
+          accentColor: "#5144F5",
+          alertEnabled: true,
+          alertTitle: "Успейте до конца месяца",
+          alertMessage: "Осталось 5 дней до завершения расчётного периода."
+        },
+        progress: {
+          title: "Как получить кэшбэк",
+          subtitle: "Выполните условия до 30 апреля",
+          showProgressBar: true,
+          conditions: {
+            minSpend: "10 000 ₽",
+            targetCount: "3 покупки",
+            periodLabel: "до 30.04.2026"
+          },
+          disclaimerDetail: {
+            header: "Подробные условия",
+            text: "Вознаграждение начисляется в течение 10 рабочих дней после завершения периода акции."
+          },
+          buttonExchange: {
+            label: "Перейти в каталог",
+            deeplink: "app://catalog/cashback",
+            visible: true
+          }
+        },
+        push: [
+          {
+            id: "push_1",
+            event: "PROMO_STARTED",
+            title: "Акция стартовала!",
+            body: "Активируйте участие и получайте до 10% кэшбэка.",
+            enabled: true
+          },
+          {
+            id: "push_2",
+            event: "PROMO_ALMOST_DONE",
+            title: "Осталась 1 покупка",
+            body: "Совершите ещё одну покупку, чтобы получить максимальный бонус.",
+            enabled: true
+          }
+        ],
+        promoCode: "SPRING2026"
+      },
+      screensLayout: {
+        name: {
+          id: "name",
+          title: "Название акции",
+          subtitle: "Основные заголовки, бейдж и видимость на витрине",
+          icon: "navTag",
+          rootType: "object",
+          migratedFrom: "NAME_LAYOUT_SCOPE",
+          sections: [
+            { id: "blk_name_main", title: "Основное", fields: ["title", "subtitle"] },
+            { id: "blk_name_extra", title: "Отображение", fields: ["badgeText", "showOnMain"] }
+          ],
+          fieldMeta: {
+            title: { label: "Заголовок акции", type: "string", required: true, desc: "Отображается на главном экране и в карточке" },
+            subtitle: { label: "Подзаголовок", type: "string", required: false, desc: "Краткое описание механики" },
+            badgeText: { label: "Текст бейджа", type: "string", required: false, desc: "Короткий маркер в углу карточки" },
+            showOnMain: { label: "Показывать на главном экране", type: "boolean", required: false, desc: "Управляет публикацией в карусели" }
+          }
+        },
+        portfolio: {
+          id: "portfolio",
+          title: "Портфель",
+          subtitle: "Настройки карточки портфеля и уведомления-алерта",
+          icon: "navBriefcase",
+          rootType: "object",
+          sections: [
+            { id: "blk_port_view", title: "Вид карточки", fields: ["cardTitle", "cardIconUrl", "accentColor"] },
+            { id: "blk_port_alert", title: "Алерт в портфеле", fields: ["alertEnabled", "alertTitle", "alertMessage"] }
+          ],
+          fieldMeta: {
+            cardTitle: { label: "Заголовок карточки", type: "string", required: true, desc: "" },
+            cardIconUrl: { label: "URL иконки", type: "string", required: false, desc: "" },
+            accentColor: { label: "Акцентный цвет (HEX)", type: "string", required: false, desc: "" },
+            alertEnabled: { label: "Включить алерт", type: "boolean", required: false, desc: "" },
+            alertTitle: { label: "Заголовок алерта", type: "string", required: false, desc: "" },
+            alertMessage: { label: "Текст алерта", type: "string", required: false, desc: "" }
+          }
+        },
+        progress: {
+          id: "progress",
+          title: "Прогресс",
+          subtitle: "Экран прогресса, условия выполнения и кнопка действия",
+          icon: "navActivity",
+          rootType: "object",
+          sections: [
+            { id: "blk_prog_main", title: "Шапка и прогресс-бар", fields: ["title", "subtitle", "showProgressBar"] },
+            { id: "blk_prog_cond", title: "Условия и дисклеймер", fields: ["conditions", "disclaimerDetail"] },
+            { id: "blk_prog_cta", title: "Кнопка действия", fields: ["buttonExchange"] }
+          ],
+          fieldMeta: {
+            title: { label: "Заголовок экрана", type: "string", required: true, desc: "" },
+            subtitle: { label: "Подзаголовок", type: "string", required: false, desc: "" },
+            showProgressBar: { label: "Показывать шкалу прогресса", type: "boolean", required: false, desc: "" },
+            conditions: { label: "Условия участия", type: "object", required: false, desc: "Вложенный объект параметров" },
+            disclaimerDetail: { label: "Дисклеймер", type: "object", required: false, desc: "Правовая информация и сроки" },
+            buttonExchange: { label: "Кнопка перехода", type: "object", required: false, desc: "Параметры CTA-кнопки" }
+          }
+        },
+        push: {
+          id: "push",
+          title: "Push-уведомления",
+          subtitle: "Список триггерных уведомлений промоакции",
+          icon: "navBell",
+          rootType: "array",
+          sections: [
+            { id: "blk_push_root", title: "Элементы списка уведомлений", fields: [] }
+          ],
+          fieldMeta: {
+            __root__: { label: "Push-уведомления", type: "array", required: false, desc: "Неделимый блок корневого массива" }
+          }
+        },
+        promoCode: {
+          id: "promoCode",
+          title: "Код акции",
+          subtitle: "Уникальный идентификатор или промокод кампании",
+          icon: "navCode",
+          rootType: "scalar",
+          sections: [
+            { id: "blk_code_root", title: "Значение кода акции", fields: [] }
+          ],
+          fieldMeta: {
+            __root__: { label: "Код акции", type: "string", required: true, desc: "Используется при активации и в аналитике" }
+          }
+        }
+      }
+    };
+
+    let state = structuredClone(INITIAL_STATE);
+    let constructorMode = false; // FR-005: off by default, preserved across sections
+    let openStateBySection = {};
+    let undoStack = [];
+    let redoStack = [];
+    let dragPayload = null;
+    const savedSnapshot = JSON.stringify({ settings: INITIAL_STATE.settings, screensLayout: INITIAL_STATE.screensLayout });
+
+    function getCurrentLayout() {
+      return state.screensLayout[state.activeSectionId];
+    }
+
+    function ensureOpenState(sectionId) {
+      const layout = state.screensLayout[sectionId];
+      if (!openStateBySection[sectionId]) {
+        openStateBySection[sectionId] = {};
+        layout.sections.forEach((sec, idx) => {
+          openStateBySection[sectionId][sec.id] = idx === 0; // FR-007: only 1st block open by default
+        });
+      } else {
+        layout.sections.forEach((sec) => {
+          if (typeof openStateBySection[sectionId][sec.id] !== "boolean") {
+            openStateBySection[sectionId][sec.id] = false;
+          }
+        });
+      }
+      return openStateBySection[sectionId];
+    }
+
+    function pushUndo() {
+      undoStack.push(JSON.stringify(state));
+      if (undoStack.length > 60) undoStack.shift();
+      redoStack = [];
+    }
+
+    function undo() {
+      if (!undoStack.length) return;
+      redoStack.push(JSON.stringify(state));
+      state = JSON.parse(undoStack.pop());
+      renderAll();
+      showToast("Изменение отменено");
+    }
+
+    function redo() {
+      if (!redoStack.length) return;
+      undoStack.push(JSON.stringify(state));
+      state = JSON.parse(redoStack.pop());
+      renderAll();
+      showToast("Изменение возвращено");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isDirty() {
+      return JSON.stringify({ settings: state.settings, screensLayout: state.screensLayout }) !== savedSnapshot;
+    }
+
+    function getVisibleBlocks(sectionId) {
+      const layout = state.screensLayout[sectionId];
+      if (constructorMode || layout.rootType !== "object") return layout.sections;
+      const nonEmpty = layout.sections.filter((s) => s.fields.length > 0);
+      return nonEmpty.length ? nonEmpty : layout.sections.slice(0, 1);
+    }
+
+    function renderSidebarAndTopbar() {
+      const nav = document.getElementById("sidebarNav");
+      const activeLayout = getCurrentLayout();
+      document.getElementById("topSectionName").textContent = activeLayout.title;
+
+      const dirty = isDirty();
+      document.getElementById("dirtyDot").classList.toggle("dirty", dirty);
+      document.getElementById("dirtyLabel").textContent = dirty ? "Есть изменения" : "Сохранено";
+
+      nav.innerHTML = Object.values(state.screensLayout).map((sec) => {
+        const isActive = sec.id === state.activeSectionId;
+        const count = sec.rootType === "object"
+          ? Object.keys(state.settings[sec.id] || {}).length
+          : sec.rootType === "array"
+            ? (state.settings[sec.id] || []).length
+            : 1;
+        return `
+          <button class="nav-item ${isActive ? "active" : ""}" data-nav="${sec.id}" type="button">
+            <span class="nav-item-left">
+              ${ICONS[sec.icon] || ICONS.navTag}
+              <span class="nav-item-title">${escapeHtml(sec.title)}</span>
+            </span>
+            <span class="nav-badge">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      nav.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.onclick = () => {
+          state.activeSectionId = btn.dataset.nav;
+          renderAll();
+        };
+      });
+
+      document.getElementById("modeNormalBtn").classList.toggle("active", !constructorMode);
+      document.getElementById("modeConstructorBtn").classList.toggle("active", constructorMode);
+      document.getElementById("btnUndo").disabled = undoStack.length === 0;
+      document.getElementById("btnRedo").disabled = redoStack.length === 0;
+    }
+
+    function renderHero() {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const openMap = ensureOpenState(id);
+      const visibleBlocks = getVisibleBlocks(id);
+      const allOpen = visibleBlocks.length > 0 && visibleBlocks.every((b) => openMap[b.id]);
+
+      const isObj = layout.rootType === "object";
+      const isArr = layout.rootType === "array";
+      const fieldsCount = isObj
+        ? Object.keys(state.settings[id] || {}).length
+        : isArr
+          ? (state.settings[id] || []).length
+          : 1;
+
+      const rootLabel = isObj ? "Объект" : isArr ? "Массив (неделимый блок)" : "Скаляр (неделимый блок)";
+
+      document.getElementById("heroContainer").innerHTML = `
+        <div class="hero-top">
+          <div class="hero-identity">
+            <div class="hero-icon">${ICONS[layout.icon] || ICONS.navTag}</div>
+            <div>
+              <h1 class="hero-title">${escapeHtml(layout.title)}</h1>
+              <p class="hero-subtitle">${escapeHtml(layout.subtitle)}</p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="hero-btn" id="btnToggleAll" type="button">
+              ${ICONS.fold}
+              <span>${allOpen ? "Свернуть всё" : "Развернуть всё"}</span>
+            </button>
+            <button class="hero-btn hero-btn-accent" id="btnSavePromo" type="button">
+              ${ICONS.save}
+              <span>Сохранить</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-meta-bar">
+          <div class="hero-chips">
+            <span class="hero-chip">Раздел: <strong>${escapeHtml(id)}</strong></span>
+            <span class="hero-chip">${rootLabel}</span>
+            <span class="hero-chip">${isObj ? `Блоков: ${visibleBlocks.length} • Полей: ${fieldsCount}` : `Элементов: ${fieldsCount}`}</span>
+            ${layout.migratedFrom ? `<span class="hero-chip">Мигрировано из ${layout.migratedFrom}</span>` : ""}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnToggleAll").onclick = () => {
+        const target = !allOpen;
+        visibleBlocks.forEach((b) => { openMap[b.id] = target; });
+        renderHero();
+        renderBlocks();
+      };
+
+      document.getElementById("btnSavePromo").onclick = () => {
+        showToast("Сохранено: settings (без изменения структуры) и SCREENS_LAYOUT_SCOPE");
+      };
+
+      // Constructor Bar
+      document.getElementById("appShell").classList.toggle("constructor-on", constructorMode);
+      const barText = document.getElementById("constructorBarText");
+      const barActions = document.getElementById("constructorBarActions");
+
+      if (isObj) {
+        barText.textContent = "Режим конструктора: перетаскивайте блоки и поля или используйте панель действий";
+        barActions.innerHTML = `
+          <button class="btn btn-sm btn-primary" id="btnAddBlock" type="button">${ICONS.plus} Добавить блок</button>
+          <button class="btn btn-sm" id="btnTopAddField" type="button">${ICONS.plus} Новое поле</button>
+          <button class="btn btn-sm" id="btnTopImport" type="button">${ICONS.download} Импорт JSON</button>
+        `;
+        document.getElementById("btnAddBlock").onclick = addBlock;
+        document.getElementById("btnTopAddField").onclick = () => openAddFieldModal(layout.sections[0]?.id);
+        document.getElementById("btnTopImport").onclick = () => openImportModal(layout.sections[0]?.id);
+      } else if (isArr) {
+        barText.textContent = "Неделимый блок массива: добавление блоков и перенос полей недоступны";
+        barActions.innerHTML = `
+          <button class="btn btn-sm btn-primary" id="btnTopAddArr" type="button">${ICONS.plus} Добавить элемент</button>
+          <button class="btn btn-sm" id="btnRootMeta" type="button">${ICONS.settings} Настройки узла</button>
+        `;
+        document.getElementById("btnTopAddArr").onclick = addArrayItem;
+        document.getElementById("btnRootMeta").onclick = openRootMetaModal;
+      } else {
+        barText.textContent = "Неделимый скалярный блок: добавление блоков и перенос полей недоступны";
+        barActions.innerHTML = `
+          <button class="btn btn-sm" id="btnRootMeta" type="button">${ICONS.settings} Настройки узла</button>
+        `;
+        document.getElementById("btnRootMeta").onclick = openRootMetaModal;
+      }
+    }
+
+    function renderBlocks() {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const openMap = ensureOpenState(id);
+      const visibleBlocks = getVisibleBlocks(id);
+      const container = document.getElementById("blocksContainer");
+
+      container.innerHTML = visibleBlocks.map((sec, idx) => {
+        const isOpen = !!openMap[sec.id];
+        const isObj = layout.rootType === "object";
+        const count = isObj
+          ? sec.fields.length
+          : layout.rootType === "array"
+            ? (state.settings[id] || []).length
+            : 1;
+        const canDelete = isObj && layout.sections.length >= 2 && sec.fields.length === 0;
+
+        return `
+          <article class="block-card ${isOpen ? "is-open" : ""} ${isObj && sec.fields.length === 0 ? "is-empty-hint" : ""}"
+                   data-block-id="${sec.id}"
+                   ${constructorMode && isObj ? 'draggable="true"' : ""}>
+            <div class="block-header" data-toggle-block="${sec.id}">
+              <div class="block-header-left">
+                <span class="drag-handle ${isObj ? "can-drag" : ""}" title="Перетащить блок">${ICONS.grip}</span>
+                <span class="block-chevron">${ICONS.chevron}</span>
+                <h2 class="block-title">${escapeHtml(sec.title)}</h2>
+                <span class="block-count">${count}</span>
+                ${!isObj ? `<span class="block-indivisible-tag">Неделимый блок</span>` : ""}
+              </div>
+
+              <div class="block-controls" data-stop-toggle="1">
+                ${isObj ? `
+                  <button class="btn btn-sm btn-ghost" data-block-add-field="${sec.id}" type="button" title="Добавить поле в этот блок">${ICONS.plus} Поле</button>
+                  <button class="btn btn-sm btn-ghost" data-block-import="${sec.id}" type="button" title="Импортировать JSON в этот блок">${ICONS.download}</button>
+                  <button class="btn btn-sm btn-ghost btn-icon" data-block-rename="${sec.id}" type="button" title="Переименовать блок">${ICONS.edit}</button>
+                  <button class="btn btn-sm btn-ghost btn-icon" data-block-up="${sec.id}" ${idx === 0 ? "disabled" : ""} type="button" title="Выше">${ICONS.up}</button>
+                  <button class="btn btn-sm btn-ghost btn-icon" data-block-down="${sec.id}" ${idx === layout.sections.length - 1 ? "disabled" : ""} type="button" title="Ниже">${ICONS.down}</button>
+                  <button class="btn btn-sm btn-danger-ghost btn-icon" data-block-del="${sec.id}" ${canDelete ? "" : "disabled"} type="button" title="${canDelete ? "Удалить пустой блок" : "Можно удалить только пустой блок при наличии ≥ 2 блоков"}">${ICONS.trash}</button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="block-body">
+              ${renderBlockContent(id, layout, sec)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      bindBlockEvents();
+    }
+
+    function renderBlockContent(sectionId, layout, sec) {
+      if (layout.rootType === "array") return renderArrayBlock(sectionId);
+      if (layout.rootType === "scalar") return renderScalarBlock(sectionId, layout);
+      if (!sec.fields.length) {
+        return `<div class="block-empty">В этом блоке пока нет полей. Нажмите «+ Поле» или перетащите поле из другого блока.</div>`;
+      }
+      return `
+        <div class="fields-list">
+          ${sec.fields.map((fKey, fIdx) => renderFieldCard(sectionId, layout, sec, fKey, fIdx)).join("")}
+        </div>
+      `;
+    }
+
+    function renderFieldCard(sectionId, layout, sec, fieldKey, fIdx) {
+      const value = state.settings[sectionId][fieldKey];
+      const meta = layout.fieldMeta[fieldKey] || { label: fieldKey, type: typeof value, required: false, desc: "" };
+      const isBool = typeof value === "boolean";
+      const isObjVal = value !== null && typeof value === "object" && !Array.isArray(value);
+
+      let controlHtml = "";
+      if (isBool) {
+        controlHtml = `
+          <div class="toggle-row">
+            <span class="toggle-state">${value ? "Включено" : "Выключено"}</span>
+            <label class="switch">
+              <input type="checkbox" data-field-bool="${fieldKey}" ${value ? "checked" : ""} />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `;
+      } else if (isObjVal) {
+        controlHtml = renderNestedObject(sectionId, fieldKey, value);
+      } else if (String(value ?? "").length > 72) {
+        controlHtml = `<textarea class="textarea" data-field-str="${fieldKey}">${escapeHtml(value ?? "")}</textarea>`;
+      } else {
+        controlHtml = `<input class="input" type="text" data-field-str="${fieldKey}" value="${escapeHtml(value ?? "")}" />`;
+      }
+
+      const moveSelect = layout.sections.length > 1 ? `
+        <select class="move-select" data-move-field="${fieldKey}" data-from-block="${sec.id}" title="Перенести в другой блок">
+          ${layout.sections.map((b) => `<option value="${b.id}" ${b.id === sec.id ? "selected" : ""}>↳ ${escapeHtml(b.title)}</option>`).join("")}
+        </select>
+      ` : "";
+
+      return `
+        <div class="field-card" data-field-key="${fieldKey}" data-block-id="${sec.id}" ${constructorMode ? 'draggable="true"' : ""}>
+          <div class="field-head">
+            <div class="field-title-wrap">
+              <div class="field-label-row">
+                <span class="drag-handle can-drag" title="Перетащить поле">${ICONS.grip}</span>
+                <span class="field-label">${escapeHtml(meta.label)}${meta.required ? ' <span class="field-req">*</span>' : ""}</span>
+                <span class="field-key-pill">${escapeHtml(fieldKey)}</span>
+              </div>
+              ${meta.desc ? `<div class="field-desc">${escapeHtml(meta.desc)}</div>` : ""}
+            </div>
+
+            <div class="field-tools">
+              ${moveSelect}
+              <button class="btn btn-sm btn-ghost btn-icon" data-f-up="${fieldKey}" data-f-block="${sec.id}" ${fIdx === 0 ? "disabled" : ""} type="button" title="Выше">${ICONS.up}</button>
+              <button class="btn btn-sm btn-ghost btn-icon" data-f-down="${fieldKey}" data-f-block="${sec.id}" ${fIdx === sec.fields.length - 1 ? "disabled" : ""} type="button" title="Ниже">${ICONS.down}</button>
+              <button class="btn btn-sm btn-ghost btn-icon" data-f-copy="${fieldKey}" data-f-block="${sec.id}" type="button" title="Дублировать">${ICONS.copy}</button>
+              <button class="btn btn-sm btn-ghost btn-icon" data-f-meta="${fieldKey}" type="button" title="Настройки узла">${ICONS.settings}</button>
+              <button class="btn btn-sm btn-danger-ghost btn-icon" data-f-del="${fieldKey}" data-f-block="${sec.id}" type="button" title="Удалить поле">${ICONS.trash}</button>
+            </div>
+          </div>
+          ${controlHtml}
+        </div>
+      `;
+    }
+
+    function renderNestedObject(sectionId, rootKey, obj) {
+      return `
+        <div class="nested-box">
+          ${Object.entries(obj).map(([k, v]) => {
+            const path = `${rootKey}.${k}`;
+            if (typeof v === "boolean") {
+              return `
+                <div class="nested-item">
+                  <span class="nested-label">${escapeHtml(k)}</span>
+                  <div class="toggle-row">
+                    <span class="toggle-state">${v ? "Да" : "Нет"}</span>
+                    <label class="switch">
+                      <input type="checkbox" data-nested-bool="${path}" ${v ? "checked" : ""} />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              `;
+            }
+            const isLong = String(v ?? "").length > 60;
+            return `
+              <div class="nested-item ${isLong ? "nested-item-full" : ""}">
+                <span class="nested-label">${escapeHtml(k)}</span>
+                ${isLong
+                  ? `<textarea class="textarea" data-nested-str="${path}">${escapeHtml(v ?? "")}</textarea>`
+                  : `<input class="input" type="text" data-nested-str="${path}" value="${escapeHtml(v ?? "")}" />`}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderArrayBlock(sectionId) {
+      const items = state.settings[sectionId] || [];
+      if (!items.length) {
+        return `<div class="block-empty">Список пуст. Нажмите «+ Добавить элемент» в режиме конструктора.</div>`;
+      }
+      return `
+        <div class="array-stack">
+          ${items.map((item, idx) => `
+            <div class="array-card">
+              <div class="array-card-head">
+                <span class="array-index">Элемент #${idx + 1} • ${escapeHtml(item.event || item.id || "")}</span>
+                <div class="field-tools">
+                  <button class="btn btn-sm btn-ghost btn-icon" data-arr-copy="${idx}" type="button" title="Дублировать">${ICONS.copy}</button>
+                  <button class="btn btn-sm btn-danger-ghost btn-icon" data-arr-del="${idx}" type="button" title="Удалить">${ICONS.trash}</button>
+                </div>
+              </div>
+              <div class="nested-box">
+                ${Object.entries(item).map(([k, v]) => `
+                  <div class="nested-item ${k === "body" ? "nested-item-full" : ""}">
+                    <span class="nested-label">${escapeHtml(k)}</span>
+                    ${typeof v === "boolean"
+                      ? `<div class="toggle-row"><span class="toggle-state">${v ? "Включено" : "Выключено"}</span><label class="switch"><input type="checkbox" data-arr-bool="${idx}.${k}" ${v ? "checked" : ""} /><span class="slider"></span></label></div>`
+                      : `<input class="input" type="text" data-arr-str="${idx}.${k}" value="${escapeHtml(v ?? "")}" />`}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderScalarBlock(sectionId, layout) {
+      const val = state.settings[sectionId];
+      const meta = layout.fieldMeta.__root__ || { label: layout.title, required: false, desc: "" };
+      return `
+        <div class="field-card" style="margin-top:12px;">
+          <div class="field-head">
+            <div class="field-title-wrap">
+              <div class="field-label-row">
+                <span class="field-label">${escapeHtml(meta.label)}${meta.required ? ' <span class="field-req">*</span>' : ""}</span>
+                <span class="field-key-pill">${escapeHtml(sectionId)}</span>
+              </div>
+              ${meta.desc ? `<div class="field-desc">${escapeHtml(meta.desc)}</div>` : ""}
+            </div>
+          </div>
+          <input class="input" type="text" id="scalarRootInput" value="${escapeHtml(val ?? "")}" />
+        </div>
+      `;
+    }
+
+    function setNestedValue(obj, pathStr, val) {
+      const parts = pathStr.split(".");
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+      cur[parts[parts.length - 1]] = val;
+    }
+
+    function bindBlockEvents() {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const openMap = ensureOpenState(id);
+
+      document.querySelectorAll("[data-stop-toggle]").forEach((el) => {
+        el.onclick = (e) => e.stopPropagation();
+      });
+
+      document.querySelectorAll("[data-toggle-block]").forEach((el) => {
+        el.onclick = () => {
+          const bid = el.dataset.toggleBlock;
+          openMap[bid] = !openMap[bid];
+          renderHero();
+          renderBlocks();
+        };
+      });
+
+      // Block controls
+      document.querySelectorAll("[data-block-add-field]").forEach((b) => {
+        b.onclick = () => openAddFieldModal(b.dataset.blockAddField);
+      });
+      document.querySelectorAll("[data-block-import]").forEach((b) => {
+        b.onclick = () => openImportModal(b.dataset.blockImport);
+      });
+      document.querySelectorAll("[data-block-rename]").forEach((b) => {
+        b.onclick = () => openRenameBlockModal(b.dataset.blockRename);
+      });
+      document.querySelectorAll("[data-block-up]").forEach((b) => {
+        b.onclick = () => moveBlock(b.dataset.blockUp, -1);
+      });
+      document.querySelectorAll("[data-block-down]").forEach((b) => {
+        b.onclick = () => moveBlock(b.dataset.blockDown, 1);
+      });
+      document.querySelectorAll("[data-block-del]").forEach((b) => {
+        b.onclick = () => deleteBlock(b.dataset.blockDel);
+      });
+
+      // Field inputs
+      document.querySelectorAll("[data-field-str]").forEach((inp) => {
+        inp.onchange = () => {
+          pushUndo();
+          state.settings[id][inp.dataset.fieldStr] = inp.value;
+          renderSidebarAndTopbar();
+        };
+      });
+      document.querySelectorAll("[data-field-bool]").forEach((inp) => {
+        inp.onchange = () => {
+          pushUndo();
+          state.settings[id][inp.dataset.fieldBool] = inp.checked;
+          renderBlocks();
+          renderSidebarAndTopbar();
+        };
+      });
+      document.querySelectorAll("[data-nested-str]").forEach((inp) => {
+        inp.onchange = () => {
+          pushUndo();
+          setNestedValue(state.settings[id], inp.dataset.nestedStr, inp.value);
+          renderSidebarAndTopbar();
+        };
+      });
+      document.querySelectorAll("[data-nested-bool]").forEach((inp) => {
+        inp.onchange = () => {
+          pushUndo();
+          setNestedValue(state.settings[id], inp.dataset.nestedBool, inp.checked);
+          renderBlocks();
+          renderSidebarAndTopbar();
+        };
+      });
+
+      // Scalar & Array
+      const scalarInp = document.getElementById("scalarRootInput");
+      if (scalarInp) {
+        scalarInp.onchange = () => {
+          pushUndo();
+          state.settings[id] = scalarInp.value;
+          renderSidebarAndTopbar();
+        };
+      }
+      document.querySelectorAll("[data-arr-str]").forEach((inp) => {
+        inp.onchange = () => {
+          const [idx, key] = inp.dataset.arrStr.split(".");
+          pushUndo();
+          state.settings[id][Number(idx)][key] = inp.value;
+          renderSidebarAndTopbar();
+        };
+      });
+      document.querySelectorAll("[data-arr-bool]").forEach((inp) => {
+        inp.onchange = () => {
+          const [idx, key] = inp.dataset.arrBool.split(".");
+          pushUndo();
+          state.settings[id][Number(idx)][key] = inp.checked;
+          renderBlocks();
+          renderSidebarAndTopbar();
+        };
+      });
+      document.querySelectorAll("[data-arr-copy]").forEach((b) => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.arrCopy);
+          pushUndo();
+          const clone = structuredClone(state.settings[id][idx]);
+          clone.id = `${clone.id || "item"}_copy`;
+          state.settings[id].splice(idx + 1, 0, clone);
+          renderAll();
+          showToast("Элемент скопирован");
+        };
+      });
+      document.querySelectorAll("[data-arr-del]").forEach((b) => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.arrDel);
+          pushUndo();
+          state.settings[id].splice(idx, 1);
+          renderAll();
+          showToast("Элемент удалён");
+        };
+      });
+
+      // Field constructor tools
+      document.querySelectorAll("[data-move-field]").forEach((sel) => {
+        sel.onchange = () => moveFieldToBlock(sel.dataset.moveField, sel.dataset.fromBlock, sel.value);
+      });
+      document.querySelectorAll("[data-f-up]").forEach((b) => {
+        b.onclick = () => moveFieldOrder(b.dataset.fBlock, b.dataset.fUp, -1);
+      });
+      document.querySelectorAll("[data-f-down]").forEach((b) => {
+        b.onclick = () => moveFieldOrder(b.dataset.fBlock, b.dataset.fDown, 1);
+      });
+      document.querySelectorAll("[data-f-copy]").forEach((b) => {
+        b.onclick = () => copyField(b.dataset.fBlock, b.dataset.fCopy);
+      });
+      document.querySelectorAll("[data-f-meta]").forEach((b) => {
+        b.onclick = () => openFieldMetaModal(b.dataset.fMeta);
+      });
+      document.querySelectorAll("[data-f-del]").forEach((b) => {
+        b.onclick = () => deleteField(b.dataset.fBlock, b.dataset.fDel);
+      });
+
+      // Drag and Drop in Constructor mode
+      if (constructorMode && layout.rootType === "object") {
+        document.querySelectorAll(".field-card[draggable]").forEach((card) => {
+          card.ondragstart = (e) => {
+            e.stopPropagation();
+            dragPayload = { kind: "field", key: card.dataset.fieldKey, fromBlock: card.dataset.blockId };
+            e.dataTransfer.effectAllowed = "move";
+          };
+          card.ondragover = (e) => {
+            if (dragPayload?.kind === "field") {
+              e.preventDefault();
+              card.classList.add("is-drag-over");
+            }
+          };
+          card.ondragleave = () => card.classList.remove("is-drag-over");
+          card.ondrop = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            card.classList.remove("is-drag-over");
+            if (dragPayload?.kind !== "field") return;
+            const targetKey = card.dataset.fieldKey;
+            const targetBlock = card.dataset.blockId;
+            if (dragPayload.key === targetKey) return;
+            reorderOrMoveField(dragPayload.key, dragPayload.fromBlock, targetBlock, targetKey);
+            dragPayload = null;
+          };
+        });
+
+        document.querySelectorAll(".block-card[draggable]").forEach((blk) => {
+          blk.ondragstart = () => {
+            dragPayload = { kind: "block", blockId: blk.dataset.blockId };
+          };
+          blk.ondragover = (e) => {
+            if (dragPayload) {
+              e.preventDefault();
+              blk.classList.add("is-drag-over");
+            }
+          };
+          blk.ondragleave = () => blk.classList.remove("is-drag-over");
+          blk.ondrop = (e) => {
+            e.preventDefault();
+            blk.classList.remove("is-drag-over");
+            if (!dragPayload) return;
+            const targetBlockId = blk.dataset.blockId;
+            if (dragPayload.kind === "block" && dragPayload.blockId !== targetBlockId) {
+              reorderBlocks(dragPayload.blockId, targetBlockId);
+            } else if (dragPayload.kind === "field" && dragPayload.fromBlock !== targetBlockId) {
+              moveFieldToBlock(dragPayload.key, dragPayload.fromBlock, targetBlockId);
+            }
+            dragPayload = null;
+          };
+        });
+      }
+    }
+
+    function reorderOrMoveField(key, fromBlockId, toBlockId, targetKey) {
+      const layout = getCurrentLayout();
+      const fromSec = layout.sections.find((s) => s.id === fromBlockId);
+      const toSec = layout.sections.find((s) => s.id === toBlockId);
+      if (!fromSec || !toSec) return;
+      pushUndo();
+      fromSec.fields = fromSec.fields.filter((f) => f !== key);
+      const tIdx = toSec.fields.indexOf(targetKey);
+      toSec.fields.splice(tIdx >= 0 ? tIdx : toSec.fields.length, 0, key);
+      ensureOpenState(state.activeSectionId)[toBlockId] = true;
+      renderAll();
+      showToast(fromBlockId === toBlockId ? "Порядок поля обновлён" : `Поле перенесено в «${toSec.title}»`);
+    }
+
+    function reorderBlocks(srcId, dstId) {
+      const layout = getCurrentLayout();
+      const arr = layout.sections;
+      const fromIdx = arr.findIndex((s) => s.id === srcId);
+      const toIdx = arr.findIndex((s) => s.id === dstId);
+      if (fromIdx < 0 || toIdx < 0) return;
+      pushUndo();
+      const [moved] = arr.splice(fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+      renderAll();
+      showToast("Порядок блоков обновлён");
+    }
+
+    function addBlock() {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      if (layout.rootType !== "object") return;
+      pushUndo();
+      const newId = `blk_${Date.now()}`;
+      layout.sections.push({ id: newId, title: `Новый блок ${layout.sections.length + 1}`, fields: [] });
+      ensureOpenState(id)[newId] = true;
+      renderAll();
+      showToast("Блок добавлен");
+    }
+
+    function moveBlock(blockId, dir) {
+      const layout = getCurrentLayout();
+      const arr = layout.sections;
+      const idx = arr.findIndex((s) => s.id === blockId);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= arr.length) return;
+      pushUndo();
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderAll();
+    }
+
+    function deleteBlock(blockId) {
+      const layout = getCurrentLayout();
+      const sec = layout.sections.find((s) => s.id === blockId);
+      if (!sec || layout.sections.length < 2 || sec.fields.length > 0) return;
+      pushUndo();
+      layout.sections = layout.sections.filter((s) => s.id !== blockId);
+      renderAll();
+      showToast("Пустой блок удалён");
+    }
+
+    function moveFieldToBlock(fieldKey, fromBlockId, toBlockId) {
+      if (fromBlockId === toBlockId) return;
+      const layout = getCurrentLayout();
+      const fromSec = layout.sections.find((s) => s.id === fromBlockId);
+      const toSec = layout.sections.find((s) => s.id === toBlockId);
+      if (!fromSec || !toSec) return;
+      pushUndo();
+      fromSec.fields = fromSec.fields.filter((f) => f !== fieldKey);
+      toSec.fields.push(fieldKey);
+      ensureOpenState(state.activeSectionId)[toBlockId] = true;
+      renderAll();
+      showToast(`Поле перенесено в «${toSec.title}»`);
+    }
+
+    function moveFieldOrder(blockId, fieldKey, dir) {
+      const sec = getCurrentLayout().sections.find((s) => s.id === blockId);
+      if (!sec) return;
+      const idx = sec.fields.indexOf(fieldKey);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= sec.fields.length) return;
+      pushUndo();
+      [sec.fields[idx], sec.fields[target]] = [sec.fields[target], sec.fields[idx]];
+      renderAll();
+    }
+
+    function copyField(blockId, fieldKey) {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const sec = layout.sections.find((s) => s.id === blockId);
+      if (!sec) return;
+      let newKey = `${fieldKey}_copy`;
+      let n = 2;
+      while (Object.prototype.hasOwnProperty.call(state.settings[id], newKey)) {
+        newKey = `${fieldKey}_copy_${n++}`;
+      }
+      pushUndo();
+      state.settings[id][newKey] = structuredClone(state.settings[id][fieldKey]);
+      const oldMeta = layout.fieldMeta[fieldKey] || { label: fieldKey, type: "string", required: false, desc: "" };
+      layout.fieldMeta[newKey] = { ...oldMeta, label: `${oldMeta.label} (копия)` };
+      sec.fields.splice(sec.fields.indexOf(fieldKey) + 1, 0, newKey);
+      renderAll();
+      showToast(`Поле ${newKey} создано`);
+    }
+
+    function deleteField(blockId, fieldKey) {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const sec = layout.sections.find((s) => s.id === blockId);
+      if (!sec) return;
+      pushUndo();
+      sec.fields = sec.fields.filter((f) => f !== fieldKey);
+      delete state.settings[id][fieldKey];
+      delete layout.fieldMeta[fieldKey];
+      renderAll();
+      showToast(`Поле ${fieldKey} удалено`);
+    }
+
+    function addArrayItem() {
+      const id = state.activeSectionId;
+      pushUndo();
+      state.settings[id].push({
+        id: "push_" + Date.now(),
+        event: "NEW_EVENT",
+        title: "Новое уведомление",
+        body: "Текст уведомления",
+        enabled: true
+      });
+      ensureOpenState(id)[getCurrentLayout().sections[0].id] = true;
+      renderAll();
+      showToast("Добавлен элемент массива");
+    }
+
+    // Modals
+    function openModal(title, bodyHtml, footHtml, large = false) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalFoot").innerHTML = footHtml;
+      document.getElementById("modalDialog").classList.toggle("modal-lg", large);
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openRenameBlockModal(blockId) {
+      const sec = getCurrentLayout().sections.find((s) => s.id === blockId);
+      if (!sec) return;
+      openModal(
+        "Переименовать блок",
+        `<div class="form-group"><label class="form-label">Название блока</label><input class="input" id="mBlockName" value="${escapeHtml(sec.title)}" /></div>`,
+        `<button class="btn" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary" id="mSaveBlock" type="button">Сохранить</button>`
+      );
+      document.getElementById("mSaveBlock").onclick = () => {
+        const val = document.getElementById("mBlockName").value.trim();
+        if (!val) return showToast("Введите название");
+        pushUndo();
+        sec.title = val;
+        closeModal();
+        renderAll();
+        showToast("Блок переименован");
+      };
+    }
+
+    function openAddFieldModal(targetBlockId) {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const target = layout.sections.find((s) => s.id === targetBlockId) || layout.sections[0];
+      openModal(
+        `Добавить поле в «${target.title}»`,
+        `
+          <div class="form-group"><label class="form-label">Ключ поля (JSON)</label><input class="input" id="mFieldKey" placeholder="promoBadgeColor" /></div>
+          <div class="form-group"><label class="form-label">Название в интерфейсе</label><input class="input" id="mFieldLabel" placeholder="Цвет бейджа" /></div>
+          <div class="form-group"><label class="form-label">Тип</label><select class="select-input" id="mFieldType"><option value="string">Строка</option><option value="boolean">Переключатель (boolean)</option><option value="object">Вложенный объект</option></select></div>
+          <div class="form-group"><label class="form-label">Значение по умолчанию</label><input class="input" id="mFieldVal" placeholder="Введите значение" /></div>
+        `,
+        `<button class="btn" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary" id="mCreateField" type="button">Добавить</button>`
+      );
+      document.getElementById("mCreateField").onclick = () => {
+        const key = document.getElementById("mFieldKey").value.trim();
+        const label = document.getElementById("mFieldLabel").value.trim() || key;
+        const type = document.getElementById("mFieldType").value;
+        const raw = document.getElementById("mFieldVal").value;
+        if (!key) return showToast("Укажите ключ поля");
+        if (Object.prototype.hasOwnProperty.call(state.settings[id], key)) return showToast("Такой ключ уже существует");
+        pushUndo();
+        state.settings[id][key] = type === "boolean" ? raw === "true" : type === "object" ? { note: raw || "Значение" } : raw;
+        layout.fieldMeta[key] = { label, type, required: false, desc: "" };
+        target.fields.push(key);
+        ensureOpenState(id)[target.id] = true;
+        closeModal();
+        renderAll();
+        showToast(`Поле ${key} добавлено`);
+      };
+    }
+
+    function openImportModal(targetBlockId) {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const target = layout.sections.find((s) => s.id === targetBlockId) || layout.sections[0];
+      openModal(
+        `Импорт JSON в «${target.title}»`,
+        `<div class="form-group"><label class="form-label">JSON-объект с новыми ключами</label><textarea class="code-view" id="mImportJson">{\n  "legalUrl": "https://example.com/rules",\n  "isFeatured": true\n}</textarea></div>`,
+        `<button class="btn" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary" id="mRunImport" type="button">Импортировать</button>`
+      );
+      document.getElementById("mRunImport").onclick = () => {
+        let parsed;
+        try {
+          parsed = JSON.parse(document.getElementById("mImportJson").value);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+        } catch {
+          return showToast("Некорректный JSON-объект");
+        }
+        pushUndo();
+        let added = 0;
+        Object.entries(parsed).forEach(([k, v]) => {
+          state.settings[id][k] = v;
+          if (!layout.fieldMeta[k]) {
+            layout.fieldMeta[k] = { label: k, type: typeof v === "boolean" ? "boolean" : typeof v === "object" ? "object" : "string", required: false, desc: "" };
+          }
+          if (!layout.sections.some((s) => s.fields.includes(k))) target.fields.push(k);
+          added++;
+        });
+        ensureOpenState(id)[target.id] = true;
+        closeModal();
+        renderAll();
+        showToast(`Импортировано полей: ${added}`);
+      };
+    }
+
+    function openFieldMetaModal(fieldKey) {
+      const id = state.activeSectionId;
+      const layout = getCurrentLayout();
+      const meta = layout.fieldMeta[fieldKey] || { label: fieldKey, type: "string", required: false, desc: "" };
+      openModal(
+        `Настройки узла «${fieldKey}»`,
+        `
+          <div class="form-group"><label class="form-label">Ключ в JSON</label><input class="input" id="mMetaKey" value="${escapeHtml(fieldKey)}" /></div>
+          <div class="form-group"><label class="form-label">Название в UI</label><input class="input" id="mMetaLabel" value="${escapeHtml(meta.label)}" /></div>
+          <div class="form-group"><label class="form-label">Подсказка</label><input class="input" id="mMetaDesc" value="${escapeHtml(meta.desc || "")}" /></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" id="mMetaReq" ${meta.required ? "checked" : ""} /> Обязательное поле</label>
+        `,
+        `<button class="btn" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary" id="mSaveMeta" type="button">Применить</button>`
+      );
+      document.getElementById("mSaveMeta").onclick = () => {
+        const newKey = document.getElementById("mMetaKey").value.trim();
+        const newLabel = document.getElementById("mMetaLabel").value.trim() || newKey;
+        const newDesc = document.getElementById("mMetaDesc").value.trim();
+        const req = document.getElementById("mMetaReq").checked;
+        if (!newKey) return showToast("Ключ не может быть пустым");
+        if (newKey !== fieldKey && Object.prototype.hasOwnProperty.call(state.settings[id], newKey)) return showToast("Такой ключ уже существует");
+        pushUndo();
+        if (newKey !== fieldKey) {
+          state.settings[id][newKey] = state.settings[id][fieldKey];
+          delete state.settings[id][fieldKey];
+          layout.sections.forEach((s) => { s.fields = s.fields.map((f) => f === fieldKey ? newKey : f); });
+          delete layout.fieldMeta[fieldKey];
+        }
+        layout.fieldMeta[newKey] = { ...meta, label: newLabel, desc: newDesc, required: req };
+        closeModal();
+        renderAll();
+        showToast("Настройки узла обновлены");
+      };
+    }
+
+    function openRootMetaModal() {
+      const layout = getCurrentLayout();
+      const meta = layout.fieldMeta.__root__ || { label: layout.title, required: false, desc: "" };
+      openModal(
+        `Настройки узла «${layout.title}»`,
+        `
+          <div class="form-group"><label class="form-label">Название в UI</label><input class="input" id="mRootLabel" value="${escapeHtml(meta.label)}" /></div>
+          <div class="form-group"><label class="form-label">Описание</label><input class="input" id="mRootDesc" value="${escapeHtml(meta.desc || "")}" /></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" id="mRootReq" ${meta.required ? "checked" : ""} /> Обязательное поле</label>
+        `,
+        `<button class="btn" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary" id="mSaveRootMeta" type="button">Сохранить</button>`
+      );
+      document.getElementById("mSaveRootMeta").onclick = () => {
+        pushUndo();
+        layout.fieldMeta.__root__ = {
+          ...meta,
+          label: document.getElementById("mRootLabel").value.trim() || layout.title,
+          desc: document.getElementById("mRootDesc").value.trim(),
+          required: document.getElementById("mRootReq").checked
+        };
+        closeModal();
+        renderAll();
+        showToast("Настройки узла сохранены");
+      };
+    }
+
+    function openInspectorModal() {
+      const id = state.activeSectionId;
+      openModal(
+        `Инспектор данных: ${id}`,
+        `
+          <div class="form-group">
+            <label class="form-label">1. Бизнес-данные документа <code>settings.${id}</code> (структура не зависит от блоков)</label>
+            <textarea class="code-view" readonly>${escapeHtml(JSON.stringify(state.settings[id], null, 2))}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">2. Раскладка экранов <code>SCREENS_LAYOUT_SCOPE.${id}</code> (per-promo)</label>
+            <textarea class="code-view" readonly>${escapeHtml(JSON.stringify(state.screensLayout[id], null, 2))}</textarea>
+          </div>
+        `,
+        `<button class="btn btn-primary" onclick="closeModal()" type="button">Закрыть</button>`,
+        true
+      );
+    }
+
+    function renderAll() {
+      renderSidebarAndTopbar();
+      renderHero();
+      renderBlocks();
+    }
+
+    // Global events
+    document.getElementById("modeNormalBtn").onclick = () => {
+      if (!constructorMode) return;
+      constructorMode = false;
+      renderAll();
+      showToast("Обычный режим");
+    };
+    document.getElementById("modeConstructorBtn").onclick = () => {
+      if (constructorMode) return;
+      constructorMode = true;
+      renderAll();
+      showToast("Режим конструктора включён");
+    };
+    document.getElementById("btnUndo").onclick = undo;
+    document.getElementById("btnRedo").onclick = redo;
+    document.getElementById("btnInspector").onclick = openInspectorModal;
+    document.getElementById("modalClose").onclick = closeModal;
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    };
+    document.getElementById("btnTheme").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+    };
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+        e.preventDefault();
+        e.shiftKey ? redo() : undo();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
