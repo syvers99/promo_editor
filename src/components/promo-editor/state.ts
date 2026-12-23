@@ -76,6 +76,8 @@ export type EditorState = {
   /** Производный baseline-документ (кэш `compileDocument(baselineScreens).doc`). */
   baseline: JsonObject;
   params: PromoParams;
+  /** Baseline-снимок параметров промоакции для подсчёта изменений. */
+  baselineParams: PromoParams;
   meta: MetaMap;
   blank: boolean;
   screen: ScreenId;
@@ -117,6 +119,7 @@ export type EditorAction =
   | { t: 'reorderKeys'; keys: string[]; to: string; after: boolean }
   | { t: 'null2str'; path: JsonPath }
   | { t: 'revertPath'; path: JsonPath }
+  | { t: 'revertParam'; key: keyof PromoParams }
   | { t: 'resetAll' }
   | { t: 'goto'; screen: ScreenId }
   /** переключить режим «Конструктор» на экране (без undo — режим просмотра, не правка) */
@@ -156,6 +159,7 @@ export type EditorAction =
       screens?: DocumentScreenState[];
       baselineScreens?: DocumentScreenState[];
       baseline?: JsonObject;
+      baselineParams?: PromoParams;
       mode: 'create' | 'edit';
       id: number | null;
       blank?: boolean;
@@ -257,7 +261,7 @@ export function selectChangedScreenIds(state: EditorState): Set<string> {
 
 export function selectIsDirty(state: EditorState): boolean {
   if (!areScreensEqual(state.screens, state.baselineScreens)) return true;
-  return JSON.stringify(state.params) !== JSON.stringify(initialParams(state.baseline));
+  return JSON.stringify(state.params) !== JSON.stringify(state.baselineParams);
 }
 
 /**
@@ -315,12 +319,14 @@ function shiftArrayViews(state: EditorState, arrayPath: JsonPath, length: number
 export function createInitialState(): EditorState {
   const doc = defaultDoc();
   const init = initializeEditorSession({ mode: 'edit', settings: doc, blank: false });
+  const params = initialParams(doc);
   return {
     screens: init.screens,
     baselineScreens: init.baselineScreens,
     doc: compileDocument(init.screens).doc,
     baseline: compileDocument(init.baselineScreens).doc,
-    params: initialParams(doc),
+    params,
+    baselineParams: clone(params),
     meta: {},
     blank: false,
     screen: OVERVIEW,
@@ -534,11 +540,18 @@ export function editorReducer(state: EditorState, a: EditorAction): EditorState 
       const normalized = Object.keys(nextContent).length === 0 ? null : nextContent;
       return withScreens(state, updateScreenContentAt(state.screens, idx, normalized), withUndo(state));
     }
+    case 'revertParam':
+      if (state.params[a.key] === state.baselineParams[a.key]) return state;
+      return {
+        ...state,
+        params: { ...state.params, [a.key]: state.baselineParams[a.key] },
+        ...withUndo(state),
+      };
     case 'resetAll':
       return withScreens(
         state,
         cloneScreens(state.baselineScreens),
-        { params: clone(state.params), ...withUndo(state) },
+        { params: clone(state.baselineParams), ...withUndo(state) },
       );
     case 'goto':
       return { ...state, screen: a.screen };
@@ -661,6 +674,7 @@ export function editorReducer(state: EditorState, a: EditorAction): EditorState 
         doc: compileDocument(screens).doc,
         baseline: compileDocument(baselineScreens).doc,
         params: a.snap.params,
+        baselineParams: clone(a.baselineParams ?? a.snap.params),
         meta: a.snap.meta ?? {},
         blank,
         labels: a.labels ?? {},
@@ -678,6 +692,7 @@ export function editorReducer(state: EditorState, a: EditorAction): EditorState 
         baselineScreens: cloneScreens(nextScreens),
         baseline: clone(a.doc),
         params: a.params,
+        baselineParams: clone(a.params),
       });
     }
     default:

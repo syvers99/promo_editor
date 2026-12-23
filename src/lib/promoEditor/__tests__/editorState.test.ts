@@ -162,4 +162,64 @@ test('editorReducer: setParams заменяет параметры с подде
   assert.deepEqual(s.doc, { a: 1 });
 });
 
+test('selectIsDirty и baselineParams: загруженная промоакция с непустыми параметрами чиста до первой правки', () => {
+  const base = createInitialState();
+  const screens: DocumentScreenState[] = [{ screenId: 'scr_1', title: 'Первый', content: { a: 1 } }];
+  const doc = compileDocument(screens).doc;
+  const loadedParams = {
+    ...initialParams(doc),
+    type: 'BONUS',
+    description: 'Описание из БД',
+    channel: 'APP',
+    active: false,
+  };
+
+  let s = editorReducer(base, {
+    t: 'load',
+    snap: { doc, params: loadedParams, meta: {} },
+    screens,
+    baselineScreens: screens,
+    mode: 'edit',
+    id: 77,
+  });
+
+  assert.equal(selectIsDirty(s), false);
+
+  s = editorReducer(s, { t: 'param', key: 'description', value: 'Новое описание' });
+  assert.equal(selectIsDirty(s), true);
+
+  s = editorReducer(s, { t: 'revertParam', key: 'description' });
+  assert.equal(selectIsDirty(s), false);
+  assert.equal(s.params.description, 'Описание из БД');
+
+  s = editorReducer(s, { t: 'param', key: 'type', value: 'CASHBACK' });
+  assert.equal(selectIsDirty(s), true);
+  s = editorReducer(s, { t: 'resetAll' });
+  assert.equal(selectIsDirty(s), false);
+  assert.equal(s.params.type, 'BONUS');
+});
+
+test('load с отдельным baselineParams (черновик поверх записи БД) сохраняет dirty-состояние', () => {
+  const base = createInitialState();
+  const screens: DocumentScreenState[] = [{ screenId: 'scr_1', title: 'Первый', content: { a: 1 } }];
+  const doc = compileDocument(screens).doc;
+  const dbParams = { ...initialParams(doc), type: 'BONUS' };
+  const draftParams = { ...dbParams, type: 'CASHBACK' };
+
+  const s = editorReducer(base, {
+    t: 'load',
+    snap: { doc, params: draftParams, meta: {} },
+    screens,
+    baselineScreens: screens,
+    baselineParams: dbParams,
+    mode: 'edit',
+    id: 77,
+  });
+
+  assert.equal(selectIsDirty(s), true);
+  assert.equal(s.baselineParams.type, 'BONUS');
+  assert.equal(s.params.type, 'CASHBACK');
+});
+
+
 

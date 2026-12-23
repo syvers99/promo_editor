@@ -162,7 +162,7 @@ export function fileNameFor(mode: SliceMode, blank = false): string {
 
 /**
  * Какие режимы доступны на экране + эффективный режим, если сохранённый недоступен (порт paintDrawer).
- * Колонки и тело запроса экранным срезом не являются — промоакция одна, поэтому они доступны везде.
+ * Колонки экранным срезом не являются — промоакция одна, поэтому они доступны везде.
  */
 export function availableModes(ctx: SliceCtx): SliceMode[] {
   const modes: SliceMode[] = ['doc'];
@@ -170,7 +170,7 @@ export function availableModes(ctx: SliceCtx): SliceMode[] {
   if (screenHasTabs(ctx)) modes.push('tab');
   // «Схема» — срез конструктора «с нуля»: строится по значению + метаданным узлов
   if (ctx.blank) modes.push('schema');
-  modes.push('params', 'payload');
+  modes.push('params');
   return modes;
 }
 

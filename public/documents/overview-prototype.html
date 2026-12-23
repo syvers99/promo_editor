@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обзор документа — Прототип редактора промоакции</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pe-bg: #f4f6fb;
+      --pe-surface: #ffffff;
+      --pe-surface-2: #f8f9fd;
+      --pe-divider: #f0f3f5;
+      --pe-border: #dbe7f1;
+      --pe-text: #000000;
+      --pe-text-muted: #737373;
+      --pe-text-faint: #a5b0b8;
+      --pe-brand: #5144f5;
+      --pe-brand-text: #4034df;
+      --pe-brand-text-strong: #3329b8;
+      --pe-brand-soft: #ede9ff;
+      --pe-accent: #fea20f;
+      --pe-error: #e11d48;
+      --pe-error-bg: #fff1f2;
+      --pe-warn-bg: #fff7e8;
+      --pe-warning: #9a6700;
+      --pe-warning-line: #f79009;
+      --pe-success: #12b76a;
+      --pe-success-bg: #eafaf1;
+      --pe-shadow-card: 0 8px 22px rgba(18, 30, 64, 0.05);
+      --pe-shadow-panel: 0 14px 35px rgba(18, 30, 64, 0.06);
+      --pe-shadow-modal: 0 30px 80px rgba(38, 30, 138, 0.35);
+      --pe-font: 'Rubik', system-ui, -apple-system, sans-serif;
+      --pe-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --pe-bg: #0c0e16;
+      --pe-surface: #151926;
+      --pe-surface-2: #1b2030;
+      --pe-divider: #232a3d;
+      --pe-border: #2a3248;
+      --pe-text: #f1f4fb;
+      --pe-text-muted: #98a2b8;
+      --pe-text-faint: #6c768e;
+      --pe-brand: #7b6cff;
+      --pe-brand-text: #aba1ff;
+      --pe-brand-text-strong: #cfc9ff;
+      --pe-brand-soft: rgba(123, 108, 255, 0.16);
+      --pe-error: #fb7185;
+      --pe-error-bg: rgba(251, 113, 133, 0.12);
+      --pe-warn-bg: rgba(251, 191, 36, 0.12);
+      --pe-warning: #fbbf24;
+      --pe-warning-line: #f59e0b;
+      --pe-success: #34d399;
+      --pe-success-bg: rgba(52, 211, 153, 0.12);
+      --pe-shadow-card: 0 8px 22px rgba(0, 0, 0, 0.3);
+      --pe-shadow-panel: 0 14px 35px rgba(0, 0, 0, 0.42);
+      --pe-shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--pe-bg);
+      color: var(--pe-text-muted);
+      font-family: var(--pe-font);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, textarea { font-family: inherit; }
+    *:focus-visible { outline: 2px solid var(--pe-brand); outline-offset: 2px; }
+
+    /* Header */
+    .pe-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(31, 25, 102, 0.96);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(15, 10, 60, 0.22);
+      backdrop-filter: blur(16px);
+    }
+    .pe-header-in {
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pe-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .pe-logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #5144f5 0%, #7b6cff 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(81, 68, 245, 0.4);
+    }
+    .pe-logo-sub {
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      padding-left: 10px;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .pe-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pe-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .pe-ghost-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .pe-ghost-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: #fff;
+    }
+    .pe-ghost-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .pe-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #5144f5, #7b6cff);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(81, 68, 245, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .pe-save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(81, 68, 245, 0.5);
+    }
+
+    /* Layout + NavRail Sidebar */
+    .pe-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      padding: 24px 20px 64px;
+    }
+    .pe-rail-col {
+      position: sticky;
+      top: 74px;
+      width: 312px;
+      flex-shrink: 0;
+      max-height: calc(100dvh - 90px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 6px 14px;
+    }
+    .pe-rail-col::-webkit-scrollbar { width: 5px; }
+    .pe-rail-col::-webkit-scrollbar-thumb { background: var(--pe-border); border-radius: 999px; }
+    @media (min-width: 1440px) {
+      .pe-rail-col { margin-left: -24px; }
+    }
+    .pe-main {
+      flex: 1;
+      min-width: 0;
+      max-width: 880px;
+    }
+
+    /* ObjectCard */
+    .pe-obj { position: relative; margin-bottom: 16px; }
+    .pe-obj-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      padding: 12px 36px 12px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    }
+    .pe-obj-card:hover {
+      border-color: var(--pe-brand);
+      box-shadow: 0 8px 20px rgba(81, 68, 245, 0.1);
+    }
+    .pe-obj-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--pe-text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pe-obj-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--pe-mono);
+      font-size: 11.5px;
+      color: var(--pe-text-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pe-obj-sub-dirty { color: var(--pe-warning); }
+    .pe-obj-caret {
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      width: 16px;
+      height: 16px;
+      color: var(--pe-text-faint);
+      transition: transform 0.2s ease;
+    }
+    .pe-obj-caret-on { transform: rotate(180deg); }
+
+    .pe-session-pop {
+      position: fixed;
+      z-index: 60;
+      width: 330px;
+      max-width: calc(100vw - 24px);
+      border-radius: 22px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      padding: 16px;
+      box-shadow: var(--pe-shadow-modal);
+      display: none;
+    }
+    .pe-session-pop.open { display: block; }
+    .pe-session-title {
+      margin: 0 0 8px;
+      font-family: var(--pe-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pe-text-faint);
+    }
+    .pe-session-facts { margin: 0; }
+    .pe-session-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--pe-divider);
+    }
+    .pe-session-row:last-child { border-bottom: none; }
+    .pe-session-row dt { width: 112px; flex-shrink: 0; font-size: 12px; color: var(--pe-text-muted); }
+    .pe-session-row dd {
+      margin: 0; min-width: 0; flex: 1; font-size: 13px; font-weight: 500;
+      color: var(--pe-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Floating first step */
+    .pe-rail-float {
+      position: relative;
+      margin-bottom: 20px;
+      border-radius: 26px;
+      padding: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f4ff 55%, #e6e3ff 100%);
+      box-shadow: 0 18px 36px rgba(81, 68, 245, 0.16), inset 0 -6px 16px rgba(81, 68, 245, 0.08);
+    }
+    html.dark .pe-rail-float {
+      background: linear-gradient(135deg, #1b1f2e 0%, #1f2238 55%, #262948 100%);
+      border: 1px solid var(--pe-border);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36), inset 0 -6px 16px rgba(123, 108, 255, 0.1);
+    }
+    .pe-rail-float .pe-rail-card,
+    .pe-rail-float .pe-railstep:hover .pe-rail-card,
+    .pe-rail-float .pe-railstep-on .pe-rail-card {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Main Rail */
+    .pe-rail {
+      border-radius: 26px;
+      background: var(--pe-surface);
+      padding: 14px;
+      box-shadow: var(--pe-shadow-card);
+      border: 1px solid var(--pe-divider);
+    }
+    .pe-rail-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pe-rail-connector {
+      pointer-events: none;
+      position: absolute;
+      top: 34px;
+      bottom: 34px;
+      left: 25px;
+      width: 0;
+      border-left: 2px dashed rgba(81, 68, 245, 0.28);
+    }
+    html.dark .pe-rail-connector {
+      border-left-color: rgba(123, 108, 255, 0.32);
+    }
+    .pe-railstep {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pe-rail-icon {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      color: var(--pe-brand);
+      background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e3e0ff 38%, #c9c4ff 100%);
+      box-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.18), 0 10px 22px rgba(81, 68, 245, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .pe-rail-icon {
+      background: radial-gradient(circle at 35% 28%, #2c3148 0%, #22263a 55%, #191c2b 100%);
+      box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
+      color: #c4bcff;
+    }
+    .pe-railstep:hover .pe-rail-icon,
+    .pe-railstep-on .pe-rail-icon {
+      transform: scale(1.06);
+      box-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.22), 0 14px 28px rgba(81, 68, 245, 0.32);
+    }
+    .pe-rail-dot {
+      position: absolute;
+      right: 1px;
+      top: 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pe-brand);
+      border: 2px solid var(--pe-surface);
+      display: none;
+    }
+    .pe-rail-card {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #f3f1ff 58%, #e6e3ff 100%);
+      box-shadow: inset 0 -8px 18px rgba(81, 68, 245, 0.06), 0 10px 24px rgba(18, 30, 64, 0.05);
+      transition: transform 0.26s ease, box-shadow 0.26s ease;
+    }
+    html.dark .pe-rail-card {
+      background: linear-gradient(135deg, #1b2030 0%, #20253a 58%, #262b44 100%);
+      box-shadow: inset 0 -8px 18px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .pe-rail-card::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 5px;
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(to bottom, #fea20f, #5144f5);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .pe-railstep:hover .pe-rail-card,
+    .pe-railstep-on .pe-rail-card {
+      transform: translateX(4px);
+      box-shadow: inset 0 -8px 18px rgba(81, 68, 245, 0.12), 0 16px 34px rgba(81, 68, 245, 0.18);
+    }
+    html.dark .pe-railstep:hover .pe-rail-card,
+    html.dark .pe-railstep-on .pe-rail-card {
+      box-shadow: inset 0 -8px 18px rgba(123, 108, 255, 0.15), 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    .pe-railstep:hover .pe-rail-card::before,
+    .pe-railstep-on .pe-rail-card::before { opacity: 1; }
+    .pe-rail-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: linear-gradient(90deg, #5144f5 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.dark .pe-rail-label {
+      background: linear-gradient(90deg, #a69bff 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .pe-rail-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--pe-text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ScreenHero */
+    .pe-ov-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 26px 28px 20px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse 65% 80% at 95% 15%, rgba(123, 108, 255, 0.48), transparent 65%),
+        radial-gradient(ellipse 50% 60% at 15% 100%, rgba(51, 161, 228, 0.32), transparent 65%),
+        linear-gradient(135deg, #1b1654 0%, #2a217a 55%, #382c9e 100%);
+      box-shadow: 0 18px 42px rgba(26, 21, 80, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pe-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pe-hero-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .pe-hero-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pe-accent);
+      flex-shrink: 0;
+    }
+    .pe-ov-hero-title {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--pe-accent);
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    }
+    .pe-hero-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .pe-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pe-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .pe-hero-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    .pe-hero-btn.pe-btn-accent {
+      background: linear-gradient(180deg, #ffb83d 0%, var(--pe-accent) 100%);
+      border-color: var(--pe-accent);
+      color: #1f1600;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(254, 162, 15, 0.35);
+    }
+    .pe-hero-btn.pe-btn-accent:hover {
+      background: linear-gradient(180deg, #ffc35a 0%, #e59007 100%);
+      border-color: #e59007;
+    }
+    .pe-hero-keyline {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--pe-mono);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Conflict Banner */
+    .pe-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .pe-banner-warn {
+      background: var(--pe-warn-bg);
+      border: 1px solid var(--pe-warning-line);
+      color: var(--pe-warning);
+    }
+    .pe-banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+    }
+    .pe-banner code {
+      font-family: var(--pe-mono);
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Overview Cards List */
+    .pe-ov-cards {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .process-step {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .process-step.dragging {
+      opacity: 0.45;
+    }
+    .process-step.drop-above::before,
+    .process-step.drop-below::after {
+      content: '';
+      position: absolute;
+      left: 72px;
+      right: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--pe-brand);
+      box-shadow: 0 0 10px rgba(81, 68, 245, 0.5);
+      pointer-events: none;
+    }
+    .process-step.drop-above::before { top: -9px; }
+    .process-step.drop-below::after { bottom: -9px; }
+
+    .process-icon {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pe-brand);
+      background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e3e0ff 42%, #c9c4ff 100%);
+      box-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.18), 0 12px 24px rgba(81, 68, 245, 0.22);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .process-icon {
+      background: rgba(123, 108, 255, 0.18);
+      color: var(--pe-brand-text);
+      box-shadow: none;
+    }
+    .process-icon:hover {
+      transform: scale(1.1);
+      box-shadow: inset 0 -6px 12px rgba(81, 68, 245, 0.22), 0 16px 32px rgba(81, 68, 245, 0.34);
+    }
+    .process-icon:active { cursor: grabbing; transform: scale(1.03); }
+    .pe-icon-grip-mark {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom right, #ffb73d, #fea20f);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px #fff;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .process-icon:hover .pe-icon-grip-mark,
+    .process-icon:focus-visible .pe-icon-grip-mark {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .process-card {
+      flex: 1;
+      min-width: 0;
+      background: var(--pe-surface);
+      border-radius: 22px;
+      border: 1px solid var(--pe-border);
+      box-shadow: var(--pe-shadow-panel);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .process-step:hover .process-card {
+      border-color: rgba(81, 68, 245, 0.32);
+    }
+    .process-step.flash .process-card {
+      animation: peFlash 2s ease-out;
+    }
+    @keyframes peFlash {
+      0% { box-shadow: 0 0 0 3px rgba(254, 162, 15, 0.9); }
+      100% { box-shadow: var(--pe-shadow-panel); }
+    }
+
+    .pe-ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 12px 22px;
+    }
+    .pe-ov-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pe-ov-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--pe-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: text;
+    }
+    .pe-f-rename {
+      flex: 1;
+      min-width: 160px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--pe-text);
+      background: var(--pe-surface-2);
+      border: 1.5px solid var(--pe-brand);
+      border-radius: 10px;
+      padding: 4px 10px;
+      outline: none;
+    }
+    .pe-f-rename.bad { border-color: var(--pe-error); }
+
+    .pe-chgdot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pe-accent);
+      flex-shrink: 0;
+    }
+    .pe-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: var(--pe-bg);
+      color: var(--pe-text-muted);
+      border: 1px solid var(--pe-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pe-badge-obj {
+      background: var(--pe-brand-soft);
+      color: var(--pe-brand-text);
+      border-color: transparent;
+    }
+
+    .pe-ov-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pe-ov-edit, .pe-tbtn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--pe-text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, opacity 0.15s;
+    }
+    .pe-ov-edit { opacity: 0; color: var(--pe-text-faint); }
+    .process-step:hover .pe-ov-edit,
+    .pe-ov-edit:focus-visible { opacity: 1; }
+    .pe-ov-edit:hover, .pe-tbtn:hover {
+      background: var(--pe-bg);
+      color: var(--pe-brand-text);
+    }
+    .pe-tbtn.del:hover { color: var(--pe-error); background: var(--pe-error-bg); }
+    .pe-tbtn svg.chev { transition: transform 0.25s ease; }
+    .pe-tbtn[aria-expanded="true"] svg.chev { transform: rotate(180deg); }
+
+    .pe-open-screen-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(18, 30, 64, 0.08);
+      transition: opacity 0.15s;
+    }
+    .pe-open-screen-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pe-open-screen-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pe-brand);
+      background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e3e0ff 42%, #c9c4ff 100%);
+      transition: transform 0.25s ease;
+    }
+    html.dark .pe-open-screen-circle {
+      background: rgba(123, 108, 255, 0.22);
+      color: var(--pe-brand-text);
+    }
+    .pe-open-screen-btn:hover:not(:disabled) .pe-open-screen-circle {
+      transform: translateX(2px) scale(1.06);
+    }
+
+    /* Accordion Body */
+    .pe-ov-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .pe-ov-body.open {
+      grid-template-rows: 1fr;
+    }
+    .pe-ov-body-inner {
+      overflow: hidden;
+    }
+    .pe-ov-content {
+      padding: 16px 22px 20px;
+      border-top: 1px solid var(--pe-divider);
+    }
+    .pe-ov-json-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pe-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface-2);
+      color: var(--pe-text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pe-mini-btn:hover:not(:disabled) {
+      border-color: var(--pe-brand);
+      background: var(--pe-brand-soft);
+      color: var(--pe-brand-text);
+    }
+    .pe-mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pe-scr-keyline {
+      font-family: var(--pe-mono);
+      font-size: 11.5px;
+      color: var(--pe-text-faint);
+    }
+    .pe-ctl-area {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pe-border);
+      background: var(--pe-surface-2);
+      color: var(--pe-text);
+      font-family: var(--pe-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .pe-ctl-area:focus { border-color: var(--pe-brand); }
+    .pe-ctl-area.bad { border-color: var(--pe-error); background: var(--pe-error-bg); }
+    .pe-issue {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pe-error);
+    }
+    .pe-ov-empty-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--pe-surface-2);
+      border: 1px dashed var(--pe-border);
+    }
+
+    /* Empty Document State */
+    .pe-ov-empty {
+      margin-top: 24px;
+      padding: 44px 24px;
+      border-radius: 22px;
+      background: var(--pe-surface);
+      border: 1px dashed var(--pe-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .pe-ov-empty h3 { margin: 4px 0 0; font-size: 16px; color: var(--pe-text); }
+    .pe-ov-empty p { margin: 0; max-width: 420px; font-size: 13px; color: var(--pe-text-muted); }
+
+    /* Bottom Status Bar */
+    .pe-status-stats {
+      margin-top: 28px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--pe-surface);
+      border: 1px solid var(--pe-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--pe-text-muted);
+      flex-wrap: wrap;
+    }
+    .pe-status-stats code {
+      font-family: var(--pe-mono);
+      color: var(--pe-text);
+      font-weight: 500;
+    }
+
+    /* Side JSON Drawer & Modals */
+    .pe-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 12, 24, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .pe-drawer-backdrop.open { display: flex; }
+    .pe-drawer {
+      width: min(560px, 100vw);
+      height: 100%;
+      background: var(--pe-surface);
+      border-left: 1px solid var(--pe-border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--pe-shadow-modal);
+    }
+    .pe-drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--pe-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pe-drawer-head h3 { margin: 0; font-size: 15px; color: var(--pe-text); }
+    .pe-drawer pre {
+      margin: 0;
+      flex: 1;
+      overflow: auto;
+      padding: 16px 20px;
+      font-family: var(--pe-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--pe-text);
+      background: var(--pe-surface-2);
+    }
+
+    .pe-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(10, 12, 24, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pe-modal-backdrop.open { display: flex; }
+    .pe-modal {
+      width: min(520px, 100%);
+      background: var(--pe-surface);
+      border: 1px solid var(--pe-border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--pe-shadow-modal);
+    }
+    .pe-modal h3 { margin: 0 0 8px; font-size: 17px; color: var(--pe-text); }
+    .pe-modal p { margin: 0 0 16px; font-size: 13.5px; color: var(--pe-text-muted); }
+    .pe-modal-foot {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .pe-btn-danger {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--pe-error);
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pe-btn-primary {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--pe-brand);
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pe-btn-cancel {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--pe-border);
+      background: var(--pe-surface-2);
+      color: var(--pe-text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .pe-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      background: #1b1654;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .pe-toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1023px) {
+      .pe-layout { flex-direction: column; padding: 16px 16px 56px; gap: 16px; }
+      .pe-rail-col {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        padding: 0;
+      }
+      .pe-obj { display: none; }
+      .pe-rail-float { margin: 0; flex-shrink: 0; padding: 6px; border-radius: 22px; }
+      .pe-rail { min-width: 0; flex: 1; padding: 8px 10px; border-radius: 22px; }
+      .pe-rail-steps { flex-direction: row; gap: 10px; overflow-x: auto; padding: 2px; }
+      .pe-rail-connector, .pe-rail-card { display: none; }
+      .pe-rail-icon { width: 44px; height: 44px; }
+      .pe-railstep-on .pe-rail-dot { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pe-header">
+    <div class="pe-header-in">
+      <a href="#overview" class="pe-logo" onclick="return false;">
+        <span class="pe-logo-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+        </span>
+        <span>JSONtor</span>
+        <span class="pe-logo-sub">Редактор промоакции</span>
+      </a>
+
+      <div class="pe-header-actions">
+        <button type="button" class="pe-ghost-btn" id="btnUndo" disabled title="Отменить (Undo)">↶ Отменить</button>
+        <button type="button" class="pe-ghost-btn" id="btnRedo" disabled title="Повторить (Redo)">↷</button>
+        <button type="button" class="pe-ghost-btn" id="btnTheme" title="Переключить тему">☀︎ Тема</button>
+        <button type="button" class="pe-ghost-btn" id="btnJsonPanel" aria-pressed="false">{ } JSON</button>
+        <button type="button" class="pe-save-btn" id="btnSave">Сохранить в базу</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pe-layout">
+    <nav class="pe-rail-col" aria-label="Разделы редактора">
+      <div class="pe-obj">
+        <button type="button" class="pe-obj-card" id="objCardBtn" aria-expanded="false" aria-haspopup="menu">
+          <div class="pe-obj-name" title="7 акций Сбера">7 акций Сбера</div>
+          <span class="pe-obj-sub" id="objCardSub">id=11 · Без изменений · __overview</span>
+          <svg class="pe-obj-caret" id="objCaret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="pe-session-pop" id="sessionPop" role="menu">
+          <div class="pe-session-title">Сеанс редактора</div>
+          <dl class="pe-session-facts">
+            <div class="pe-session-row"><dt>Промоакция</dt><dd>id=11 · SBER_7_STOCKS</dd></div>
+            <div class="pe-session-row"><dt>Текущий экран</dt><dd>Обзор документа</dd></div>
+            <div class="pe-session-row"><dt>Статус</dt><dd id="popStatus">Без изменений</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pe-rail-float" id="railFloat"></div>
+
+      <div class="pe-rail">
+        <div class="pe-rail-steps" id="railSteps"></div>
+      </div>
+    </nav>
+
+    <main class="pe-main" id="pe-main">
+      <section class="pe-ov-hero">
+        <div class="pe-hero-top">
+          <div class="pe-hero-left">
+            <div class="pe-hero-icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <div>
+              <h1 class="pe-ov-hero-title">Обзор документа</h1>
+              <p class="pe-hero-desc">
+                Управляйте экранами документа: добавляйте новые, переименовывайте, меняйте порядок перетаскиванием или редактируйте JSON каждого экрана.
+              </p>
+            </div>
+          </div>
+
+          <div class="pe-hero-actions">
+            <button type="button" class="pe-hero-btn" id="btnImportDoc" title="Заменить документ содержимым JSON-файла">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Импорт JSON
+            </button>
+            <button type="button" class="pe-hero-btn pe-btn-accent" id="btnAddScreen" title="Добавить новый пустой экран в документ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Добавить экран
+            </button>
+          </div>
+        </div>
+
+        <div class="pe-hero-keyline">
+          <span id="summaryKeyline">5 экранов</span>
+          <span>Подсказка: перетаскивайте за иконку слева или нажимайте ↑/↓</span>
+        </div>
+      </section>
+
+      <div id="conflictBannerWrap"></div>
+      <div id="screensContainer"></div>
+
+      <div class="pe-status-stats" id="statusStats"></div>
+    </main>
+  </div>
+
+  <!-- Боковая JSON-панель -->
+  <div class="pe-drawer-backdrop" id="jsonDrawer">
+    <div class="pe-drawer" role="dialog" aria-label="JSON документа">
+      <div class="pe-drawer-head">
+        <h3>Скомпилированный JSON (settings)</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="pe-mini-btn" id="btnCopyFullJson">Копировать</button>
+          <button type="button" class="pe-tbtn" id="btnCloseDrawer" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+      <pre id="fullJsonPreview"></pre>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения удаления -->
+  <div class="pe-modal-backdrop" id="confirmModal">
+    <div class="pe-modal" role="dialog" aria-modal="true">
+      <h3 id="confirmTitle">Удалить экран?</h3>
+      <p id="confirmBody"></p>
+      <div class="pe-modal-foot">
+        <button type="button" class="pe-btn-cancel" id="confirmCancel">Отмена</button>
+        <button type="button" class="pe-btn-danger" id="confirmOk">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка импорта JSON -->
+  <div class="pe-modal-backdrop" id="importModal">
+    <div class="pe-modal" role="dialog" aria-modal="true">
+      <h3 id="importTitle">Импорт JSON</h3>
+      <p id="importDesc">Вставьте валидный JSON-объект. Существующие поля будут заменены.</p>
+      <textarea id="importArea" class="pe-ctl-area" rows="8" spellcheck="false" placeholder='{"exampleKey": "value"}'></textarea>
+      <p class="pe-issue" id="importError" style="display:none;"></p>
+      <div class="pe-modal-foot">
+        <button type="button" class="pe-btn-cancel" id="importCancel">Отмена</button>
+        <button type="button" class="pe-btn-primary" id="importApply">Применить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pe-toast" id="toastEl"></div>
+
+  <script>
+    const INITIAL_SCREENS = [
+      {
+        screenId: 'name',
+        title: 'Название акции',
+        content: {
+          siWebEnabled: true,
+          name: '7 акций Сбера',
+          startedVersion: { android: '2.16', ios: '3.7' }
+        }
+      },
+      {
+        screenId: 'defaultSettings',
+        title: 'Настройки бонуса',
+        content: {
+          defaultSettings: {
+            segment: 'mas',
+            availableSegments: ['mas', 'mvs', 'vip'],
+            gifts: {
+              mas: [{ '@type': 'Convert', ticker: 'SBER', secCode: 'RU0009029540', counterparty: 'АО Сбербанк КИБ', count: 7 }],
+              mvs: [{ '@type': 'Convert', ticker: 'SBER', count: 7 }],
+              vip: [{ '@type': 'Convert', ticker: 'SBER', count: 7 }]
+            }
+          }
+        }
+      },
+      {
+        screenId: 'pushNotifications',
+        title: 'Push-уведомления',
+        content: {
+          pushNotifications: [
+            { eventType: 'SELLING' },
+            { eventType: 'BURNING', daysBeforePromoEnd: [14, 7, 3] },
+            { eventType: 'REGISTERED' }
+          ]
+        }
+      },
+      {
+        screenId: 'checkReward',
+        title: 'Экран обмена бонуса',
+        content: {
+          checkReward: {
+            secondDescription: 'Обмен бонуса',
+            isTaxAccounting: false,
+            completed: {
+              title: 'Обмен бонуса',
+              button: { title: 'Подать заявку', action: 'WITHDRAWAL' }
+            }
+          }
+        }
+      },
+      {
+        screenId: 'emptyDraft',
+        title: 'Экран прогресса',
+        content: null
+      }
+    ];
+
+    const baselineJson = JSON.stringify(INITIAL_SCREENS);
+    let screens = JSON.parse(baselineJson);
+    let undoStack = [];
+    let redoStack = [];
+    let openId = null;
+    let editingId = null;
+    let titleDraft = '';
+    let titleError = null;
+    let editorTexts = {};
+    let editorErrors = {};
+    let dragIndex = null;
+    let flashId = null;
+    let pendingRemoveId = null;
+    let importTargetId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function cloneScreens(s) {
+      return JSON.parse(JSON.stringify(s));
+    }
+
+    function pushHistory() {
+      undoStack.push(cloneScreens(screens));
+      if (undoStack.length > 40) undoStack.shift();
+      redoStack = [];
+      updateHistoryButtons();
+    }
+
+    function updateHistoryButtons() {
+      $('btnUndo').disabled = undoStack.length === 0;
+      $('btnRedo').disabled = redoStack.length === 0;
+    }
+
+    function toast(msg) {
+      const el = $('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function countNodes(val) {
+      if (val === null || typeof val !== 'object') return 1;
+      if (Array.isArray(val)) return 1 + val.reduce((acc, v) => acc + countNodes(v), 0);
+      return 1 + Object.values(val).reduce((acc, v) => acc + countNodes(v), 0);
+    }
+
+    function plural(n, one, few, many) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    }
+
+    function computeConflicts() {
+      const map = new Map();
+      screens.forEach((sc) => {
+        if (!sc.content) return;
+        Object.keys(sc.content).forEach((k) => {
+          if (!map.has(k)) map.set(k, []);
+          map.get(k).push(sc.title);
+        });
+      });
+      const out = [];
+      map.forEach((titles, key) => {
+        if (titles.length > 1) out.push({ key, titles });
+      });
+      return out;
+    }
+
+    function compileDoc() {
+      const doc = {};
+      screens.forEach((sc) => {
+        if (sc.content) Object.assign(doc, sc.content);
+      });
+      return doc;
+    }
+
+    function isScreenChanged(sc, idx) {
+      const base = JSON.parse(baselineJson);
+      const b = base.find((x) => x.screenId === sc.screenId);
+      if (!b) return true;
+      return JSON.stringify(b.content) !== JSON.stringify(sc.content) || b.title !== sc.title || base.findIndex((x) => x.screenId === sc.screenId) !== idx;
+    }
+
+    function buildRailStepHtml(item, isActive) {
+      return `
+        <button type="button"
+                class="pe-railstep ${isActive ? 'pe-railstep-on' : ''}"
+                aria-current="${isActive ? 'page' : 'false'}"
+                title="${escapeHtml(item.label)}"
+                onclick="${item.onClick}">
+          <span class="pe-rail-icon">
+            ${item.icon}
+            <span class="pe-rail-dot" aria-hidden="true"></span>
+          </span>
+          <span class="pe-rail-card">
+            <span class="pe-rail-label">${escapeHtml(item.label)}</span>
+            <span class="pe-rail-sub">${escapeHtml(item.sub)}</span>
+          </span>
+        </button>
+      `;
+    }
+
+    function renderRail() {
+      const head = {
+        id: '__params',
+        label: 'Параметры промоакции',
+        sub: 'Поля записи в базе данных',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/></svg>',
+        onClick: "toast('Переход в раздел «Параметры промоакции»')"
+      };
+      const overviewItem = {
+        id: '__overview',
+        label: 'Обзор документа',
+        sub: 'Структура и сводка по правкам',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        onClick: "window.scrollTo({top:0,behavior:'smooth'})"
+      };
+      const screenIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>';
+
+      const screenItems = screens.map((sc) => ({
+        id: sc.screenId,
+        label: sc.title,
+        sub: sc.content ? `${Object.keys(sc.content).length} ${plural(Object.keys(sc.content).length, 'ключ', 'ключа', 'ключей')}` : 'Пустой экран',
+        icon: screenIcon,
+        onClick: `focusScreenFromRail('${sc.screenId}')`
+      }));
+
+      $('railFloat').innerHTML = buildRailStepHtml(head, false);
+      $('railSteps').innerHTML = `
+        <div class="pe-rail-connector" aria-hidden="true"></div>
+        ${[overviewItem, ...screenItems].map((item) => buildRailStepHtml(item, item.id === '__overview')).join('')}
+      `;
+    }
+
+    function focusScreenFromRail(id) {
+      openId = id;
+      const sc = screens.find((s) => s.screenId === id);
+      if (sc && sc.content !== null) {
+        editorTexts[id] = JSON.stringify(sc.content, null, 2);
+        editorErrors[id] = null;
+      }
+      flashId = id;
+      render();
+      setTimeout(() => { flashId = null; }, 1800);
+      const idx = screens.findIndex((s) => s.screenId === id);
+      const el = document.querySelector(`.process-step[data-index="${idx}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function render() {
+      const conflicts = computeConflicts();
+      const dirty = JSON.stringify(screens) !== baselineJson;
+
+      const subEl = $('objCardSub');
+      subEl.textContent = `id=11 · ${dirty ? 'Есть изменения' : 'Без изменений'} · __overview`;
+      subEl.classList.toggle('pe-obj-sub-dirty', dirty);
+      $('popStatus').textContent = dirty ? 'Есть несохранённые правки' : 'Без изменений';
+
+      renderRail();
+
+      $('summaryKeyline').textContent = `${screens.length} ${plural(screens.length, 'экран', 'экрана', 'экранов')}${
+        conflicts.length > 0 ? ` · конфликтов ключей: ${conflicts.length}` : ''
+      }`;
+
+      if (conflicts.length > 0) {
+        $('conflictBannerWrap').innerHTML = `
+          <div class="pe-banner pe-banner-warn" role="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <strong>Обнаружены конфликты корневых ключей между экранами</strong>
+              <ul>
+                ${conflicts.map((c) => `<li>Ключ <code>${escapeHtml(c.key)}</code> повторяется на экранах: ${c.titles.map((t) => `«${escapeHtml(t)}»`).join(', ')}</li>`).join('')}
+              </ul>
+            </div>
+          </div>`;
+      } else {
+        $('conflictBannerWrap').innerHTML = '';
+      }
+
+      const container = $('screensContainer');
+      if (screens.length === 0) {
+        container.innerHTML = `
+          <div class="pe-ov-empty">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--pe-brand)" stroke-width="1.6"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <h3>В документе пока нет экранов</h3>
+            <p>Добавьте первый экран, чтобы настроить его структуру вручную, импортировать JSON-объект или заполнить через форму.</p>
+            <button type="button" class="pe-hero-btn pe-btn-accent" onclick="addNewScreen()">+ Добавить экран</button>
+          </div>`;
+      } else {
+        container.innerHTML = `<div class="pe-ov-cards">${screens.map((sc, idx) => renderCard(sc, idx)).join('')}</div>`;
+      }
+
+      const compiled = JSON.stringify(compileDoc(), null, 2);
+      const bytes = new TextEncoder().encode(compiled).length;
+      $('statusStats').innerHTML = `
+        <span>Размер документа: <code>${bytes} байт</code></span>
+        <span>Экранов: <code>${screens.length}</code> · Конфликтов: <code>${conflicts.length}</code></span>
+      `;
+      $('fullJsonPreview').textContent = compiled;
+
+      if (editingId) {
+        const inp = document.getElementById('renameInput_' + editingId);
+        if (inp) { inp.focus(); inp.select(); }
+      }
+    }
+
+    function renderCard(sc, idx) {
+      const isOpen = openId === sc.screenId;
+      const isEditing = editingId === sc.screenId;
+      const isEmpty = sc.content === null;
+      const changed = isScreenChanged(sc, idx);
+      const keys = sc.content ? Object.keys(sc.content).length : 0;
+      const nodes = sc.content ? countNodes(sc.content) - 1 : 0;
+      const jsonText = isOpen ? (editorTexts[sc.screenId] ?? JSON.stringify(sc.content, null, 2)) : '';
+      const err = isOpen ? editorErrors[sc.screenId] : null;
+      const lines = jsonText ? jsonText.split('\n').length : 0;
+
+      return `
+        <div class="process-step ${flashId === sc.screenId ? 'flash' : ''}" data-index="${idx}"
+             ondragover="onCardDragOver(event, ${idx})" ondragleave="onCardDragLeave(event)" ondrop="onCardDrop(event, ${idx})">
+          <span class="process-icon" tabindex="0" draggable="true"
+                title="Перетащите или используйте ↑/↓ для изменения порядка"
+                ondragstart="onGripDragStart(event, ${idx})" ondragend="onGripDragEnd()"
+                onkeydown="onGripKeyDown(event, ${idx})">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span class="pe-icon-grip-mark">⋮⋮</span>
+          </span>
+
+          <div class="process-card">
+            <div class="pe-ov-head">
+              <div class="pe-ov-title-row">
+                ${isEditing ? `
+                  <input id="renameInput_${sc.screenId}" class="pe-f-rename ${titleError ? 'bad' : ''}"
+                         value="${escapeHtml(titleDraft)}" maxlength="60"
+                         oninput="titleDraft = this.value; titleError = null;"
+                         onkeydown="onRenameKey(event, '${sc.screenId}')"
+                         onblur="commitRename('${sc.screenId}')" />
+                ` : `
+                  <span class="pe-ov-title" ondblclick="startRename('${sc.screenId}')" title="Двойной клик — переименовать">${escapeHtml(sc.title)}</span>
+                `}
+                ${changed ? '<span class="pe-chgdot" title="Есть несохранённые изменения"></span>' : ''}
+                ${isEmpty
+                  ? '<span class="pe-badge">пустой</span>'
+                  : `<span class="pe-badge pe-badge-obj">${keys} ${plural(keys, 'ключ', 'ключа', 'ключей')} · ${nodes} узлов</span>`
+                }
+              </div>
+
+              <div class="pe-ov-actions">
+                ${!isEditing ? `
+                  <button type="button" class="pe-ov-edit" title="Переименовать экран" onclick="startRename('${sc.screenId}')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>` : ''}
+                <button type="button" class="pe-open-screen-btn" ${isOpen && err ? 'disabled' : ''}
+                        title="Перейти к редактированию экрана"
+                        onclick="toast('Открыт экран «${escapeHtml(sc.title)}»')">
+                  <span class="pe-open-screen-circle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </span>
+                </button>
+                <button type="button" class="pe-tbtn del" title="Удалить экран" onclick="askRemove('${sc.screenId}')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+                <button type="button" class="pe-tbtn" aria-expanded="${isOpen}" title="${isOpen ? 'Свернуть' : 'Раскрыть'}" onclick="toggleCard('${sc.screenId}')">
+                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+              </div>
+            </div>
+
+            ${isEditing && titleError ? `<p class="pe-issue" style="padding:0 22px 10px;">${escapeHtml(titleError)}</p>` : ''}
+
+            <div class="pe-ov-body ${isOpen ? 'open' : ''}">
+              <div class="pe-ov-body-inner">
+                <div class="pe-ov-content">
+                  ${isEmpty ? `
+                    <div class="pe-ov-empty-card">
+                      <p style="margin:0;font-size:13px;">Экран пока пуст. Вы можете создать JSON-объект вручную или импортировать готовый фрагмент.</p>
+                      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="pe-mini-btn" onclick="createManualJson('${sc.screenId}')">&lt;/&gt; Создать JSON вручную</button>
+                        <button type="button" class="pe-mini-btn" onclick="openImport('${sc.screenId}')">↑ Импортировать JSON</button>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="pe-ov-json-toolbar">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="pe-mini-btn" ${err ? 'disabled' : ''} onclick="formatScreenJson('${sc.screenId}')">✨ Форматировать</button>
+                        <button type="button" class="pe-mini-btn" onclick="openImport('${sc.screenId}')">↑ Импортировать JSON</button>
+                      </div>
+                      <span class="pe-scr-keyline">${lines} строк · ${jsonText.length} симв.</span>
+                    </div>
+                    <textarea class="pe-ctl-area ${err ? 'bad' : ''}" rows="10" spellcheck="false"
+                              oninput="onJsonInput('${sc.screenId}', this.value)">${escapeHtml(jsonText)}</textarea>
+                    ${err ? `<p class="pe-issue">${escapeHtml(err)}</p>` : ''}
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toggleCard(id) {
+      if (openId === id) {
+        openId = null;
+      } else {
+        openId = id;
+        const sc = screens.find((s) => s.screenId === id);
+        if (sc && sc.content !== null) {
+          editorTexts[id] = JSON.stringify(sc.content, null, 2);
+          editorErrors[id] = null;
+        }
+      }
+      render();
+    }
+
+    function addNewScreen() {
+      pushHistory();
+      const id = 'screen_' + Date.now().toString(36);
+      const n = screens.length + 1;
+      screens.push({ screenId: id, title: `Новый экран ${n}`, content: null });
+      openId = id;
+      flashId = id;
+      render();
+      setTimeout(() => { flashId = null; }, 1800);
+      toast('Добавлен новый пустой экран');
+    }
+
+    function startRename(id) {
+      const sc = screens.find((s) => s.screenId === id);
+      if (!sc) return;
+      editingId = id;
+      titleDraft = sc.title;
+      titleError = null;
+      render();
+    }
+
+    function onRenameKey(e, id) {
+      if (e.key === 'Enter') { e.preventDefault(); commitRename(id); }
+      if (e.key === 'Escape') { e.preventDefault(); editingId = null; titleError = null; render(); }
+    }
+
+    function commitRename(id) {
+      const trimmed = titleDraft.trim();
+      if (!trimmed) {
+        titleError = 'Название экрана не может быть пустым';
+        render();
+        return;
+      }
+      const sc = screens.find((s) => s.screenId === id);
+      if (sc && sc.title !== trimmed) {
+        pushHistory();
+        sc.title = trimmed;
+      }
+      editingId = null;
+      titleError = null;
+      render();
+    }
+
+    function createManualJson(id) {
+      pushHistory();
+      const sc = screens.find((s) => s.screenId === id);
+      if (!sc) return;
+      sc.content = { [id]: { title: sc.title } };
+      editorTexts[id] = JSON.stringify(sc.content, null, 2);
+      editorErrors[id] = null;
+      render();
+    }
+
+    function onJsonInput(id, text) {
+      editorTexts[id] = text;
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          editorErrors[id] = 'Корневое значение экрана должно быть JSON-объектом { ... }';
+        } else {
+          editorErrors[id] = null;
+          const sc = screens.find((s) => s.screenId === id);
+          if (sc) sc.content = parsed;
+        }
+      } catch (e) {
+        editorErrors[id] = 'Ошибка синтаксиса JSON: ' + e.message;
+      }
+      const card = document.querySelector(`.process-step[data-index="${screens.findIndex((s) => s.screenId === id)}"]`);
+      if (card) {
+        const ta = card.querySelector('textarea');
+        if (ta) ta.classList.toggle('bad', !!editorErrors[id]);
+        let issue = card.querySelector('.pe-ov-content .pe-issue');
+        if (editorErrors[id]) {
+          if (!issue) {
+            issue = document.createElement('p');
+            issue.className = 'pe-issue';
+            card.querySelector('.pe-ov-content').appendChild(issue);
+          }
+          issue.textContent = editorErrors[id];
+        } else if (issue) {
+          issue.remove();
+        }
+      }
+      $('fullJsonPreview').textContent = JSON.stringify(compileDoc(), null, 2);
+    }
+
+    function formatScreenJson(id) {
+      const sc = screens.find((s) => s.screenId === id);
+      if (!sc || !sc.content) return;
+      editorTexts[id] = JSON.stringify(sc.content, null, 2);
+      render();
+      toast('JSON отформатирован');
+    }
+
+    function askRemove(id) {
+      const sc = screens.find((s) => s.screenId === id);
+      if (!sc) return;
+      pendingRemoveId = id;
+      $('confirmTitle').textContent = `Удалить экран «${sc.title}»?`;
+      $('confirmBody').textContent = sc.content !== null
+        ? 'Все данные этого экрана будут удалены из документа. Продолжить?'
+        : 'Пустой экран будет удалён из списка экранов. Продолжить?';
+      $('confirmModal').classList.add('open');
+    }
+
+    $('confirmCancel').onclick = () => $('confirmModal').classList.remove('open');
+    $('confirmOk').onclick = () => {
+      $('confirmModal').classList.remove('open');
+      if (!pendingRemoveId) return;
+      pushHistory();
+      screens = screens.filter((s) => s.screenId !== pendingRemoveId);
+      if (openId === pendingRemoveId) openId = null;
+      pendingRemoveId = null;
+      render();
+      toast('Экран удалён');
+    };
+
+    function openImport(targetId) {
+      importTargetId = targetId;
+      $('importTitle').textContent = targetId ? 'Импорт JSON в экран' : 'Импорт JSON документа';
+      $('importDesc').textContent = targetId
+        ? 'Вставьте JSON-объект для содержимого выбранного экрана.'
+        : 'Вставьте корневой JSON-объект — он заменит текущие экраны документа.';
+      $('importArea').value = '';
+      $('importError').style.display = 'none';
+      $('importModal').classList.add('open');
+    }
+
+    $('btnImportDoc').onclick = () => openImport(null);
+    $('importCancel').onclick = () => $('importModal').classList.remove('open');
+    $('importApply').onclick = () => {
+      try {
+        const parsed = JSON.parse($('importArea').value);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('Ожидается JSON-объект { ... }');
+        }
+        pushHistory();
+        if (importTargetId) {
+          const sc = screens.find((s) => s.screenId === importTargetId);
+          if (sc) {
+            sc.content = parsed;
+            editorTexts[importTargetId] = JSON.stringify(parsed, null, 2);
+            editorErrors[importTargetId] = null;
+          }
+          toast('JSON экрана обновлён');
+        } else {
+          screens = Object.keys(parsed).map((k) => ({
+            screenId: k,
+            title: k,
+            content: { [k]: parsed[k] }
+          }));
+          openId = null;
+          toast('Документ импортирован');
+        }
+        $('importModal').classList.remove('open');
+        render();
+      } catch (e) {
+        $('importError').textContent = e.message;
+        $('importError').style.display = 'block';
+      }
+    };
+
+    function onGripDragStart(e, idx) {
+      dragIndex = idx;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(idx));
+      setTimeout(() => {
+        const el = document.querySelector(`.process-step[data-index="${idx}"]`);
+        if (el) el.classList.add('dragging');
+      }, 0);
+    }
+    function onGripDragEnd() {
+      dragIndex = null;
+      document.querySelectorAll('.process-step').forEach((el) => el.classList.remove('dragging', 'drop-above', 'drop-below'));
+    }
+    function onCardDragOver(e, idx) {
+      if (dragIndex === null || dragIndex === idx) return;
+      e.preventDefault();
+      const rect = e.currentTarget.getBoundingClientRect();
+      const side = e.clientY < rect.top + rect.height / 2 ? 'drop-above' : 'drop-below';
+      e.currentTarget.classList.remove('drop-above', 'drop-below');
+      e.currentTarget.classList.add(side);
+    }
+    function onCardDragLeave(e) {
+      e.currentTarget.classList.remove('drop-above', 'drop-below');
+    }
+    function onCardDrop(e, idx) {
+      e.preventDefault();
+      if (dragIndex === null || dragIndex === idx) return;
+      const isAbove = e.currentTarget.classList.contains('drop-above');
+      let to = isAbove ? idx : idx + 1;
+      if (dragIndex < to) to -= 1;
+      reorder(dragIndex, to);
+      onGripDragEnd();
+    }
+    function onGripKeyDown(e, idx) {
+      if (e.key === 'ArrowUp' && idx > 0) { e.preventDefault(); reorder(idx, idx - 1); }
+      if (e.key === 'ArrowDown' && idx < screens.length - 1) { e.preventDefault(); reorder(idx, idx + 1); }
+    }
+    function reorder(from, to) {
+      if (from === to) return;
+      pushHistory();
+      const [item] = screens.splice(from, 1);
+      screens.splice(to, 0, item);
+      render();
+    }
+
+    $('btnAddScreen').onclick = addNewScreen;
+    $('btnUndo').onclick = () => {
+      if (!undoStack.length) return;
+      redoStack.push(cloneScreens(screens));
+      screens = undoStack.pop();
+      updateHistoryButtons();
+      render();
+    };
+    $('btnRedo').onclick = () => {
+      if (!redoStack.length) return;
+      undoStack.push(cloneScreens(screens));
+      screens = redoStack.pop();
+      updateHistoryButtons();
+      render();
+    };
+    $('btnTheme').onclick = () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      $('btnTheme').textContent = dark ? '☾ Тема' : '☀︎ Тема';
+    };
+    $('btnJsonPanel').onclick = () => {
+      const open = $('jsonDrawer').classList.toggle('open');
+      $('btnJsonPanel').setAttribute('aria-pressed', String(open));
+    };
+    $('btnCloseDrawer').onclick = () => {
+      $('jsonDrawer').classList.remove('open');
+      $('btnJsonPanel').setAttribute('aria-pressed', 'false');
+    };
+    $('jsonDrawer').onclick = (e) => {
+      if (e.target === $('jsonDrawer')) $('btnCloseDrawer').click();
+    };
+    $('btnCopyFullJson').onclick = () => {
+      navigator.clipboard?.writeText($('fullJsonPreview').textContent);
+      toast('JSON скопирован в буфер обмена');
+    };
+    $('btnSave').onclick = () => toast('Промоакция #11 сохранена (демо)');
+
+    function positionSessionPop() {
+      const btn = $('objCardBtn');
+      const pop = $('sessionPop');
+      const rect = btn.getBoundingClientRect();
+      pop.style.top = `${rect.bottom + 8}px`;
+      pop.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - 342))}px`;
+    }
+
+    $('objCardBtn').onclick = () => {
+      const open = $('sessionPop').classList.toggle('open');
+      $('objCardBtn').setAttribute('aria-expanded', String(open));
+      $('objCaret').classList.toggle('pe-obj-caret-on', open);
+      if (open) positionSessionPop();
+    };
+    window.addEventListener('resize', () => {
+      if ($('sessionPop').classList.contains('open')) positionSessionPop();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pe-obj')) {
+        $('sessionPop').classList.remove('open');
+        $('objCardBtn').setAttribute('aria-expanded', 'false');
+        $('objCaret').classList.remove('pe-obj-caret-on');
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

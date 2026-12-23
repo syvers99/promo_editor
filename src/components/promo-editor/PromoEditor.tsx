@@ -15,6 +15,7 @@ import {
   isObj,
   pathText,
 } from '@/lib/promoEditor/docModel';
+import { changedParamKeys, collectScreenMetaChanges } from '@/lib/promoEditor/changes';
 import { labelOf } from '@/lib/promoEditor/fieldMeta';
 import { metaIssues, metaPath, type NodeMeta } from '@/lib/promoEditor/nodeMeta';
 import { generateJsonSchema } from '@/lib/promoEditor/jsonSchema';
@@ -266,10 +267,18 @@ export default function PromoEditor({ session, initialLayouts: serverLayouts }: 
 
   const changed = useMemo(() => changedPaths(state.baseline, state.doc), [state.baseline, state.doc]);
   const changedScreens = useMemo(() => selectChangedScreenIds(state), [state]);
+  const paramChanges = useMemo(
+    () => changedParamKeys(state.baselineParams, state.params),
+    [state.baselineParams, state.params],
+  );
+  const screenMetaChanges = useMemo(
+    () => collectScreenMetaChanges(state.baselineScreens, state.screens),
+    [state.baselineScreens, state.screens],
+  );
   const isDirty = useMemo(() => selectIsDirty(state), [state]);
   const changesCount = useMemo(
-    () => Math.max(changed.size, changedScreens.size, isDirty ? 1 : 0),
-    [changed.size, changedScreens.size, isDirty],
+    () => Math.max(changed.size + paramChanges.length + screenMetaChanges.length, isDirty ? 1 : 0),
+    [changed.size, paramChanges.length, screenMetaChanges.length, isDirty],
   );
   // ── настройки вида: своя строка промоакции → глобальный editor_layout → дефолты схемы (Д-4) ──
   /** Свой вид загруженной промоакции; id null — create-режим, глобальный автосейв жив (FR-7) */
@@ -907,6 +916,7 @@ export default function PromoEditor({ session, initialLayouts: serverLayouts }: 
         baselineScreens: initSession.baselineScreens,
         // база остаётся точкой отсчёта правок: черновик не «сохранённое состояние», он не записан (§3.2)
         baseline: snap.doc,
+        baselineParams: snap.params,
         mode,
         id: mode === 'edit' ? promotion.id : null,
         labels: view?.overviewLabels ?? labels,
@@ -2346,9 +2356,28 @@ export default function PromoEditor({ session, initialLayouts: serverLayouts }: 
                   baseline={state.baseline}
                   doc={state.doc}
                   changed={changed}
+                  baselineParams={state.baselineParams}
+                  params={state.params}
+                  paramChanges={paramChanges}
+                  screenMetaChanges={screenMetaChanges}
                   onClose={() => setChangesOpen(false)}
                   onJump={jumpTo}
                   onRevert={(p) => dispatch({ t: 'revertPath', path: p })}
+                  onJumpParam={(key) => {
+                    setChangesOpen(false);
+                    gotoParamField(key);
+                  }}
+                  onRevertParam={(key) => dispatch({ t: 'revertParam', key })}
+                  onJumpScreen={(screenId) => {
+                    setChangesOpen(false);
+                    goto(screenId);
+                  }}
+                  onJumpOverview={() => {
+                    setChangesOpen(false);
+                    goto(OVERVIEW);
+                  }}
+                  onRevertScreenTitle={(screenId, title) => dispatch({ t: 'renameScreen', screenId, title })}
+                  onRemoveAddedScreen={(screenId) => dispatch({ t: 'removeScreen', screenId })}
                   onResetAll={() => dispatch({ t: 'resetAll' })}
                 />
               )}
