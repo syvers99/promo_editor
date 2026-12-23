@@ -308,15 +308,14 @@
   /* Блок «Критерии отказа» */
   .reject-panel {
     background: linear-gradient(150deg, #5144f5 0%, #3f33d0 55%, #2a2196 100%);
+    transition: background-position 0.6s ease;
+    background-size: 140% 140%;
+    background-position: 0% 0%;
   }
   .reject-ring {
     @apply pointer-events-none absolute rounded-full border border-white/15;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.10), transparent 70%);
-  }
-  .reject-panel {
-    transition: background-position 0.6s ease;
-    background-size: 140% 140%;
-    background-position: 0% 0%;
+    transition: scale 0.6s ease, border-color 0.6s ease;
   }
   .reject-panel:hover {
     background-position: 100% 100%;
@@ -331,9 +330,6 @@
   .reject-panel:hover .reject-glow {
     opacity: 1;
     scale: 1;
-  }
-  .reject-ring {
-    transition: scale 0.6s ease, border-color 0.6s ease;
   }
   .reject-panel:hover .reject-ring {
     scale: 1.15;
@@ -634,6 +630,7 @@
     @apply mb-1.5 block pl-5;
     font-size: 0.8125rem;
     color: #a5b0b8;
+    transition: color 0.25s ease;
   }
   .form-input {
     @apply block w-full bg-white outline-none;
@@ -665,9 +662,6 @@
   .form-block:hover .form-label,
   .form-block:focus-within .form-label {
     color: #5144f5;
-  }
-  .form-label {
-    transition: color 0.25s ease;
   }
   .form-input-invalid,
   .form-input-invalid:hover:not(:focus),
@@ -749,14 +743,18 @@
   --pe-surface-2: #f0f3f5;         /* вложенные блоки и hover-фон     */
   --pe-divider: #f0f3f5;           /* внутренние границы карточек     */
   --pe-border: #dbe7f1;            /* рамка контролов (surface-300)   */
+  --pe-line: #dbe7f1;              /* разделители поповеров/сеток     */
   --pe-text: #000000;
   --pe-text-muted: #737373;        /* muted-600                       */
+  --pe-text-dim: #737373;          /* приглушённый текст и иконки     */
   --pe-text-faint: #a5b0b8;        /* muted-400 — в light как был     */
   --pe-brand: #5144f5;             /* brand-500                       */
   --pe-brand-text: #4034df;        /* brand-600                       */
   --pe-brand-text-strong: #3329b8; /* brand-700                       */
   --pe-brand-soft: #ede9ff;        /* подложка hover/активных пунктов */
+  --pe-accent: #fea20f;            /* янтарный акцент                 */
   --pe-error: #ff0000;
+  --pe-danger: #ff0000;            /* alias для валидации форм        */
   --pe-error-bg: #fff1f1;
   --pe-warn-bg: #fff7e8;
   /* янтарный слой «изменено, но не ошибка»: текст и граница статусных пилюль и временного документа
@@ -2087,14 +2085,18 @@
     --pe-surface-2: #1d2230;
     --pe-divider: #2a2f3e;
     --pe-border: #2a2f3e;
+    --pe-line: #343a4d;
     --pe-text: #e8eaf0;
     --pe-text-muted: #9aa3b2;      /* контраст ≥4.5:1 на --pe-surface */
+    --pe-text-dim: #9aa3b2;
     --pe-text-faint: #7d8695;
     --pe-brand: #7b6cff;           /* brand-400 для тёмного */
     --pe-brand-text: #a9a2ff;
     --pe-brand-text-strong: #c9c4ff;
     --pe-brand-soft: #242a3d;      /* подложка hover вместо светлой #ede9ff */
+    --pe-accent: #fea20f;
     --pe-error: #f97066;
+    --pe-danger: #f97066;
     --pe-error-bg: #2b1618;
     --pe-warning: #f79009;
     --pe-warning-line: #f79009;    /* в тёмном граница совпадает с текстом: фон и так тёмный */
@@ -2269,7 +2271,7 @@
     filter: none;
   }
   .dark .pe-rail-orb {
-    ring-color: var(--pe-surface);
+    --tw-ring-color: var(--pe-surface);
   }
   .dark .pe-railstep:hover .pe-rail-icon,
   .dark .pe-railstep-on .pe-rail-icon {
@@ -2824,8 +2826,9 @@
   .pe-params-empty {
     @apply rounded-[24px] border border-dashed border-[var(--pe-border)] bg-[var(--pe-surface)] p-8 text-center text-sm text-[var(--pe-text-muted)];
   }
-  .pe-ctl-err {
-    border-color: var(--pe-danger) !important;
+  .pe-ctl.pe-ctl-err,
+  .pe-ctl.pe-ctl-err:focus {
+    border-color: var(--pe-danger);
   }
   .pe-params-field-err {
     @apply mt-1.5 text-xs font-medium text-[var(--pe-danger)];
@@ -2956,40 +2959,14 @@
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .drop,
-  .ball-blue,
-  .ball-yellow-a,
-  .reg-circle,
-  .success-circle,
-  .reject-ring-a,
-  .reject-ring-blue,
-  .reject-ring-small {
-    animation: none;
-  }
-  .pe-drawer,
-  .pe-flash {
-    animation: none;
-  }
-  .process-step:hover .process-card {
-    translate: 0 0;
-  }
-  .logo-blades {
-    animation: none;
-    transition: none;
-  }
-  .logo:hover .logo-blades {
-    rotate: 0deg;
-  }
-  html {
-    scroll-behavior: auto;
-  }
+@keyframes pe-dt-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-
-/* ── Конструктор JSON «с нуля» (json-builder.md): меню создания, панель свойств, дерево ── */
-.pe-menu-wrap {
+@layer components {
+  /* ── Конструктор JSON «с нуля» (json-builder.md): меню создания, панель свойств, дерево ── */
+  .pe-menu-wrap {
   position: relative;
 }
 .pe-menu {
@@ -4006,10 +3983,6 @@
   border-color: var(--pe-line);
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
-@keyframes pe-dt-in {
-  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
 
 .pe-dt-head {
   display: flex;
@@ -4921,10 +4894,41 @@ html .pe-doc-screen.pe-doc-screen .pe-addbtn { border-radius: 14px; }
   background: linear-gradient(180deg, #7367ff 0%, #4235e0 100%);
   border-color: #4235e0;
 }
-.dark .pe-constructor-btn-primary {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(81, 68, 245, 0.35);
+  .dark .pe-constructor-btn-primary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(81, 68, 245, 0.35);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pe-doc-screen * { transition: none !important; }
+  .drop,
+  .ball-blue,
+  .ball-yellow-a,
+  .reg-circle,
+  .success-circle,
+  .reject-ring-a,
+  .reject-ring-blue,
+  .reject-ring-small {
+    animation: none;
+  }
+  .pe-drawer,
+  .pe-flash,
+  .pe-dt-popover {
+    animation: none;
+  }
+  .process-step:hover .process-card {
+    translate: 0 0;
+  }
+  .logo-blades {
+    animation: none;
+    transition: none;
+  }
+  .logo:hover .logo-blades {
+    rotate: 0deg;
+  }
+  .pe-doc-screen * {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
